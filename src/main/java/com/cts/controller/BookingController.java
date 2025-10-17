@@ -1,17 +1,11 @@
 package com.cts.controller;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import com.cts.dto.BookingRequestDTO; 
-import com.cts.dto.BookingResponseDTO; 
-import com.cts.entity.Booking;
-import com.cts.mapper.BookingMapper;
+import org.springframework.web.bind.annotation.*;
+
+import com.cts.dto.BookingRequestDTO;
+import com.cts.dto.BookingResponseDTO;
 import com.cts.service.BookingService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -21,11 +15,11 @@ import lombok.AllArgsConstructor;
 
 @RestController
 @RequestMapping("/bookings")
-@Tag(name = "Booking Management", description = "Create Web Api's for Making Appointments")
+@Tag(name = "Booking Management", description = "Create Web APIs for Making Appointments")
 @AllArgsConstructor
 public class BookingController {
 
-    private BookingService sbook;
+    private final BookingService sbook;
 
     @Operation(
         summary = "Create a new booking",
@@ -33,8 +27,7 @@ public class BookingController {
     )
     @PostMapping
     public ResponseEntity<BookingResponseDTO> createBook(@RequestBody @Valid BookingRequestDTO bookingDto) {
-        Booking booking = sbook.createBooking(bookingDto);
-        BookingResponseDTO responseDto = BookingMapper.toDTO(booking);
+        BookingResponseDTO responseDto = sbook.createBooking(bookingDto);
         return new ResponseEntity<>(responseDto, HttpStatus.CREATED);
     }
 
@@ -44,9 +37,8 @@ public class BookingController {
     )
     @GetMapping("/{id}")
     public ResponseEntity<BookingResponseDTO> viewBook(@PathVariable Integer id) {
-         Booking book = sbook.getBookingDetailsById(id);
-         BookingResponseDTO responseDto = BookingMapper.toDTO(book);
-         return new ResponseEntity<>(responseDto, HttpStatus.OK);
+        BookingResponseDTO responseDto = sbook.getBookingDetailsById(id);
+        return new ResponseEntity<>(responseDto, HttpStatus.OK);
     }
 
     @Operation(
@@ -56,7 +48,7 @@ public class BookingController {
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deletBook(@PathVariable Integer id) {
         boolean isCanceled = sbook.cancelBooking(id);
-        
+
         if (isCanceled) {
             return new ResponseEntity<>("Booking with ID " + id + " has been successfully canceled.", HttpStatus.OK);
         } else {

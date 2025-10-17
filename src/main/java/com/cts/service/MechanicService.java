@@ -1,17 +1,13 @@
 package com.cts.service;
 
 import com.cts.dto.MechanicRequestDTO;
-import com.cts.entity.Mechanic;
-
-import java.util.List;
+import com.cts.dto.MechanicResponseDTO;
 
 public interface MechanicService {
 
+    MechanicResponseDTO createMechanic(MechanicRequestDTO mechanicDto);
 
-	Mechanic createMechanic(MechanicRequestDTO mechanicDto);
-	Mechanic updateMechanic(int id, MechanicRequestDTO mechanicDto);
-//	Mechanic updateMechanic(String email, MechanicRequestDTO mechanicDto);
-	Mechanic getMechanicById(int id);
-//	Mechanic getMechanicByEmail(String email);
-    }
+    MechanicResponseDTO updateMechanic(int id, MechanicRequestDTO mechanicDto);
 
+    MechanicResponseDTO getMechanicById(int id);
+}

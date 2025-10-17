@@ -1,11 +1,10 @@
 package com.cts.service;
 
 import com.cts.dto.BookingRequestDTO;
-import com.cts.entity.Booking; 
+import com.cts.dto.BookingResponseDTO;
 
 public interface BookingService {
-	public Booking createBooking(BookingRequestDTO bookingDto);
-	public Booking getBookingDetailsById(int id);
-	public boolean cancelBooking(int id);
-	
+    BookingResponseDTO createBooking(BookingRequestDTO bookingDto);
+    BookingResponseDTO getBookingDetailsById(int id);
+    boolean cancelBooking(int id);
 }

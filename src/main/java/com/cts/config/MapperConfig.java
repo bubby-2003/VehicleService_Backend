@@ -21,20 +21,21 @@ public class MapperConfig {
     @Bean
     public ModelMapper modelMapper() {
         ModelMapper mapper = new ModelMapper();
+
         mapper.addMappings(new PropertyMap<Customer, UsersResponseDTO>() {
             @Override
             protected void configure() {
                 map().setEmail(source.getAuth().getEmail());
             }
         });
-        
+
         mapper.addMappings(new PropertyMap<Vehicles, VehicleResponseDTO>() {
             @Override
             protected void configure() {
                 map().setEmail(source.getCustomer().getAuth().getEmail());
             }
         });
-        
+
         mapper.addMappings(new PropertyMap<Mechanic, MechanicResponseDTO>() {
             @Override
             protected void configure() {
@@ -43,6 +44,7 @@ public class MapperConfig {
                     .map(source.getServiceCenter().getServicecenterId(), destination.getCenterId());
             }
         });
+
         mapper.addMappings(new PropertyMap<Booking, BookingResponseDTO>() {
             @Override
             protected void configure() {
@@ -57,6 +59,7 @@ public class MapperConfig {
         mapper.addMappings(new PropertyMap<BookingRequestDTO, Booking>() {
             @Override
             protected void configure() {
+                skip(destination.getBookingId());
                 skip(destination.getCustomer());
                 skip(destination.getVehicle());
                 skip(destination.getServiceCenter());

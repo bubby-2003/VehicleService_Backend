@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
+	<classpathentry kind="src" path="APIGateway/src/main/java"/>
+	<classpathentry kind="src" path="APIGateway/src/test/java"/>
+	<classpathentry kind="src" path="AuthService/src/main/java"/>
+	<classpathentry kind="src" path="AuthService/src/test/java"/>
+	<classpathentry kind="src" path="CustomerService/src/main/java"/>
+	<classpathentry kind="src" path="CustomerService/src/test/java"/>
+	<classpathentry kind="src" path="Vehicle-Eureka-Server/src/main/java"/>
+	<classpathentry kind="src" path="Vehicle-Eureka-Server/src/test/java"/>
+	<classpathentry kind="output" path="APIGateway/target/classes"/>
+</classpath>

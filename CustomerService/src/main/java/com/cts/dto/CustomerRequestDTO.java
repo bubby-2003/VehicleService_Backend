@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Data
-public class UsersRequestDTO {
+public class CustomerRequestDTO {
 
 	@NotBlank(message = "Email is required")
     @Email(message = "Email must be valid")

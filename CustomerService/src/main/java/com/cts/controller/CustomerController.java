@@ -10,11 +10,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.cts.dto.UsersRequestDTO;
-import com.cts.dto.UsersResponseDTO;
+import com.cts.dto.CustomerRequestDTO;
+import com.cts.dto.CustomerResponseDTO;
 import com.cts.dto.VehicleRequestDTO;
 import com.cts.dto.VehicleResponseDTO;
-import com.cts.service.UsersService;
+import com.cts.service.CustomerService;
 import com.cts.service.VehicleService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -26,27 +26,27 @@ import lombok.AllArgsConstructor;
 @RequestMapping("/api/users")
 @Tag(name = "User Management", description = "APIs for managing user profiles and their vehicles")
 @AllArgsConstructor
-public class UsersController {
+public class CustomerController {
 
-    private final UsersService usersService;
+    private final CustomerService customerService;
     private final VehicleService vehicleService;
 
     @Operation(summary = "Create user profile", description = "Registers a new user profile with details like name, email, and contact info")
     @PostMapping("/{id}")
-    public UsersResponseDTO createProfile(@RequestBody @Valid UsersRequestDTO userDto,@PathVariable int id) {
-        return usersService.createProfile(id,userDto);
+    public CustomerResponseDTO createProfile(@RequestBody @Valid CustomerRequestDTO userDto,@PathVariable int id) {
+        return customerService.createProfile(id,userDto);
     }
 
     @Operation(summary = "Update user profile", description = "Updates an existing user profile using their ID as the identifier")
     @PutMapping("/{id}")
-    public UsersResponseDTO updateProfile(@PathVariable int id, @RequestBody @Valid UsersRequestDTO userDto) {
-        return usersService.updateProfile(id, userDto);
+    public CustomerResponseDTO updateProfile(@PathVariable int id, @RequestBody @Valid CustomerRequestDTO userDto) {
+        return customerService.updateProfile(id, userDto);
     }
 
     @Operation(summary = "View user profile", description = "Fetches details of a user profile by ID")
     @GetMapping("/{id}")
-    public UsersResponseDTO viewProfile(@PathVariable int id) {
-        return usersService.viewProfile(id);
+    public CustomerResponseDTO viewProfile(@PathVariable int id) {
+        return customerService.viewProfile(id);
     }
 
     @Operation(summary = "Register vehicle", description = "Registers a new vehicle under a user’s profile")
@@ -57,8 +57,7 @@ public class UsersController {
 
     @Operation(summary = "Update vehicle", description = "Updates details of a specific vehicle belonging to a user")
     @PutMapping("/{customerId}/vehicle/{id}")
-    public VehicleResponseDTO updateVehicle(@PathVariable int customerId, @PathVariable Integer id,
-                                            @RequestBody @Valid VehicleRequestDTO vehicleDto) {
+    public VehicleResponseDTO updateVehicle(@PathVariable int customerId, @PathVariable Integer id,@RequestBody @Valid VehicleRequestDTO vehicleDto) {
         return vehicleService.updateVehicle(customerId, id, vehicleDto);
     }
 

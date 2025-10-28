@@ -75,13 +75,14 @@
           <tags>persp.viewSC:org.eclipse.tm.terminal.view.ui.TerminalsView</tags>
           <tags>persp.showIn:org.eclipse.tm.terminal.view.ui.TerminalsView</tags>
           <tags>persp.viewSC:org.eclipse.ant.ui.views.AntView</tags>
+          <tags>persp.actionSet:org.eclipse.eclemma.ui.CoverageActionSet</tags>
           <tags>persp.editorOnboardingImageUri:platform:/plugin/org.eclipse.jdt.ui/$nl$/icons/full/onboarding_jperspective.svg</tags>
           <tags>persp.editorOnboardingText:Open a file or drop files here to open them.</tags>
           <tags>persp.editorOnboardingCommand:Find Actions$$$Ctrl+3</tags>
           <tags>persp.editorOnboardingCommand:Show Key Assist$$$Ctrl+Shift+L</tags>
           <tags>persp.editorOnboardingCommand:New$$$Ctrl+N</tags>
           <tags>persp.editorOnboardingCommand:Open Type$$$Ctrl+Shift+T</tags>
-          <children xsi:type="basic:PartSashContainer" xmi:id="__bKrM56mEfCJ3b4mi9_pjA" selectedElement="__bKrP56mEfCJ3b4mi9_pjA" horizontal="true">
+          <children xsi:type="basic:PartSashContainer" xmi:id="__bKrM56mEfCJ3b4mi9_pjA" selectedElement="__bKrNJ6mEfCJ3b4mi9_pjA" horizontal="true">
             <children xsi:type="basic:PartSashContainer" xmi:id="__bKrNJ6mEfCJ3b4mi9_pjA" containerData="2500" selectedElement="__bKrNZ6mEfCJ3b4mi9_pjA">
               <children xsi:type="basic:PartSashContainer" xmi:id="__bKrNZ6mEfCJ3b4mi9_pjA" containerData="6000" selectedElement="__bKrO56mEfCJ3b4mi9_pjA">
                 <children xsi:type="basic:PartStack" xmi:id="__bKrNp6mEfCJ3b4mi9_pjA" elementId="left" toBeRendered="false" containerData="6600">
@@ -104,6 +105,7 @@
                   </children>
                 </children>
                 <children xsi:type="basic:PartStack" xmi:id="__bKrO56mEfCJ3b4mi9_pjA" elementId="org.springframework.ide.eclipse.boot.dash.views.BootDashViewMStack" containerData="3400" selectedElement="__bKrPJ6mEfCJ3b4mi9_pjA">
+                  <tags>active</tags>
                   <children xsi:type="advanced:Placeholder" xmi:id="__bKrPJ6mEfCJ3b4mi9_pjA" elementId="org.springframework.ide.eclipse.boot.dash.views.BootDashView" ref="__bKEIp6mEfCJ3b4mi9_pjA" closeable="true">
                     <tags>View</tags>
                     <tags>categoryTag:Other</tags>
@@ -117,12 +119,11 @@
                 </children>
               </children>
             </children>
-            <children xsi:type="basic:PartSashContainer" xmi:id="__bKrP56mEfCJ3b4mi9_pjA" containerData="7500" selectedElement="__bKrQJ6mEfCJ3b4mi9_pjA">
+            <children xsi:type="basic:PartSashContainer" xmi:id="__bKrP56mEfCJ3b4mi9_pjA" containerData="7500" selectedElement="__bLSQJ6mEfCJ3b4mi9_pjA">
               <children xsi:type="basic:PartSashContainer" xmi:id="__bKrQJ6mEfCJ3b4mi9_pjA" containerData="7500" selectedElement="__bKrQp6mEfCJ3b4mi9_pjA" horizontal="true">
                 <children xsi:type="advanced:Placeholder" xmi:id="__bKrQZ6mEfCJ3b4mi9_pjA" elementId="org.eclipse.ui.editorss" containerData="7500" ref="__ay3wJ6mEfCJ3b4mi9_pjA"/>
-                <children xsi:type="basic:PartSashContainer" xmi:id="__bKrQp6mEfCJ3b4mi9_pjA" containerData="2500" selectedElement="__bKrQ56mEfCJ3b4mi9_pjA">
+                <children xsi:type="basic:PartSashContainer" xmi:id="__bKrQp6mEfCJ3b4mi9_pjA" containerData="2500" selectedElement="__bKrRZ6mEfCJ3b4mi9_pjA">
                   <children xsi:type="basic:PartStack" xmi:id="__bKrQ56mEfCJ3b4mi9_pjA" elementId="org.eclipse.mylyn.tasks.ui.views.tasksMStack" containerData="5000" selectedElement="__bKrRJ6mEfCJ3b4mi9_pjA">
-                    <tags>active</tags>
                     <children xsi:type="advanced:Placeholder" xmi:id="__bKrRJ6mEfCJ3b4mi9_pjA" elementId="org.eclipse.mylyn.tasks.ui.views.tasks" ref="__bI2AJ6mEfCJ3b4mi9_pjA" closeable="true">
                       <tags>View</tags>
                       <tags>categoryTag:Mylyn</tags>
@@ -333,8 +334,6 @@
       <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;view linkWithEditor=&quot;true&quot; presentation=&quot;org.eclipse.mylyn.tasks.ui.categorized&quot;>&#xD;&#xA;&lt;sorter groupBy=&quot;CATEGORY_QUERY&quot;>&#xD;&#xA;&lt;sorter>&#xD;&#xA;&lt;sortorg.eclipse.mylyn.tasks.ui.scheduled0 sortDirection=&quot;1&quot; sortKey=&quot;DUE_DATE&quot;/>&#xD;&#xA;&lt;sortorg.eclipse.mylyn.tasks.ui.scheduled1 sortDirection=&quot;1&quot; sortKey=&quot;SCHEDULED_DATE&quot;/>&#xD;&#xA;&lt;sortorg.eclipse.mylyn.tasks.ui.scheduled2 sortDirection=&quot;1&quot; sortKey=&quot;PRIORITY&quot;/>&#xD;&#xA;&lt;sortorg.eclipse.mylyn.tasks.ui.scheduled3 sortDirection=&quot;1&quot; sortKey=&quot;RANK&quot;/>&#xD;&#xA;&lt;sortorg.eclipse.mylyn.tasks.ui.scheduled4 sortDirection=&quot;1&quot; sortKey=&quot;DATE_CREATED&quot;/>&#xD;&#xA;&lt;sortorg.eclipse.mylyn.tasks.ui.scheduled5 sortDirection=&quot;1&quot; sortKey=&quot;NONE&quot;/>&#xD;&#xA;&lt;sortorg.eclipse.mylyn.tasks.ui.scheduled6 sortDirection=&quot;1&quot; sortKey=&quot;NONE&quot;/>&#xD;&#xA;&lt;sortorg.eclipse.mylyn.tasks.ui.scheduled7 sortDirection=&quot;1&quot; sortKey=&quot;NONE&quot;/>&#xD;&#xA;&lt;sortorg.eclipse.mylyn.tasks.ui.scheduled8 sortDirection=&quot;1&quot; sortKey=&quot;NONE&quot;/>&#xD;&#xA;&lt;sortorg.eclipse.mylyn.tasks.ui.categorized0 sortDirection=&quot;1&quot; sortKey=&quot;PRIORITY&quot;/>&#xD;&#xA;&lt;sortorg.eclipse.mylyn.tasks.ui.categorized1 sortDirection=&quot;1&quot; sortKey=&quot;RANK&quot;/>&#xD;&#xA;&lt;sortorg.eclipse.mylyn.tasks.ui.categorized2 sortDirection=&quot;1&quot; sortKey=&quot;DATE_CREATED&quot;/>&#xD;&#xA;&lt;sortorg.eclipse.mylyn.tasks.ui.categorized3 sortDirection=&quot;1&quot; sortKey=&quot;NONE&quot;/>&#xD;&#xA;&lt;sortorg.eclipse.mylyn.tasks.ui.categorized4 sortDirection=&quot;1&quot; sortKey=&quot;NONE&quot;/>&#xD;&#xA;&lt;sortorg.eclipse.mylyn.tasks.ui.categorized5 sortDirection=&quot;1&quot; sortKey=&quot;NONE&quot;/>&#xD;&#xA;&lt;sortorg.eclipse.mylyn.tasks.ui.categorized6 sortDirection=&quot;1&quot; sortKey=&quot;NONE&quot;/>&#xD;&#xA;&lt;sortorg.eclipse.mylyn.tasks.ui.categorized7 sortDirection=&quot;1&quot; sortKey=&quot;NONE&quot;/>&#xD;&#xA;&lt;sortorg.eclipse.mylyn.tasks.ui.categorized8 sortDirection=&quot;1&quot; sortKey=&quot;NONE&quot;/>&#xD;&#xA;&lt;/sorter>&#xD;&#xA;&lt;/sorter>&#xD;&#xA;&lt;filteredTreeFindHistory/>&#xD;&#xA;&lt;/view>"/>
       <tags>View</tags>
       <tags>categoryTag:Mylyn</tags>
-      <tags>active</tags>
-      <tags>activeOnClose</tags>
       <menus xmi:id="_AXZp8J6nEfCJ3b4mi9_pjA" elementId="org.eclipse.mylyn.tasks.ui.views.tasks">
         <tags>ViewMenu</tags>
         <tags>menuContribution:menu</tags>
@@ -365,6 +364,8 @@
       <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;view/>"/>
       <tags>View</tags>
       <tags>categoryTag:Other</tags>
+      <tags>active</tags>
+      <tags>activeOnClose</tags>
       <menus xmi:id="_ANFQUJ6nEfCJ3b4mi9_pjA" elementId="org.springframework.ide.eclipse.boot.dash.views.BootDashView">
         <tags>ViewMenu</tags>
         <tags>menuContribution:menu</tags>
@@ -390,7 +391,7 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="__FQsoJ6mEfCJ3b4mi9_pjA" elementId="org.eclipse.ui.workbench.file">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_N_U0gKTDEfCaStECt5pJWA" elementId="print" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/print_edit.svg" tooltip="Print" command="_-PQ44p6mEfCJ3b4mi9_pjA"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_mK2LcLO4EfCIuaAmHqtEHw" elementId="print" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/print_edit.svg" tooltip="Print" command="_-PQ44p6mEfCJ3b4mi9_pjA"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="__FRTsJ6mEfCJ3b4mi9_pjA" elementId="group.edit" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -398,8 +399,8 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="__FRTsp6mEfCJ3b4mi9_pjA" elementId="org.eclipse.ui.workbench.edit">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_N_XQwKTDEfCaStECt5pJWA" elementId="undo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/undo_edit.svg" tooltip="Undo" enabled="false" command="_-PKLGZ6mEfCJ3b4mi9_pjA"/>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_N_Ye4KTDEfCaStECt5pJWA" elementId="redo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/redo_edit.svg" tooltip="Redo" enabled="false" command="_-PMnbZ6mEfCJ3b4mi9_pjA"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_mK3ZkLO4EfCIuaAmHqtEHw" elementId="undo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/undo_edit.svg" tooltip="Undo" enabled="false" command="_-PKLGZ6mEfCJ3b4mi9_pjA"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_mK4AoLO4EfCIuaAmHqtEHw" elementId="redo" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/redo_edit.svg" tooltip="Redo" enabled="false" command="_-PMnbZ6mEfCJ3b4mi9_pjA"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="__FRTs56mEfCJ3b4mi9_pjA" elementId="additions" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -420,7 +421,7 @@
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="__FR6wp6mEfCJ3b4mi9_pjA" elementId="org.eclipse.ui.workbench.navigate">
         <tags>Draggable</tags>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_N_ZtAKTDEfCaStECt5pJWA" elementId="org.eclipse.ui.window.pinEditor" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/pin_editor.svg" tooltip="Pin Editor" enabled="false" type="Check" command="_-PQRxp6mEfCJ3b4mi9_pjA"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_mK4nsLO4EfCIuaAmHqtEHw" elementId="org.eclipse.ui.window.pinEditor" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/pin_editor.svg" tooltip="Pin Editor" enabled="false" type="Check" command="_-PQRxp6mEfCJ3b4mi9_pjA"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="__FSh0J6mEfCJ3b4mi9_pjA" elementId="group.editor" toBeRendered="false">
         <tags>toolbarSeparator</tags>
@@ -460,7 +461,20 @@
         <tags>Draggable</tags>
       </children>
     </trimBars>
-    <trimBars xmi:id="_-NhzaJ6mEfCJ3b4mi9_pjA" elementId="org.eclipse.ui.trim.vertical2" contributorURI="platform:/plugin/org.eclipse.platform" side="Right"/>
+    <trimBars xmi:id="_-NhzaJ6mEfCJ3b4mi9_pjA" elementId="org.eclipse.ui.trim.vertical2" contributorURI="platform:/plugin/org.eclipse.platform" toBeRendered="false" side="Right">
+      <children xsi:type="menu:ToolControl" xmi:id="_YZ9ZALO5EfCIuaAmHqtEHw" elementId="org.eclipse.mylyn.tasks.ui.views.tasksMStack(IDEWindow).(org.eclipse.jdt.ui.JavaPerspective)" toBeRendered="false" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.minmax.TrimStack">
+        <tags>TrimStack</tags>
+        <tags>Draggable</tags>
+      </children>
+      <children xsi:type="menu:ToolControl" xmi:id="_YbWgILO5EfCIuaAmHqtEHw" elementId="right(IDEWindow).(org.eclipse.jdt.ui.JavaPerspective)" toBeRendered="false" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.minmax.TrimStack">
+        <tags>TrimStack</tags>
+        <tags>Draggable</tags>
+      </children>
+      <children xsi:type="menu:ToolControl" xmi:id="_Yb3dgLO5EfCIuaAmHqtEHw" elementId="bottom(IDEWindow).(org.eclipse.jdt.ui.JavaPerspective)" toBeRendered="false" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.minmax.TrimStack">
+        <tags>TrimStack</tags>
+        <tags>Draggable</tags>
+      </children>
+    </trimBars>
   </children>
   <bindingTables xmi:id="_-NhzaZ6mEfCJ3b4mi9_pjA" contributorURI="platform:/plugin/org.eclipse.platform" bindingContext="_-Nhzap6mEfCJ3b4mi9_pjA">
     <bindings xmi:id="_-QUBo56mEfCJ3b4mi9_pjA" keySequence="CTRL+1" command="_-PI8-p6mEfCJ3b4mi9_pjA"/>
@@ -716,6 +730,16 @@
     <bindings xmi:id="_-Qluc56mEfCJ3b4mi9_pjA" keySequence="ALT+SHIFT+D O" command="_-PN1f56mEfCJ3b4mi9_pjA"/>
     <bindings xmi:id="_-QludJ6mEfCJ3b4mi9_pjA" keySequence="ALT+SHIFT+D P" command="_-PQ43p6mEfCJ3b4mi9_pjA"/>
     <bindings xmi:id="_-QludZ6mEfCJ3b4mi9_pjA" keySequence="ALT+SHIFT+D Q" command="_-PMnW56mEfCJ3b4mi9_pjA"/>
+    <bindings xmi:id="_V8254LO4EfCWnv7cnUaDbw" keySequence="CTRL+SHIFT+F11" command="_V7fA8LO4EfCWnv7cnUaDbw"/>
+    <bindings xmi:id="_V8254bO4EfCWnv7cnUaDbw" keySequence="ALT+SHIFT+E E" command="_V7fA57O4EfCWnv7cnUaDbw"/>
+    <bindings xmi:id="_V8254rO4EfCWnv7cnUaDbw" keySequence="ALT+SHIFT+E G" command="_V7fA7LO4EfCWnv7cnUaDbw"/>
+    <bindings xmi:id="_V82547O4EfCWnv7cnUaDbw" keySequence="ALT+SHIFT+E J" command="_V7fA4rO4EfCWnv7cnUaDbw"/>
+    <bindings xmi:id="_V8255LO4EfCWnv7cnUaDbw" keySequence="ALT+SHIFT+E S" command="_V7fA7rO4EfCWnv7cnUaDbw"/>
+    <bindings xmi:id="_V8255bO4EfCWnv7cnUaDbw" keySequence="ALT+SHIFT+E T" command="_V7fA5rO4EfCWnv7cnUaDbw"/>
+    <bindings xmi:id="_V8255rO4EfCWnv7cnUaDbw" keySequence="ALT+SHIFT+E L" command="_V7fA5LO4EfCWnv7cnUaDbw"/>
+    <bindings xmi:id="_V82557O4EfCWnv7cnUaDbw" keySequence="ALT+SHIFT+E N" command="_V7fA-bO4EfCWnv7cnUaDbw"/>
+    <bindings xmi:id="_V9Aq4LO4EfCWnv7cnUaDbw" keySequence="ALT+SHIFT+E P" command="_V7fA4LO4EfCWnv7cnUaDbw"/>
+    <bindings xmi:id="_V9Aq4bO4EfCWnv7cnUaDbw" keySequence="ALT+SHIFT+E R" command="_V7fA67O4EfCWnv7cnUaDbw"/>
   </bindingTables>
   <bindingTables xmi:id="_-QSMcZ6mEfCJ3b4mi9_pjA" elementId="org.eclipse.mylyn.tasks.ui.views.tasks" bindingContext="_-PYNh56mEfCJ3b4mi9_pjA">
     <bindings xmi:id="_-QSMcp6mEfCJ3b4mi9_pjA" keySequence="CTRL+CR" command="_-PJkF56mEfCJ3b4mi9_pjA"/>
@@ -951,6 +975,7 @@
   <bindingTables xmi:id="__a3wS56mEfCJ3b4mi9_pjA" bindingContext="__a3wSp6mEfCJ3b4mi9_pjA"/>
   <bindingTables xmi:id="__a3wTZ6mEfCJ3b4mi9_pjA" bindingContext="__a3wTJ6mEfCJ3b4mi9_pjA"/>
   <bindingTables xmi:id="__a3wT56mEfCJ3b4mi9_pjA" bindingContext="__a3wTp6mEfCJ3b4mi9_pjA"/>
+  <bindingTables xmi:id="_XBnigbO4EfCWnv7cnUaDbw" bindingContext="_XBnigLO4EfCWnv7cnUaDbw"/>
   <rootContext xmi:id="_-Nhzap6mEfCJ3b4mi9_pjA" elementId="org.eclipse.ui.contexts.dialogAndWindow" contributorURI="platform:/plugin/org.eclipse.platform" name="In Dialogs and Windows" description="Either a dialog or a window is open">
     <children xmi:id="_-Nhza56mEfCJ3b4mi9_pjA" elementId="org.eclipse.ui.contexts.window" contributorURI="platform:/plugin/org.eclipse.platform" name="In Windows" description="A window is open">
       <children xmi:id="_-NhzbJ6mEfCJ3b4mi9_pjA" elementId="org.eclipse.e4.ui.contexts.views" contributorURI="platform:/plugin/org.eclipse.platform" name="%bindingcontext.name.bindingView"/>
@@ -1036,6 +1061,7 @@
   <rootContext xmi:id="__a3wSp6mEfCJ3b4mi9_pjA" elementId="org.eclipse.wst.server.ui.new.actionSet" name="Auto::org.eclipse.wst.server.ui.new.actionSet"/>
   <rootContext xmi:id="__a3wTJ6mEfCJ3b4mi9_pjA" elementId="org.eclipse.wst.server.ui.internal.webbrowser.actionSet" name="Auto::org.eclipse.wst.server.ui.internal.webbrowser.actionSet"/>
   <rootContext xmi:id="__a3wTp6mEfCJ3b4mi9_pjA" elementId="org.springsource.ide.eclipse.commons.launch.actionSet" name="Auto::org.springsource.ide.eclipse.commons.launch.actionSet"/>
+  <rootContext xmi:id="_XBnigLO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.CoverageActionSet" name="Auto::org.eclipse.eclemma.ui.CoverageActionSet"/>
   <descriptors xmi:id="_-W38oJ6mEfCJ3b4mi9_pjA" elementId="org.eclipse.e4.ui.compatibility.editor" allowMultiple="true" category="org.eclipse.e4.primaryDataStack" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor">
     <tags>Editor</tags>
     <tags>removeOnHide</tags>
@@ -1498,6 +1524,12 @@
     <persistedState key="originalCompatibilityViewBundle" value="org.springframework.tooling.ls.eclipse.gotosymbol"/>
     <tags>View</tags>
     <tags>categoryTag:Other</tags>
+  </descriptors>
+  <descriptors xmi:id="_XBcjYLO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.CoverageView" label="Coverage" iconURI="platform:/plugin/org.eclipse.eclemma.ui/icons/full/eview16/coverage.png" tooltip="" category="Java" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.eclemma.internal.ui.coverageview.CoverageView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.eclemma.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:Java</tags>
   </descriptors>
   <trimContributions xmi:id="_2r10UF9tEeO-yojH_y4TJA" elementId="org.eclipse.ui.ide.application.trimcontribution.QuickAccess" contributorURI="platform:/plugin/org.eclipse.ui.ide.application" toBeRendered="false" parentId="org.eclipse.ui.main.toolbar" positionInParent="last">
     <children xsi:type="menu:ToolControl" xmi:id="_76uUAF9tEeO-yojH_y4TJA" elementId="Spacer Glue" contributorURI="platform:/plugin/org.eclipse.ui.ide.application" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.renderers.swt/org.eclipse.e4.ui.workbench.renderers.swt.LayoutModifierToolControl">
@@ -2580,6 +2612,38 @@
   <commands xmi:id="_-3QF0J6mEfCJ3b4mi9_pjA" elementId="AUTOGEN:::org.eclipse.mylyn.tasks.ui.actions.view/org.eclipse.mylyn.doc.legend.show.action" commandName="Show UI Legend" description="Show Tasks UI Legend" category="_-O8v2J6mEfCJ3b4mi9_pjA"/>
   <commands xmi:id="_-3QF0Z6mEfCJ3b4mi9_pjA" elementId="AUTOGEN:::org.eclipse.mylyn.tasks.ui.actions.view/org.eclipse.mylyn.context.ui.actions.tasklist.focus" commandName="Focus on Workweek" description="Focus on Workweek" category="_-O8v2J6mEfCJ3b4mi9_pjA"/>
   <commands xmi:id="_-3Qs4J6mEfCJ3b4mi9_pjA" elementId="AUTOGEN:::org.eclipse.pde.ui.logViewActions/org.eclipse.jdt.debug.ui.LogViewActions.showStackTrace" commandName="Show Stack Trace in Console View" description="Show Stack Trace in Console View" category="_-O8v2J6mEfCJ3b4mi9_pjA"/>
+  <commands xmi:id="_V7fA4LO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.junitPluginShortcut.coverage" commandName="Coverage JUnit Plug-in Test" description="Coverage JUnit Plug-in Test" category="_-O8vz56mEfCJ3b4mi9_pjA"/>
+  <commands xmi:id="_V7fA4bO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.hideUnusedElements" commandName="Hide Unused Elements" category="_V7ZhUbO4EfCWnv7cnUaDbw"/>
+  <commands xmi:id="_V7fA4rO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.localJavaShortcut.coverage" commandName="Coverage Java Application" description="Coverage Java Application" category="_-O8vz56mEfCJ3b4mi9_pjA"/>
+  <commands xmi:id="_V7fA47O4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.exportSession" commandName="Export Session..." category="_V7ZhUbO4EfCWnv7cnUaDbw"/>
+  <commands xmi:id="_V7fA5LO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.scalaShortcut.coverage" commandName="Coverage Scala Application" description="Coverage Scala Application" category="_-O8vz56mEfCJ3b4mi9_pjA"/>
+  <commands xmi:id="_V7fA5bO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.dumpExecutionData" commandName="Dump Execution Data" category="_V7ZhUbO4EfCWnv7cnUaDbw"/>
+  <commands xmi:id="_V7fA5rO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.junitShortcut.coverage" commandName="Coverage JUnit Test" description="Coverage JUnit Test" category="_-O8vz56mEfCJ3b4mi9_pjA"/>
+  <commands xmi:id="_V7fA57O4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.workbenchShortcut.coverage" commandName="Coverage Eclipse Application" description="Coverage Eclipse Application" category="_-O8vz56mEfCJ3b4mi9_pjA"/>
+  <commands xmi:id="_V7fA6LO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.commands.OpenCoverageConfiguration" commandName="Coverage Configurations..." description="Coverage Configurations..." category="_-O8vz56mEfCJ3b4mi9_pjA"/>
+  <commands xmi:id="_V7fA6bO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.openSessionExecutionData" commandName="Open Execution Data" category="_V7ZhUbO4EfCWnv7cnUaDbw"/>
+  <commands xmi:id="_V7fA6rO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.relaunchSession" commandName="Relaunch Coverage Session" category="_V7ZhUbO4EfCWnv7cnUaDbw"/>
+  <commands xmi:id="_V7fA67O4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.junitRAPShortcut.coverage" commandName="Coverage RAP JUnit Test" description="Coverage RAP JUnit Test" category="_-O8vz56mEfCJ3b4mi9_pjA"/>
+  <commands xmi:id="_V7fA7LO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.testNgSuiteShortcut.coverage" commandName="Coverage TestNG Suite" description="Coverage TestNG Suite" category="_-O8vz56mEfCJ3b4mi9_pjA"/>
+  <commands xmi:id="_V7fA7bO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.removeActiveSession" commandName="Remove Active Session" category="_V7ZhUbO4EfCWnv7cnUaDbw"/>
+  <commands xmi:id="_V7fA7rO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.swtBotJunitShortcut.coverage" commandName="Coverage SWTBot Test" description="Coverage SWTBot Test" category="_-O8vz56mEfCJ3b4mi9_pjA"/>
+  <commands xmi:id="_V7fA77O4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.linkWithSelection" commandName="Link with Current Selection" category="_V7ZhUbO4EfCWnv7cnUaDbw"/>
+  <commands xmi:id="_V7fA8LO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.commands.CoverageLast" commandName="Coverage" description="Coverage" category="_-O8vz56mEfCJ3b4mi9_pjA"/>
+  <commands xmi:id="_V7fA8bO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.resetOnDump" commandName="Reset on Dump" category="_V7ZhUbO4EfCWnv7cnUaDbw"/>
+  <commands xmi:id="_V7fA8rO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.selectRootElements" commandName="Select Root Elements" category="_V7ZhUbO4EfCWnv7cnUaDbw">
+    <parameters xmi:id="_V7fA87O4EfCWnv7cnUaDbw" elementId="type" name="type" optional="false"/>
+  </commands>
+  <commands xmi:id="_V7fA9LO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.removeAllSessions" commandName="Remove All Sessions" category="_V7ZhUbO4EfCWnv7cnUaDbw"/>
+  <commands xmi:id="_V7fA9bO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.mergeSessions" commandName="Merge Sessions" category="_V7ZhUbO4EfCWnv7cnUaDbw"/>
+  <commands xmi:id="_V7fA9rO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.selectCounters" commandName="Select Counters" category="_V7ZhUbO4EfCWnv7cnUaDbw">
+    <parameters xmi:id="_V7fA97O4EfCWnv7cnUaDbw" elementId="type" name="type" optional="false"/>
+  </commands>
+  <commands xmi:id="_V7fA-LO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.importSession" commandName="Import Session..." category="_V7ZhUbO4EfCWnv7cnUaDbw"/>
+  <commands xmi:id="_V7fA-bO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.testNgShortcut.coverage" commandName="Coverage TestNG Test" description="Coverage TestNG Test" category="_-O8vz56mEfCJ3b4mi9_pjA"/>
+  <commands xmi:id="_V7fA-rO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui.selectActiveSession" commandName="Select Active Session..." category="_V7ZhUbO4EfCWnv7cnUaDbw"/>
+  <commands xmi:id="_W-mqwLO4EfCWnv7cnUaDbw" elementId="AUTOGEN:::org.eclipse.eclemma.ui.CoverageActionSet/org.eclipse.eclemma.ui.actions.CoverageDropDownAction" commandName="Coverage" category="_-O8v2J6mEfCJ3b4mi9_pjA"/>
+  <commands xmi:id="_W-mqwbO4EfCWnv7cnUaDbw" elementId="AUTOGEN:::org.eclipse.eclemma.ui.CoverageActionSet/org.eclipse.eclemma.ui.actions.CoverageAsAction" commandName="Coverage As" category="_-O8v2J6mEfCJ3b4mi9_pjA"/>
+  <commands xmi:id="_W-n44LO4EfCWnv7cnUaDbw" elementId="AUTOGEN:::org.eclipse.eclemma.ui.CoverageActionSet/org.eclipse.eclemma.ui.actions.CoverageHistoryAction" commandName="Coverage History" category="_-O8v2J6mEfCJ3b4mi9_pjA"/>
   <addons xmi:id="_-Nhzbp6mEfCJ3b4mi9_pjA" elementId="org.eclipse.e4.core.commands.service" contributorURI="platform:/plugin/org.eclipse.platform" contributionURI="bundleclass://org.eclipse.e4.core.commands/org.eclipse.e4.core.commands.CommandServiceAddon"/>
   <addons xmi:id="_-Nhzb56mEfCJ3b4mi9_pjA" elementId="org.eclipse.e4.ui.contexts.service" contributorURI="platform:/plugin/org.eclipse.platform" contributionURI="bundleclass://org.eclipse.e4.ui.services/org.eclipse.e4.ui.services.ContextServiceAddon"/>
   <addons xmi:id="_-NhzcJ6mEfCJ3b4mi9_pjA" elementId="org.eclipse.e4.ui.bindings.service" contributorURI="platform:/plugin/org.eclipse.platform" contributionURI="bundleclass://org.eclipse.e4.ui.bindings/org.eclipse.e4.ui.bindings.BindingServiceAddon"/>
@@ -2591,7 +2655,7 @@
   <addons xmi:id="_-Niacp6mEfCJ3b4mi9_pjA" elementId="MinMax Addon" contributorURI="platform:/plugin/org.eclipse.platform" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.minmax.MinMaxAddon"/>
   <addons xmi:id="_-Niac56mEfCJ3b4mi9_pjA" elementId="org.eclipse.ui.workbench.addon.0" contributorURI="platform:/plugin/org.eclipse.platform" contributionURI="bundleclass://org.eclipse.e4.ui.workbench/org.eclipse.e4.ui.internal.workbench.addons.HandlerProcessingAddon"/>
   <addons xmi:id="_-OKFgJ6mEfCJ3b4mi9_pjA" elementId="SplitterAddon" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.splitteraddon.SplitterAddon"/>
-  <addons xmi:id="_NGUI4aTDEfCaStECt5pJWA" elementId="org.eclipse.ui.ide.addon.0" contributionURI="bundleclass://org.eclipse.ui.ide/org.eclipse.ui.internal.ide.addons.SaveAllDirtyPartsAddon"/>
+  <addons xmi:id="_lBqV0LO4EfCIuaAmHqtEHw" elementId="org.eclipse.ui.ide.addon.0" contributionURI="bundleclass://org.eclipse.ui.ide/org.eclipse.ui.internal.ide.addons.SaveAllDirtyPartsAddon"/>
   <addons xmi:id="_dz0JgGOlEeSMMaPQU2nlzw" elementId="org.eclipse.ui.ide.application.addon.0" contributorURI="platform:/plugin/org.eclipse.ui.ide.application" contributionURI="bundleclass://org.eclipse.ui.ide.application/org.eclipse.ui.internal.ide.application.addons.ModelCleanupAddon"/>
   <categories xmi:id="_-O8vsJ6mEfCJ3b4mi9_pjA" elementId="org.eclipse.team.ui.category.team" name="Version control (Team)" description="Actions that apply when working with a version control system"/>
   <categories xmi:id="_-O8vsZ6mEfCJ3b4mi9_pjA" elementId="org.eclipse.ui.category.views" name="Views" description="Commands for opening views"/>
@@ -2634,4 +2698,5 @@
   <categories xmi:id="_-O8v1p6mEfCJ3b4mi9_pjA" elementId="org.eclipse.pde.runtime.spy.commands.category" name="Spy"/>
   <categories xmi:id="_-O8v156mEfCJ3b4mi9_pjA" elementId="org.eclipse.pde.ui.category.source" name="Manifest Editor Source" description="PDE Source Page actions"/>
   <categories xmi:id="_-O8v2J6mEfCJ3b4mi9_pjA" elementId="org.eclipse.core.commands.categories.autogenerated" name="Uncategorized" description="Commands that were either auto-generated or have no category"/>
+  <categories xmi:id="_V7ZhUbO4EfCWnv7cnUaDbw" elementId="org.eclipse.eclemma.ui" name="EclEmma Code Coverage"/>
 </application:Application>

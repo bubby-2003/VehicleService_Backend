@@ -2,6 +2,7 @@
 <section name="Workbench">
 	<list key="installedFeatures">
 		<item value="org.eclipse.buildship:3.1.10.v20240802-1314"/>
+		<item value="org.eclipse.eclemma.feature:3.1.10.202505212130"/>
 		<item value="org.eclipse.egit.gitflow.feature:7.3.0.202506031305-r"/>
 		<item value="org.eclipse.egit:7.3.0.202506031305-r"/>
 		<item value="org.eclipse.emf.common:2.35.0.v20250401-0947"/>

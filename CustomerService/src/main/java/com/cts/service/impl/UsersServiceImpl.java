@@ -28,9 +28,10 @@ public class UsersServiceImpl implements UsersService {
 
         Customer user = modelMapper.map(userDto, Customer.class);
         user.setAuthId(existingAuth.getId());
-
         Customer savedUser = usersRepository.save(user);
-        return modelMapper.map(savedUser, UsersResponseDTO.class);
+        UsersResponseDTO response =  modelMapper.map(savedUser, UsersResponseDTO.class);
+        response.setEmail(existingAuth.getEmail());
+        return response;
     }
 
     @Override

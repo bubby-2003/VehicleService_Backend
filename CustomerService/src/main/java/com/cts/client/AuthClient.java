@@ -17,7 +17,7 @@ public interface AuthClient {
     public Optional<Auth> getByUserId(@PathVariable int  id);
 	
 	@GetMapping("/app1/api/auth")
-    public Optional<Auth> getByUserEmail(@RequestParam String  email);
+    public Auth getByUserEmail(@RequestParam String  email);
 	
 
 }

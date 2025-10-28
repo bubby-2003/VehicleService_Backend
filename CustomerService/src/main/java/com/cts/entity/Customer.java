@@ -1,5 +1,7 @@
 package com.cts.entity;
 
+import com.cts.enums.CustomerStatus;
+
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -14,9 +16,10 @@ public class Customer {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;   
+    private int id;   
 
-    private Integer authId;  
+    @Column(unique = true,nullable = false)
+    private int authId;  
     
     private String firstName;
     private String lastName;
@@ -24,11 +27,8 @@ public class Customer {
     private String phone;
 
     @Enumerated(EnumType.STRING)
-    private Status status = Status.active;
+    private CustomerStatus status = CustomerStatus.ACTIVE;
 
-    public enum Status {
-        active, inActive
-    }
 
 
 }

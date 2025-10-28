@@ -38,4 +38,9 @@ public class GlobalExceptionHandler {
         log.warn("Missing field error: {}", ex.getMessage());
         return new ResponseEntity<>("Missing field: " + ex.getMessage(), HttpStatus.BAD_REQUEST);
     }
+    @ExceptionHandler(ResourceAlreadyExist.class)
+    public ResponseEntity<String> handleResourceExist(ResourceAlreadyExist ex) {
+        log.warn("Resource Already Exists ", ex.getMessage());
+        return new ResponseEntity<>("ResourceAlreadyExist: " + ex.getMessage(), HttpStatus.CONFLICT);
+    }
 }

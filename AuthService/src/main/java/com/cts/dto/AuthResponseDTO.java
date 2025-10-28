@@ -7,6 +7,7 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 public class AuthResponseDTO {
+	private int id;
     private String email;
     private AuthRole role;
 }

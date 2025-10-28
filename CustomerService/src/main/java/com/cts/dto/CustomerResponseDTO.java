@@ -1,6 +1,6 @@
 package com.cts.dto;
 
-import com.cts.entity.Customer.Status;
+import com.cts.enums.CustomerStatus;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -16,5 +16,7 @@ public class CustomerResponseDTO {
     private String address;
     private String phone;
     private String email;
-    private Status status;
+    private CustomerStatus status;
+    
+    
 }

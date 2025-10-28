@@ -32,9 +32,9 @@ public class CustomerController {
     private final VehicleService vehicleService;
 
     @Operation(summary = "Create user profile", description = "Registers a new user profile with details like name, email, and contact info")
-    @PostMapping("/{id}")
-    public CustomerResponseDTO createProfile(@RequestBody @Valid CustomerRequestDTO userDto,@PathVariable int id) {
-        return customerService.createProfile(id,userDto);
+    @PostMapping
+    public CustomerResponseDTO createProfile(@RequestBody @Valid CustomerRequestDTO userDto) {
+        return customerService.createProfile(userDto);
     }
 
     @Operation(summary = "Update user profile", description = "Updates an existing user profile using their ID as the identifier")

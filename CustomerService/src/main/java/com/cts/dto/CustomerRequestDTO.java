@@ -1,6 +1,7 @@
 package com.cts.dto;
 
-import com.cts.entity.Customer.Status;
+import com.cts.enums.CustomerStatus;
+
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -38,5 +39,5 @@ public class CustomerRequestDTO {
     private String phone;
 
     @NotNull(message = "Status is required")
-    private Status status;
+    private CustomerStatus status;
 }

@@ -9,7 +9,7 @@ import lombok.Data;
 public class Auth {	 
 	
 
-	private Integer id; 
+	private int id; 
 	 
    private String email;
    

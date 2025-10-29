@@ -1,23 +1,22 @@
 package com.cts.controller;
 
-import java.util.List;
-
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.cts.client.AuthClient;
 import com.cts.dto.CustomerRequestDTO;
-import com.cts.dto.CustomerResponseDTO;
 import com.cts.dto.VehicleRequestDTO;
-import com.cts.dto.VehicleResponseDTO;
+import com.cts.pojos.Auth;
 import com.cts.service.CustomerService;
 import com.cts.service.VehicleService;
 
-import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -30,46 +29,121 @@ public class CustomerController {
 
     private final CustomerService customerService;
     private final VehicleService vehicleService;
+    private final AuthClient authClient;
 
-    @Operation(summary = "Create user profile", description = "Registers a new user profile with details like name, email, and contact info")
     @PostMapping
-    public CustomerResponseDTO createProfile(@RequestBody @Valid CustomerRequestDTO userDto) {
-        return customerService.createProfile(userDto);
+    public ResponseEntity<?> createProfile(@RequestBody @Valid CustomerRequestDTO userDto,
+                                           @RequestHeader(value = "X-Role", defaultValue = "") String role,
+                                           @RequestHeader(value = "X-Email", defaultValue = "") String email) {
+        if ("USER".equals(role)) {
+            if (!userDto.getEmail().equalsIgnoreCase(email)) {
+                return ResponseEntity.status(403).body("Users can only create their own profile.");
+            }
+        } else if (!"ADMIN".equals(role)) {
+            return ResponseEntity.status(403).body("Access denied.");
+        }
+
+        return ResponseEntity.ok(customerService.createProfile(userDto));
     }
 
-    @Operation(summary = "Update user profile", description = "Updates an existing user profile using their ID as the identifier")
     @PutMapping("/{id}")
-    public CustomerResponseDTO updateProfile(@PathVariable int id, @RequestBody @Valid CustomerRequestDTO userDto) {
-        return customerService.updateProfile(id, userDto);
+    public ResponseEntity<?> updateProfile(@PathVariable int id,
+                                           @RequestBody @Valid CustomerRequestDTO userDto,
+                                           @RequestHeader(value = "X-Role", defaultValue = "") String role,
+                                           @RequestHeader(value = "X-Email", defaultValue = "") String email) {
+        if ("USER".equals(role)) {
+            Auth auth = authClient.getByUserEmail(email);
+            if (auth == null || auth.getId() != id) {
+                return ResponseEntity.status(403).body("Users can only update their own profile.");
+            }
+        } else if (!"ADMIN".equals(role)) {
+            return ResponseEntity.status(403).body("Access denied.");
+        }
+
+        return ResponseEntity.ok(customerService.updateProfile(id, userDto));
     }
 
-    @Operation(summary = "View user profile", description = "Fetches details of a user profile by ID")
     @GetMapping("/{id}")
-    public CustomerResponseDTO viewProfile(@PathVariable int id) {
-        return customerService.viewProfile(id);
+    public ResponseEntity<?> viewProfile(@PathVariable int id,
+                                         @RequestHeader(value = "X-Role", defaultValue = "") String role,
+                                         @RequestHeader(value = "X-Email", defaultValue = "") String email) {
+        if ("USER".equals(role)) {
+            Auth auth = authClient.getByUserEmail(email);
+            if (auth == null || auth.getId() != id) {
+                return ResponseEntity.status(403).body("Users can only view their own profile.");
+            }
+        } else if (!"ADMIN".equals(role)) {
+            return ResponseEntity.status(403).body("Access denied.");
+        }
+
+        return ResponseEntity.ok(customerService.viewProfile(id));
     }
 
-    @Operation(summary = "Register vehicle", description = "Registers a new vehicle under a user’s profile")
     @PostMapping("/{id}/vehicle")
-    public VehicleResponseDTO registerVehicle(@RequestBody @Valid VehicleRequestDTO vehicleDto, @PathVariable int id) {
-        return vehicleService.registerVehicle(vehicleDto, id);
+    public ResponseEntity<?> registerVehicle(@RequestBody @Valid VehicleRequestDTO vehicleDto,
+                                             @PathVariable int id,
+                                             @RequestHeader(value = "X-Role", defaultValue = "") String role,
+                                             @RequestHeader(value = "X-Email", defaultValue = "") String email) {
+        if ("USER".equals(role)) {
+            if (!vehicleDto.getEmail().equalsIgnoreCase(email)) {
+                return ResponseEntity.status(403).body("Users can only register vehicles under their own profile.");
+            }
+        } else if (!"ADMIN".equals(role)) {
+            return ResponseEntity.status(403).body("Access denied.");
+        }
+
+        return ResponseEntity.ok(vehicleService.registerVehicle(vehicleDto, id));
     }
 
-    @Operation(summary = "Update vehicle", description = "Updates details of a specific vehicle belonging to a user")
     @PutMapping("/{customerId}/vehicle/{id}")
-    public VehicleResponseDTO updateVehicle(@PathVariable int customerId, @PathVariable Integer id,@RequestBody @Valid VehicleRequestDTO vehicleDto) {
-        return vehicleService.updateVehicle(customerId, id, vehicleDto);
+    public ResponseEntity<?> updateVehicle(@PathVariable int customerId,
+                                           @PathVariable Integer id,
+                                           @RequestBody @Valid VehicleRequestDTO vehicleDto,
+                                           @RequestHeader(value = "X-Role", defaultValue = "") String role,
+                                           @RequestHeader(value = "X-Email", defaultValue = "") String email) {
+        if ("USER".equals(role)) {
+            if (!vehicleDto.getEmail().equalsIgnoreCase(email)) {
+                return ResponseEntity.status(403).body("Users can only update their own vehicle.");
+            }
+        } else if (!"ADMIN".equals(role)) {
+            return ResponseEntity.status(403).body("Access denied.");
+        }
+
+        return ResponseEntity.ok(vehicleService.updateVehicle(customerId, id, vehicleDto));
     }
 
-    @Operation(summary = "View vehicle by ID", description = "Fetches details of a specific vehicle belonging to a user by vehicle ID")
     @GetMapping("/{customerId}/vehicle/{id}")
-    public VehicleResponseDTO viewVehicle(@PathVariable int customerId, @PathVariable Integer id) {
-        return vehicleService.viewVehicle(customerId, id);
+    public ResponseEntity<?> viewVehicle(@PathVariable int customerId,
+                                         @PathVariable Integer id,
+                                         @RequestHeader(value = "X-Role", defaultValue = "") String role,
+                                         @RequestHeader(value = "X-Email", defaultValue = "") String email) {
+        if ("USER".equals(role)) {
+            Auth auth = authClient.getByUserEmail(email);
+            if (auth == null || auth.getId() != customerId) {
+                return ResponseEntity.status(403).body("Users can only view their own vehicle.");
+            }
+        } else if (!"ADMIN".equals(role)) {
+            return ResponseEntity.status(403).body("Access denied.");
+        }
+
+        return ResponseEntity.ok(vehicleService.viewVehicle(customerId, id));
     }
 
-    @Operation(summary = "View all vehicles by user", description = "Fetches details of all vehicles belonging to a particular user by user ID")
     @GetMapping("/{id}/vehicle")
-    public List<VehicleResponseDTO> getAllVehicles(@PathVariable int id) {
-        return vehicleService.getAllVehiclesById(id);
+    public ResponseEntity<?> getAllVehicles(@PathVariable int id,
+                                            @RequestHeader(value = "X-Role", defaultValue = "") String role,
+                                            @RequestHeader(value = "X-Email", defaultValue = "") String email) {
+        if ("USER".equals(role)) {
+            Auth auth = authClient.getByUserEmail(email);
+            if (auth == null || auth.getId() != id) {
+                return ResponseEntity.status(403).body("Users can only view their own vehicles.");
+            }
+        } else if (!"ADMIN".equals(role)) {
+            return ResponseEntity.status(403).body("Access denied.");
+        }
+
+        return ResponseEntity.ok(vehicleService.getAllVehiclesById(id));
     }
 }
+
+

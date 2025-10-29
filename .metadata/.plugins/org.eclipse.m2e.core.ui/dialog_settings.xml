@@ -2,6 +2,14 @@
 <section name="Workbench">
 	<section name="MavenProjectImportWizardPage">
 		<list key="rootDirectory">
+			<item value="C:\Users\2440594\Downloads\VBS_Backend-develop\VBS_Backend-develop\Vehicle-Eureka-Server"/>
+			<item value="C:\Users\2440594\Downloads\VBS_Backend-develop\VBS_Backend-develop\APIGateway"/>
+			<item value="C:\Users\2440594\Documents\Microservices\VBS_Backend\ServiceCenterService"/>
+			<item value="C:\Users\2440594\Documents\Microservices\VBS_Backend\MechanicService"/>
+			<item value="C:\Users\2440594\Documents\Microservices\VBS_Backend\CustomerService"/>
+			<item value="C:\Users\2440594\Documents\Microservices\VBS_Backend\BookingService"/>
+			<item value="C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService"/>
+			<item value="C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway"/>
 			<item value="C:\Users\2441289\eclipse-workspace\springboot1-1"/>
 		</list>
 		<list key="projectNameTemplate">

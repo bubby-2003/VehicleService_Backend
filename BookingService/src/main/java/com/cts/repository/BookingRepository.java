@@ -9,9 +9,9 @@ import java.util.List;
 
 public interface BookingRepository extends JpaRepository<Booking, Integer> {
 
-	List<Booking> findByMechanicAndBookingId(Mechanic mechanic, Integer bookingId);
+	List<Booking> findByMechanicIdAndBookingId(Mechanic mechanic, Integer bookingId);
 
-    @Query("SELECT b.feedback FROM Booking b WHERE b.mechanic.id = :mechanicId AND b.feedback IS NOT NULL")
-    List<String> findFeedbackByMechanic(Integer mechanicId);
+    @Query("SELECT b.feedback FROM Booking b WHERE b.mechanicId = :mechanicId AND b.feedback IS NOT NULL")
+    List<String> findFeedbackByMechanicId(Integer mechanicId);
 }
  

@@ -1,18 +1,11 @@
 package com.cts.entity;
-
-import com.cts.pojos.Auth;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -29,13 +22,11 @@ public class Mechanic {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id; 
 
-    @OneToOne
-    @JoinColumn(name="auth_id", referencedColumnName = "id",unique = true)
-    private Auth auth; 
+    @Column(nullable = false, unique = true)
+    private int authId; 
     
-//    @ManyToOne(fetch = FetchType.LAZY)
-//    @JoinColumn(name = "center_id",nullable = true)
-//    private ServiceCenter serviceCenter;
+    @Column(nullable = false)
+    private int centerId;
 
     private String name;
     private String expertise;

@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class ServiceTypeResponseDTO {
     
-    private Integer serviceTypeId;
+    private int serviceTypeId;
     private String name;
     private String description;
     private Double price;

@@ -6,10 +6,9 @@ import org.springframework.stereotype.Service;
 import com.cts.client.AuthClient;
 import com.cts.dto.MechanicRequestDTO;
 import com.cts.dto.MechanicResponseDTO;
-import com.cts.pojos.Auth;
 import com.cts.entity.Mechanic;
-//import com.cts.entity.ServiceCenter;
 import com.cts.exception.ResourceNotFoundException;
+import com.cts.pojos.Auth;
 //import com.cts.repository.BookingRepository;
 import com.cts.repository.MechanicRepository;
 import com.cts.service.MechanicService;
@@ -31,10 +30,10 @@ public class MechanicServiceImpl implements MechanicService {
                 .orElseThrow(() -> new ResourceNotFoundException("Email not found"));
 
         Mechanic mechanic = modelMapper.map(mechanicDto, Mechanic.class);
-        mechanic.setAuth(auth);
+        mechanic.setAuthId(auth.getId());
 
         if (mechanicDto.getCenterId() != null) {
-            mechanic.setServiceCenter(new ServiceCenter(mechanicDto.getCenterId()));
+            mechanic.setCenterId(mechanicDto.getCenterId());
         }
 
         Mechanic saved = mechrepo.save(mechanic);
@@ -49,7 +48,7 @@ public class MechanicServiceImpl implements MechanicService {
         modelMapper.map(mechanicDto, existing);
 
         if (mechanicDto.getCenterId() != null) {
-            existing.setServiceCenter(new ServiceCenter(mechanicDto.getCenterId()));
+            existing.setCenterId(mechanicDto.getCenterId());
         }
 
         Mechanic updated = mechrepo.save(existing);

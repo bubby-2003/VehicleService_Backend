@@ -10,7 +10,7 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public class ServiceCenterResponseDTO {
 
-    private Integer servicecenterId;
+    private int servicecenterId;
     private String name;
     private String location;
     private Long contact;

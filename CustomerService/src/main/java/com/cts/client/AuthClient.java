@@ -13,10 +13,10 @@ import com.cts.pojos.Auth;
 @FeignClient(name = "AuthService")
 public interface AuthClient {
 	
-	@GetMapping("/app1/api/auth/{id}")
+	@GetMapping("/api/auth/{id}")
     public Optional<Auth> getByUserId(@PathVariable int  id);
 	
-	@GetMapping("/app1/api/auth")
+	@GetMapping("/api/auth")
     public Auth getByUserEmail(@RequestParam String  email);
 	
 

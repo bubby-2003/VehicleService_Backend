@@ -938,6 +938,7 @@ Caused by: org.apache.maven.model.building.ModelBuildingException: 1 problem was
 2025-10-29 16:37:33,457 [Worker-30: Launching APIGateway - ApiGatewayApplication] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
 2025-10-29 16:37:33,477 [Worker-30: Launching APIGateway - ApiGatewayApplication] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
 2025-10-29 16:37:33,479 [Worker-30: Launching APIGateway - ApiGatewayApplication] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources
+<<<<<<< HEAD
 2025-10-29 16:53:47,957 [Worker-4: Loading available Gradle versions] INFO  o.e.b.c.i.u.g.PublishedGradleVersions - Gradle version information cache is up-to-date. Trying to read.
 2025-10-29 17:21:16,374 [Worker-12: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
 2025-10-29 17:21:16,491 [Worker-12: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
@@ -955,3 +956,140 @@ Caused by: org.apache.maven.model.building.ModelBuildingException: 1 problem was
 2025-10-29 17:28:48,672 [Worker-3: Launching CustomerService - CustomerServiceApplication] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
 2025-10-29 17:28:48,675 [Worker-3: Launching CustomerService - CustomerServiceApplication] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\CustomerService\src\test\resources
 2025-10-29 17:37:28,749 [Worker-2: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+=======
+2025-10-29 21:53:21,549 [Worker-5: Loading available Gradle versions] INFO  o.e.b.c.i.u.g.PublishedGradleVersions - Gradle version information cache is up-to-date. Trying to read.
+2025-10-29 21:54:59,057 [Worker-0: Importing Maven projects] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:API-Gateway-Service:0.0.1-SNAPSHOT @ C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\APIGateway\pom.xml.
+2025-10-29 21:55:10,386 [Worker-0: Importing Maven projects] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:Auth-Service:0.0.1-SNAPSHOT @ C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\AuthService\pom.xml.
+2025-10-29 21:55:16,928 [Worker-0: Importing Maven projects] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:User-Service:0.0.1-SNAPSHOT @ C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\BookingService\pom.xml.
+2025-10-29 21:55:19,472 [Worker-0: Importing Maven projects] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:User-Service:0.0.1-SNAPSHOT @ C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\CustomerService\pom.xml.
+2025-10-29 21:55:20,787 [Worker-0: Importing Maven projects] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:User-Service:0.0.1-SNAPSHOT @ C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\MechanicService\pom.xml.
+2025-10-29 21:55:21,585 [Worker-0: Importing Maven projects] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:User-Service:0.0.1-SNAPSHOT @ C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\ServiceCenterService\pom.xml.
+2025-10-29 21:55:21,965 [Worker-0: Importing Maven projects] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:Vehicle-Eureka-Server:0.0.1-SNAPSHOT @ C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\Vehicle-Eureka-Server\pom.xml.
+2025-10-29 21:55:47,778 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /Vehicle-Eureka-Server/src/main/java
+2025-10-29 21:55:47,792 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /Vehicle-Eureka-Server/src/main/resources
+2025-10-29 21:55:47,798 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /Vehicle-Eureka-Server/src/main/resources
+2025-10-29 21:55:47,800 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /Vehicle-Eureka-Server/src/test/java
+2025-10-29 21:55:47,808 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /Vehicle-Eureka-Server/src/test/resources
+2025-10-29 21:55:50,569 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /ServiceCenterService/src/main/java
+2025-10-29 21:55:50,592 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /ServiceCenterService/src/main/resources
+2025-10-29 21:55:50,594 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /ServiceCenterService/src/main/resources
+2025-10-29 21:55:50,594 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /ServiceCenterService/src/test/java
+2025-10-29 21:55:50,596 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /ServiceCenterService/src/test/resources
+2025-10-29 21:55:54,153 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /APIGateway/src/main/java
+2025-10-29 21:55:54,167 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /APIGateway/src/main/resources
+2025-10-29 21:55:54,169 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /APIGateway/src/main/resources
+2025-10-29 21:55:54,170 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /APIGateway/src/test/java
+2025-10-29 21:55:54,172 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /APIGateway/src/test/resources
+2025-10-29 21:55:58,768 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /AuthService/src/main/java
+2025-10-29 21:55:58,770 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /AuthService/src/main/resources
+2025-10-29 21:55:58,772 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /AuthService/src/main/resources
+2025-10-29 21:55:58,773 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /AuthService/src/test/java
+2025-10-29 21:55:58,775 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /AuthService/src/test/resources
+2025-10-29 21:56:01,112 [Worker-0: Importing Maven projects] INFO  o.e.m.c.i.p.ProjectConfigurationManager - Imported and configured 7 project(s) in 89 sec
+2025-10-29 21:56:03,461 [Worker-5: Updating Maven Project] INFO  o.e.m.c.i.p.ProjectConfigurationManager - Update started
+2025-10-29 21:56:12,079 [Worker-5: Updating Maven Project] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:API-Gateway-Service:0.0.1-SNAPSHOT @ C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\APIGateway\pom.xml.
+2025-10-29 21:56:21,497 [Worker-5: Updating Maven Project] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:Auth-Service:0.0.1-SNAPSHOT @ C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\AuthService\pom.xml.
+2025-10-29 21:56:26,947 [Worker-5: Updating Maven Project] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:User-Service:0.0.1-SNAPSHOT @ C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\BookingService\pom.xml.
+2025-10-29 21:56:28,156 [Worker-5: Updating Maven Project] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:User-Service:0.0.1-SNAPSHOT @ C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\CustomerService\pom.xml.
+2025-10-29 21:56:28,654 [Worker-5: Updating Maven Project] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:User-Service:0.0.1-SNAPSHOT @ C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\MechanicService\pom.xml.
+2025-10-29 21:56:29,161 [Worker-5: Updating Maven Project] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:User-Service:0.0.1-SNAPSHOT @ C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\ServiceCenterService\pom.xml.
+2025-10-29 21:56:29,868 [Worker-5: Updating Maven Project] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:Vehicle-Eureka-Server:0.0.1-SNAPSHOT @ C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\Vehicle-Eureka-Server\pom.xml.
+2025-10-29 21:56:50,408 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /APIGateway/src/main/java
+2025-10-29 21:56:50,411 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /APIGateway/src/main/resources
+2025-10-29 21:56:50,413 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /APIGateway/src/main/resources
+2025-10-29 21:56:50,413 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /APIGateway/src/test/java
+2025-10-29 21:56:50,415 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /APIGateway/src/test/resources
+2025-10-29 21:56:53,868 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /AuthService/src/main/java
+2025-10-29 21:56:53,884 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /AuthService/src/main/resources
+2025-10-29 21:56:53,887 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /AuthService/src/main/resources
+2025-10-29 21:56:53,888 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /AuthService/src/test/java
+2025-10-29 21:56:53,890 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /AuthService/src/test/resources
+2025-10-29 21:56:58,475 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /BookingService/src/main/java
+2025-10-29 21:56:58,478 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /BookingService/src/main/resources
+2025-10-29 21:56:58,480 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /BookingService/src/main/resources
+2025-10-29 21:56:58,480 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /BookingService/src/test/java
+2025-10-29 21:56:58,482 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /BookingService/src/test/resources
+2025-10-29 21:57:01,717 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /CustomerService/src/main/java
+2025-10-29 21:57:01,719 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /CustomerService/src/main/resources
+2025-10-29 21:57:01,721 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /CustomerService/src/main/resources
+2025-10-29 21:57:01,722 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /CustomerService/src/test/java
+2025-10-29 21:57:01,723 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /CustomerService/src/test/resources
+2025-10-29 21:57:05,213 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /MechanicService/src/main/java
+2025-10-29 21:57:05,216 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /MechanicService/src/main/resources
+2025-10-29 21:57:05,216 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /MechanicService/src/main/resources
+2025-10-29 21:57:05,216 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /MechanicService/src/test/java
+2025-10-29 21:57:05,217 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /MechanicService/src/test/resources
+2025-10-29 21:57:08,767 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /ServiceCenterService/src/main/java
+2025-10-29 21:57:08,770 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /ServiceCenterService/src/main/resources
+2025-10-29 21:57:08,772 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /ServiceCenterService/src/main/resources
+2025-10-29 21:57:08,772 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /ServiceCenterService/src/test/java
+2025-10-29 21:57:08,775 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /ServiceCenterService/src/test/resources
+2025-10-29 21:57:12,028 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /Vehicle-Eureka-Server/src/main/java
+2025-10-29 21:57:12,029 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /Vehicle-Eureka-Server/src/main/resources
+2025-10-29 21:57:12,030 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /Vehicle-Eureka-Server/src/main/resources
+2025-10-29 21:57:12,030 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /Vehicle-Eureka-Server/src/test/java
+2025-10-29 21:57:12,031 [Worker-5: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /Vehicle-Eureka-Server/src/test/resources
+2025-10-29 21:57:20,191 [Worker-5: Updating Maven Project] INFO  o.e.m.c.i.p.ProjectConfigurationManager - Update completed for 7 poms: local refresh takes 2.00 sec, refresh facades takes 44.00 sec, update config takes 25.00 sec 
+2025-10-29 21:57:20,223 [Worker-0: Updating Maven Project] INFO  o.e.m.c.i.p.ProjectConfigurationManager - Update started
+2025-10-29 21:57:25,179 [Worker-0: Updating Maven Project] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:User-Service:0.0.1-SNAPSHOT @ C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\BookingService\pom.xml.
+2025-10-29 21:57:37,147 [Worker-0: Updating Maven Project] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:User-Service:0.0.1-SNAPSHOT @ C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\CustomerService\pom.xml.
+2025-10-29 21:57:38,005 [Worker-0: Updating Maven Project] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:User-Service:0.0.1-SNAPSHOT @ C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\MechanicService\pom.xml.
+2025-10-29 21:57:44,506 [Worker-0: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /BookingService/src/main/java
+2025-10-29 21:57:44,508 [Worker-0: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /BookingService/src/main/resources
+2025-10-29 21:57:44,510 [Worker-0: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /BookingService/src/main/resources
+2025-10-29 21:57:44,511 [Worker-0: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /BookingService/src/test/java
+2025-10-29 21:57:44,513 [Worker-0: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /BookingService/src/test/resources
+2025-10-29 21:57:46,009 [Worker-0: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /CustomerService/src/main/java
+2025-10-29 21:57:46,009 [Worker-0: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /CustomerService/src/main/resources
+2025-10-29 21:57:46,010 [Worker-0: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /CustomerService/src/main/resources
+2025-10-29 21:57:46,010 [Worker-0: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /CustomerService/src/test/java
+2025-10-29 21:57:46,011 [Worker-0: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /CustomerService/src/test/resources
+2025-10-29 21:57:48,870 [Worker-0: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /MechanicService/src/main/java
+2025-10-29 21:57:48,873 [Worker-0: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /MechanicService/src/main/resources
+2025-10-29 21:57:48,875 [Worker-0: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /MechanicService/src/main/resources
+2025-10-29 21:57:48,876 [Worker-0: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /MechanicService/src/test/java
+2025-10-29 21:57:48,878 [Worker-0: Updating Maven Project] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /MechanicService/src/test/resources
+2025-10-29 21:57:53,898 [Worker-0: Updating Maven Project] INFO  o.e.m.c.i.p.ProjectConfigurationManager - Update completed for 3 poms: local refresh takes 0.00 sec, refresh facades takes 23.00 sec, update config takes 9.00 sec 
+2025-10-29 21:57:57,080 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 21:57:57,167 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 21:57:57,198 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\APIGateway\src\test\resources
+2025-10-29 21:58:04,066 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 21:58:04,142 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 21:58:04,155 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\AuthService\src\test\resources
+2025-10-29 21:58:07,351 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 21:58:07,426 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 21:58:07,457 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\BookingService\src\test\resources
+2025-10-29 21:58:09,788 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 21:58:09,832 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 21:58:09,843 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\CustomerService\src\test\resources
+2025-10-29 21:58:14,153 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 21:58:14,226 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 21:58:14,236 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\MechanicService\src\test\resources
+2025-10-29 21:58:17,826 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 21:58:17,907 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 21:58:17,935 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\ServiceCenterService\src\test\resources
+2025-10-29 21:58:19,762 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 21:58:19,819 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 21:58:19,830 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\Vehicle-Eureka-Server\src\test\resources
+2025-10-29 22:15:24,408 [Worker-39: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 22:15:24,412 [Worker-39: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 22:15:24,421 [Worker-39: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\CustomerService\src\test\resources
+2025-10-29 22:15:27,657 [Worker-29: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 22:15:27,661 [Worker-29: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 22:15:27,669 [Worker-29: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\CustomerService\src\test\resources
+2025-10-29 22:15:32,649 [Worker-34: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 22:15:32,650 [Worker-34: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 22:15:32,653 [Worker-34: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\CustomerService\src\test\resources
+2025-10-29 22:17:18,904 [Worker-28: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 22:17:18,965 [Worker-28: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 22:17:18,979 [Worker-28: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\MechanicService\src\test\resources
+2025-10-29 22:18:49,466 [Worker-40: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 22:18:49,501 [Worker-40: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 22:18:49,508 [Worker-40: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\MechanicService\src\test\resources
+2025-10-29 22:24:24,474 [Worker-31: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 22:24:24,508 [Worker-31: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 22:24:24,515 [Worker-31: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\BookingService\src\test\resources
+2025-10-29 22:25:27,094 [Worker-28: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 22:25:27,157 [Worker-28: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 22:25:27,167 [Worker-28: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\BookingService\src\test\resources
+>>>>>>> 694b53a (booking service update added feign clients of all required services)

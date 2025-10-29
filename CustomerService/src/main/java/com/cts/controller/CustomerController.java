@@ -45,7 +45,7 @@ public class CustomerController {
 
     @Operation(summary = "View user profile", description = "Fetches details of a user profile by ID")
     @GetMapping("/{id}")
-    public CustomerResponseDTO viewProfile(@PathVariable int id) {
+    public CustomerResponseDTO getById(@PathVariable int id) {
         return customerService.viewProfile(id);
     }
 
@@ -57,13 +57,13 @@ public class CustomerController {
 
     @Operation(summary = "Update vehicle", description = "Updates details of a specific vehicle belonging to a user")
     @PutMapping("/{customerId}/vehicle/{id}")
-    public VehicleResponseDTO updateVehicle(@PathVariable int customerId, @PathVariable Integer id,@RequestBody @Valid VehicleRequestDTO vehicleDto) {
+    public VehicleResponseDTO updateVehicle(@PathVariable int customerId, @PathVariable int id,@RequestBody @Valid VehicleRequestDTO vehicleDto) {
         return vehicleService.updateVehicle(customerId, id, vehicleDto);
     }
 
     @Operation(summary = "View vehicle by ID", description = "Fetches details of a specific vehicle belonging to a user by vehicle ID")
     @GetMapping("/{customerId}/vehicle/{id}")
-    public VehicleResponseDTO viewVehicle(@PathVariable int customerId, @PathVariable Integer id) {
+    public VehicleResponseDTO getVehicleById(@PathVariable int customerId, @PathVariable int id) {
         return vehicleService.viewVehicle(customerId, id);
     }
 

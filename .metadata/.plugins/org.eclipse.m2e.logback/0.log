@@ -584,3 +584,357 @@
 2025-10-28 17:53:18,635 [Worker-53: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
 2025-10-28 17:53:18,672 [Worker-53: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
 2025-10-28 17:53:18,682 [Worker-53: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2441289\eclipse-workspace\UniversityMonolithApplication\src\test\resources
+2025-10-29 15:35:31,141 [Worker-2: Loading available Gradle versions] INFO  o.e.b.c.i.u.g.PublishedGradleVersions - Gradle version information cache is up-to-date. Trying to read.
+2025-10-29 15:35:56,099 [Worker-6: Importing Maven projects] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:API-Gateway-Service:0.0.1-SNAPSHOT @ C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\pom.xml.
+2025-10-29 15:36:06,135 [Worker-6: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /APIGateway/src/main/java
+2025-10-29 15:36:06,149 [Worker-6: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /APIGateway/src/main/resources
+2025-10-29 15:36:06,178 [Worker-6: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /APIGateway/src/main/resources
+2025-10-29 15:36:06,210 [Worker-6: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /APIGateway/src/test/java
+2025-10-29 15:36:06,211 [Worker-6: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /APIGateway/src/test/resources
+2025-10-29 15:36:09,005 [Worker-6: Importing Maven projects] INFO  o.e.m.c.i.p.ProjectConfigurationManager - Imported and configured 1 project(s) in 18 sec
+2025-10-29 15:36:11,450 [Worker-2: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 15:36:11,482 [Worker-2: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:36:11,488 [Worker-2: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources
+2025-10-29 15:36:51,390 [Worker-6: Importing Maven projects] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:Auth-Service:0.0.1-SNAPSHOT @ C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\pom.xml.
+2025-10-29 15:37:02,725 [Worker-6: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /AuthService/src/main/java
+2025-10-29 15:37:02,726 [Worker-6: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /AuthService/src/main/resources
+2025-10-29 15:37:02,753 [Worker-6: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /AuthService/src/main/resources
+2025-10-29 15:37:02,780 [Worker-6: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /AuthService/src/test/java
+2025-10-29 15:37:02,782 [Worker-6: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /AuthService/src/test/resources
+2025-10-29 15:37:05,032 [Worker-6: Importing Maven projects] INFO  o.e.m.c.i.p.ProjectConfigurationManager - Imported and configured 1 project(s) in 17 sec
+2025-10-29 15:37:06,898 [Worker-9: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 15:37:06,943 [Worker-9: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:37:06,952 [Worker-9: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\src\test\resources
+2025-10-29 15:37:22,766 [Worker-4: Importing Maven projects] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:User-Service:0.0.1-SNAPSHOT @ C:\Users\2440594\Documents\Microservices\VBS_Backend\BookingService\pom.xml.
+2025-10-29 15:37:33,689 [Worker-4: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /BookingService/src/main/java
+2025-10-29 15:37:33,702 [Worker-4: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /BookingService/src/main/resources
+2025-10-29 15:37:33,726 [Worker-4: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /BookingService/src/main/resources
+2025-10-29 15:37:33,738 [Worker-4: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /BookingService/src/test/java
+2025-10-29 15:37:33,739 [Worker-4: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /BookingService/src/test/resources
+2025-10-29 15:37:36,138 [Worker-4: Importing Maven projects] INFO  o.e.m.c.i.p.ProjectConfigurationManager - Imported and configured 1 project(s) in 16 sec
+2025-10-29 15:37:38,519 [Worker-10: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 15:37:38,569 [Worker-10: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:37:38,577 [Worker-10: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\BookingService\src\test\resources
+2025-10-29 15:37:58,753 [Worker-5: Importing Maven projects] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:User-Service:0.0.1-SNAPSHOT @ C:\Users\2440594\Documents\Microservices\VBS_Backend\CustomerService\pom.xml.
+2025-10-29 15:38:09,750 [Worker-5: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /CustomerService/src/main/java
+2025-10-29 15:38:09,750 [Worker-5: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /CustomerService/src/main/resources
+2025-10-29 15:38:09,777 [Worker-5: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /CustomerService/src/main/resources
+2025-10-29 15:38:09,805 [Worker-5: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /CustomerService/src/test/java
+2025-10-29 15:38:09,807 [Worker-5: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /CustomerService/src/test/resources
+2025-10-29 15:38:12,387 [Worker-5: Importing Maven projects] INFO  o.e.m.c.i.p.ProjectConfigurationManager - Imported and configured 1 project(s) in 17 sec
+2025-10-29 15:38:14,884 [Worker-0: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 15:38:14,931 [Worker-0: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:38:14,937 [Worker-0: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\CustomerService\src\test\resources
+2025-10-29 15:38:21,325 [Worker-0: Importing Maven projects] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:User-Service:0.0.1-SNAPSHOT @ C:\Users\2440594\Documents\Microservices\VBS_Backend\MechanicService\pom.xml.
+2025-10-29 15:38:31,338 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /MechanicService/src/main/java
+2025-10-29 15:38:31,341 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /MechanicService/src/main/resources
+2025-10-29 15:38:31,370 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /MechanicService/src/main/resources
+2025-10-29 15:38:31,399 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /MechanicService/src/test/java
+2025-10-29 15:38:31,401 [Worker-0: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /MechanicService/src/test/resources
+2025-10-29 15:38:33,861 [Worker-0: Importing Maven projects] INFO  o.e.m.c.i.p.ProjectConfigurationManager - Imported and configured 1 project(s) in 16 sec
+2025-10-29 15:38:37,653 [Worker-1: Importing Maven projects] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:User-Service:0.0.1-SNAPSHOT @ C:\Users\2440594\Documents\Microservices\VBS_Backend\ServiceCenterService\pom.xml.
+2025-10-29 15:38:47,531 [Worker-1: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /ServiceCenterService/src/main/java
+2025-10-29 15:38:47,532 [Worker-1: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /ServiceCenterService/src/main/resources
+2025-10-29 15:38:47,565 [Worker-1: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /ServiceCenterService/src/main/resources
+2025-10-29 15:38:47,583 [Worker-1: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /ServiceCenterService/src/test/java
+2025-10-29 15:38:47,584 [Worker-1: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /ServiceCenterService/src/test/resources
+2025-10-29 15:38:50,166 [Worker-1: Importing Maven projects] INFO  o.e.m.c.i.p.ProjectConfigurationManager - Imported and configured 1 project(s) in 16 sec
+2025-10-29 15:38:52,920 [Worker-9: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 15:38:52,959 [Worker-9: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:38:52,965 [Worker-9: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\MechanicService\src\test\resources
+2025-10-29 15:38:54,844 [Worker-9: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 15:38:54,880 [Worker-9: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:38:54,886 [Worker-9: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\ServiceCenterService\src\test\resources
+2025-10-29 15:39:55,382 [Worker-9: Building] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:API-Gateway-Service:0.0.1-SNAPSHOT @ C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\pom.xml.
+2025-10-29 15:40:06,505 [Worker-9: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:40:06,508 [Worker-9: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:40:06,520 [Worker-9: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources
+2025-10-29 15:40:07,817 [Worker-11: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 15:40:07,835 [Worker-11: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:40:07,839 [Worker-11: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources
+2025-10-29 15:40:26,762 [Worker-8: Building] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:API-Gateway-Service:0.0.1-SNAPSHOT @ C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\pom.xml.
+2025-10-29 15:40:38,019 [Worker-8: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:40:38,020 [Worker-8: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:40:38,027 [Worker-8: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources
+2025-10-29 15:40:38,909 [Worker-12: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 15:40:38,955 [Worker-12: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:40:38,962 [Worker-12: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources
+2025-10-29 15:41:02,967 [Worker-1: Building] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:API-Gateway-Service:0.0.1-SNAPSHOT @ C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\pom.xml.
+2025-10-29 15:41:50,175 [Worker-7: Building] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:API-Gateway-Service:0.0.1-SNAPSHOT @ C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\pom.xml.
+2025-10-29 15:43:16,521 [Worker-7: Building] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:API-Gateway-Service:0.0.1-SNAPSHOT @ C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\pom.xml.
+2025-10-29 15:43:24,276 [Worker-7: Building] ERROR o.e.m.c.i.p.ProjectConfigurationManager - Could not read maven project
+org.eclipse.core.runtime.CoreException: Could not read maven project
+	at org.eclipse.m2e.core.internal.embedder.MavenImpl.lambda$4(MavenImpl.java:371)
+	at org.eclipse.m2e.core.internal.embedder.MavenExecutionContext.executeBare(MavenExecutionContext.java:458)
+	at org.eclipse.m2e.core.internal.embedder.MavenExecutionContext.execute(MavenExecutionContext.java:292)
+	at org.eclipse.m2e.core.internal.embedder.MavenExecutionContext.execute(MavenExecutionContext.java:278)
+	at org.eclipse.m2e.core.internal.embedder.MavenImpl.readProject(MavenImpl.java:361)
+	at org.eclipse.m2e.mavenarchiver.internal.AbstractMavenArchiverConfigurator.lambda$4(AbstractMavenArchiverConfigurator.java:576)
+	at org.eclipse.m2e.core.internal.embedder.MavenExecutionContext.executeBare(MavenExecutionContext.java:458)
+	at org.eclipse.m2e.core.internal.embedder.MavenExecutionContext.execute(MavenExecutionContext.java:339)
+	at org.eclipse.m2e.mavenarchiver.internal.AbstractMavenArchiverConfigurator.loadParentHierarchy(AbstractMavenArchiverConfigurator.java:568)
+	at org.eclipse.m2e.mavenarchiver.internal.AbstractMavenArchiverConfigurator.generateManifest(AbstractMavenArchiverConfigurator.java:365)
+	at org.eclipse.m2e.mavenarchiver.internal.AbstractMavenArchiverConfigurator.mavenProjectChanged(AbstractMavenArchiverConfigurator.java:228)
+	at org.eclipse.m2e.mavenarchiver.internal.AbstractMavenArchiverConfigurator.mavenProjectChanged(AbstractMavenArchiverConfigurator.java:220)
+	at org.eclipse.m2e.core.internal.project.ProjectConfigurationManager.mavenProjectChanged(ProjectConfigurationManager.java:885)
+	at org.eclipse.m2e.core.internal.project.registry.ProjectRegistryManager.notifyProjectChangeListeners(ProjectRegistryManager.java:892)
+	at org.eclipse.m2e.core.internal.project.registry.ProjectRegistryManager.applyMutableProjectRegistry(ProjectRegistryManager.java:1042)
+	at org.eclipse.m2e.core.internal.project.registry.ProjectRegistryManager.refresh(ProjectRegistryManager.java:324)
+	at org.eclipse.m2e.core.internal.builder.MavenBuilder$BuildMethod.getProjectFacade(MavenBuilder.java:146)
+	at org.eclipse.m2e.core.internal.builder.MavenBuilder$BuildMethod.lambda$0(MavenBuilder.java:84)
+	at org.eclipse.m2e.core.internal.embedder.MavenExecutionContext.executeBare(MavenExecutionContext.java:458)
+	at org.eclipse.m2e.core.internal.embedder.MavenExecutionContext.execute(MavenExecutionContext.java:339)
+	at org.eclipse.m2e.core.internal.embedder.MavenExecutionContext.execute(MavenExecutionContext.java:278)
+	at org.eclipse.m2e.core.internal.builder.MavenBuilder$BuildMethod.execute(MavenBuilder.java:83)
+	at org.eclipse.m2e.core.internal.builder.MavenBuilder.build(MavenBuilder.java:192)
+	at org.eclipse.core.internal.events.BuildManager$2.run(BuildManager.java:1077)
+	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:47)
+	at org.eclipse.core.internal.events.BuildManager.basicBuild(BuildManager.java:296)
+	at org.eclipse.core.internal.events.BuildManager.basicBuild(BuildManager.java:352)
+	at org.eclipse.core.internal.events.BuildManager$1.run(BuildManager.java:441)
+	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:47)
+	at org.eclipse.core.internal.events.BuildManager.basicBuild(BuildManager.java:444)
+	at org.eclipse.core.internal.events.BuildManager.basicBuildLoop(BuildManager.java:555)
+	at org.eclipse.core.internal.events.BuildManager.basicBuildLoop(BuildManager.java:503)
+	at org.eclipse.core.internal.events.BuildManager.build(BuildManager.java:585)
+	at org.eclipse.core.internal.events.AutoBuildJob.doBuild(AutoBuildJob.java:207)
+	at org.eclipse.core.internal.events.AutoBuildJob.run(AutoBuildJob.java:300)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+Caused by: org.apache.maven.project.ProjectBuildingException: 1 problem was encountered while building the effective model
+[FATAL] Non-readable POM C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway: C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway (Access is denied) @ 
+ for project  at C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway
+	at org.apache.maven.project.DefaultProjectBuilder.build(DefaultProjectBuilder.java:180)
+	at org.apache.maven.project.DefaultProjectBuilder.build(DefaultProjectBuilder.java:123)
+	at org.eclipse.m2e.core.internal.embedder.MavenImpl.lambda$4(MavenImpl.java:369)
+	... 35 common frames omitted
+Caused by: org.apache.maven.model.building.ModelBuildingException: 1 problem was encountered while building the effective model
+[FATAL] Non-readable POM C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway: C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway (Access is denied) @ 
+
+	at org.apache.maven.model.building.DefaultModelProblemCollector.newModelBuildingException(DefaultModelProblemCollector.java:176)
+	at org.apache.maven.model.building.DefaultModelBuilder.readModel(DefaultModelBuilder.java:642)
+	at org.apache.maven.model.building.DefaultModelBuilder.build(DefaultModelBuilder.java:262)
+	at org.apache.maven.model.building.DefaultModelBuilder.build(DefaultModelBuilder.java:248)
+	at org.apache.maven.project.DefaultProjectBuilder.build(DefaultProjectBuilder.java:176)
+	... 37 common frames omitted
+2025-10-29 15:43:51,757 [main] INFO  o.e.m2e.actions.ExecutePomAction - Creating new launch configuration
+2025-10-29 15:44:00,797 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - getClasspathEntries(Bundle=org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013 [364])
+2025-10-29 15:44:00,826 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013
+2025-10-29 15:44:00,826 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\aopalliance-1.0.jar
+2025-10-29 15:44:00,827 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\guice-5.1.0.jar
+2025-10-29 15:44:00,827 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\httpclient-4.5.14.jar
+2025-10-29 15:44:00,828 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\httpcore-4.4.16.jar
+2025-10-29 15:44:00,828 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\jansi-2.4.1.jar
+2025-10-29 15:44:00,829 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\jcl-over-slf4j-1.7.36.jar
+2025-10-29 15:44:00,829 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-artifact-3.9.9.jar
+2025-10-29 15:44:00,829 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-builder-support-3.9.9.jar
+2025-10-29 15:44:00,829 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-compat-3.9.9.jar
+2025-10-29 15:44:00,829 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-core-3.9.9.jar
+2025-10-29 15:44:00,829 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-embedder-3.9.9.jar
+2025-10-29 15:44:00,829 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-model-3.9.9.jar
+2025-10-29 15:44:00,830 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-model-builder-3.9.9.jar
+2025-10-29 15:44:00,830 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-plugin-api-3.9.9.jar
+2025-10-29 15:44:00,830 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-repository-metadata-3.9.9.jar
+2025-10-29 15:44:00,830 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-resolver-api-1.9.22.jar
+2025-10-29 15:44:00,830 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-resolver-connector-basic-1.9.22.jar
+2025-10-29 15:44:00,830 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-resolver-impl-1.9.22.jar
+2025-10-29 15:44:00,831 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-resolver-named-locks-1.9.22.jar
+2025-10-29 15:44:00,831 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-resolver-provider-3.9.9.jar
+2025-10-29 15:44:00,831 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-resolver-spi-1.9.22.jar
+2025-10-29 15:44:00,831 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-resolver-transport-file-1.9.22.jar
+2025-10-29 15:44:00,831 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-resolver-transport-http-1.9.22.jar
+2025-10-29 15:44:00,831 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-resolver-transport-wagon-1.9.22.jar
+2025-10-29 15:44:00,831 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-resolver-util-1.9.22.jar
+2025-10-29 15:44:00,831 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-settings-3.9.9.jar
+2025-10-29 15:44:00,831 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-settings-builder-3.9.9.jar
+2025-10-29 15:44:00,832 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\maven-shared-utils-3.4.2.jar
+2025-10-29 15:44:00,832 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\org.eclipse.sisu.inject-0.9.0.M3.jar
+2025-10-29 15:44:00,832 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\org.eclipse.sisu.plexus-0.9.0.M3.jar
+2025-10-29 15:44:00,832 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\plexus-build-api-0.0.7.jar
+2025-10-29 15:44:00,833 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\plexus-build-api-1.2.0.jar
+2025-10-29 15:44:00,833 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\plexus-cipher-2.0.jar
+2025-10-29 15:44:00,833 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\plexus-classworlds-2.8.0.jar
+2025-10-29 15:44:00,833 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\plexus-component-annotations-2.1.0.jar
+2025-10-29 15:44:00,833 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\plexus-interpolation-1.27.jar
+2025-10-29 15:44:00,834 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\plexus-sec-dispatcher-2.0.jar
+2025-10-29 15:44:00,834 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\plexus-utils-3.5.1.jar
+2025-10-29 15:44:00,834 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\plexus-xml-3.0.1.jar
+2025-10-29 15:44:00,834 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\wagon-file-3.5.3.jar
+2025-10-29 15:44:00,834 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\wagon-http-3.5.3.jar
+2025-10-29 15:44:00,834 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\wagon-http-shared-3.5.3.jar
+2025-10-29 15:44:00,834 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.eclipse.m2e.maven.runtime_3.9.900.20250220-2013\jars\wagon-provider-api-3.5.3.jar
+2025-10-29 15:44:00,835 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - getClasspathEntries(Bundle=com.google.guava_33.4.8.jre [31])
+2025-10-29 15:44:00,837 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\com.google.guava_33.4.8.jre.jar
+2025-10-29 15:44:00,838 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - getClasspathEntries(Bundle=slf4j.api_2.0.17 [613])
+2025-10-29 15:44:00,838 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\slf4j.api_2.0.17.jar
+2025-10-29 15:44:00,838 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - getClasspathEntries(Bundle=jakarta.inject.jakarta.inject-api_1.0.5 [46])
+2025-10-29 15:44:00,838 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\jakarta.inject.jakarta.inject-api_1.0.5.jar
+2025-10-29 15:44:00,838 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - getClasspathEntries(Bundle=javax.annotation_1.3.5.v20200909-1856 [55])
+2025-10-29 15:44:00,838 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\javax.annotation_1.3.5.v20200909-1856.jar
+2025-10-29 15:44:00,838 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - getClasspathEntries(Bundle=org.apache.commons.cli_1.9.0 [79])
+2025-10-29 15:44:00,839 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.apache.commons.cli_1.9.0.jar
+2025-10-29 15:44:00,839 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - getClasspathEntries(Bundle=org.apache.commons.commons-codec_1.16.0 [81])
+2025-10-29 15:44:00,839 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\org.apache.commons.commons-codec_1.16.0.jar
+2025-10-29 15:44:00,839 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - getClasspathEntries(Bundle=com.google.guava.failureaccess_1.0.3 [32])
+2025-10-29 15:44:00,839 [Worker-10: Launching APIGateway] INFO  o.eclipse.m2e.core.internal.Bundles - 	Entry: C:\Spring Tool Suite 4.31.0\sts-4.31.0.RELEASE\plugins\com.google.guava.failureaccess_1.0.3.jar
+2025-10-29 15:44:00,865 [Worker-10: Launching APIGateway] INFO  o.e.m.i.launch.MavenLaunchDelegate - Run build in "C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway":
+2025-10-29 15:44:00,892 [Worker-10: Launching APIGateway] INFO  o.e.m.i.launch.MavenLaunchDelegate -  mvn  -B -Dstyle.color=always clean install
+2025-10-29 15:44:57,565 [Worker-11: Building] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:API-Gateway-Service:0.0.1-SNAPSHOT @ C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\pom.xml.
+2025-10-29 15:45:06,033 [Worker-11: Building] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloading https://repo.maven.apache.org/maven2/io/jsonwebtoken/jjwt-impl/0.11.5/jjwt-impl-0.11.5.pom
+2025-10-29 15:45:06,081 [Worker-11: Building] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloaded https://repo.maven.apache.org/maven2/io/jsonwebtoken/jjwt-impl/0.11.5/jjwt-impl-0.11.5.pom
+2025-10-29 15:45:10,786 [Worker-11: Building] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloading https://repo.maven.apache.org/maven2/io/jsonwebtoken/jjwt-impl/0.11.5/jjwt-impl-0.11.5.jar
+2025-10-29 15:45:10,896 [Worker-11: Building] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloaded https://repo.maven.apache.org/maven2/io/jsonwebtoken/jjwt-impl/0.11.5/jjwt-impl-0.11.5.jar
+2025-10-29 15:45:14,198 [Worker-11: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:45:14,199 [Worker-11: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:45:14,206 [Worker-11: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources
+2025-10-29 15:45:14,339 [Worker-4: Download sources and javadoc] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloading https://repo.maven.apache.org/maven2/io/jsonwebtoken/jjwt-impl/0.11.5/jjwt-impl-0.11.5-sources.jar
+2025-10-29 15:45:14,677 [Worker-4: Download sources and javadoc] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloaded https://repo.maven.apache.org/maven2/io/jsonwebtoken/jjwt-impl/0.11.5/jjwt-impl-0.11.5-sources.jar
+2025-10-29 15:45:14,687 [Worker-4: Download sources and javadoc] INFO  o.e.m.j.internal.DownloadSourcesJob - Downloaded sources for io.jsonwebtoken:jjwt-impl:0.11.5
+2025-10-29 15:45:15,407 [Worker-11: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 15:45:15,439 [Worker-11: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:45:15,446 [Worker-11: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources
+2025-10-29 15:45:42,839 [Worker-3: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 15:45:42,854 [Worker-3: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:45:42,856 [Worker-3: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources
+2025-10-29 15:46:17,875 [Worker-7: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 15:46:17,888 [Worker-7: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:46:17,891 [Worker-7: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources
+2025-10-29 15:46:28,653 [Worker-4: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 15:46:28,670 [Worker-4: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:46:28,674 [Worker-4: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources
+2025-10-29 15:46:53,802 [Worker-1: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 15:46:53,818 [Worker-1: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:46:53,821 [Worker-1: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources
+2025-10-29 15:47:04,614 [Worker-2: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 15:47:04,647 [Worker-2: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:47:04,654 [Worker-2: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources
+2025-10-29 15:47:40,495 [Worker-12: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 15:47:40,516 [Worker-12: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:47:40,520 [Worker-12: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources
+2025-10-29 15:49:09,621 [Worker-7: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 15:49:09,637 [Worker-7: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:49:09,644 [Worker-7: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources
+2025-10-29 15:49:13,443 [Worker-11: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 15:49:13,453 [Worker-11: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:49:13,458 [Worker-11: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources
+2025-10-29 15:57:38,967 [Worker-0: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 15:57:38,981 [Worker-0: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:57:38,984 [Worker-0: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\src\test\resources
+2025-10-29 15:58:36,313 [Worker-7: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 15:58:36,329 [Worker-7: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:58:36,332 [Worker-7: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\src\test\resources
+2025-10-29 15:59:05,754 [Worker-7: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 15:59:05,790 [Worker-7: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 15:59:05,797 [Worker-7: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\src\test\resources
+2025-10-29 16:02:21,747 [Worker-0: Building] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:Auth-Service:0.0.1-SNAPSHOT @ C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\pom.xml.
+2025-10-29 16:02:38,716 [Worker-0: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:02:38,718 [Worker-0: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:02:38,732 [Worker-0: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\src\test\resources
+2025-10-29 16:02:41,912 [Worker-2: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 16:02:41,958 [Worker-2: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:02:41,967 [Worker-2: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\src\test\resources
+2025-10-29 16:03:26,055 [Worker-2: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 16:03:26,077 [Worker-2: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:03:26,084 [Worker-2: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\src\test\resources
+2025-10-29 16:03:39,943 [Worker-0: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 16:03:39,965 [Worker-0: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:03:39,969 [Worker-0: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\src\test\resources
+2025-10-29 16:04:01,567 [Worker-15: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 16:04:01,587 [Worker-15: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:04:01,591 [Worker-15: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\src\test\resources
+2025-10-29 16:04:08,987 [Worker-7: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 16:04:08,996 [Worker-7: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:04:08,999 [Worker-7: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\src\test\resources
+2025-10-29 16:07:51,652 [Worker-14: Importing Maven projects] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:API-Gateway-Service:0.0.1-SNAPSHOT @ C:\Users\2440594\Downloads\VBS_Backend-develop\VBS_Backend-develop\APIGateway\pom.xml.
+2025-10-29 16:08:00,460 [Worker-14: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /API-Gateway-Service/src/main/java
+2025-10-29 16:08:00,461 [Worker-14: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /API-Gateway-Service/src/main/resources
+2025-10-29 16:08:00,486 [Worker-14: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /API-Gateway-Service/src/main/resources
+2025-10-29 16:08:00,509 [Worker-14: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /API-Gateway-Service/src/test/java
+2025-10-29 16:08:00,510 [Worker-14: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /API-Gateway-Service/src/test/resources
+2025-10-29 16:08:02,077 [Worker-14: Importing Maven projects] INFO  o.e.m.c.i.p.ProjectConfigurationManager - Imported and configured 1 project(s) in 13 sec
+2025-10-29 16:08:03,161 [Worker-17: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 16:08:03,188 [Worker-17: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:08:03,192 [Worker-17: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Downloads\VBS_Backend-develop\VBS_Backend-develop\APIGateway\src\test\resources
+2025-10-29 16:08:55,594 [Worker-7: Importing Maven projects] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:Vehicle-Eureka-Server:0.0.1-SNAPSHOT @ C:\Users\2440594\Downloads\VBS_Backend-develop\VBS_Backend-develop\Vehicle-Eureka-Server\pom.xml.
+2025-10-29 16:09:05,172 [Worker-7: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /Vehicle-Eureka-Server/src/main/java
+2025-10-29 16:09:05,173 [Worker-7: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /Vehicle-Eureka-Server/src/main/resources
+2025-10-29 16:09:05,195 [Worker-7: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /Vehicle-Eureka-Server/src/main/resources
+2025-10-29 16:09:05,220 [Worker-7: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /Vehicle-Eureka-Server/src/test/java
+2025-10-29 16:09:05,221 [Worker-7: Importing Maven projects] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /Vehicle-Eureka-Server/src/test/resources
+2025-10-29 16:09:07,270 [Worker-7: Importing Maven projects] INFO  o.e.m.c.i.p.ProjectConfigurationManager - Imported and configured 1 project(s) in 14 sec
+2025-10-29 16:09:08,505 [Worker-7: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 16:09:08,549 [Worker-7: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:09:08,557 [Worker-7: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Downloads\VBS_Backend-develop\VBS_Backend-develop\Vehicle-Eureka-Server\src\test\resources
+2025-10-29 16:09:41,761 [Worker-20: Launching APIGateway - ApiGatewayApplication] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 16:09:41,782 [Worker-20: Launching APIGateway - ApiGatewayApplication] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:09:41,787 [Worker-20: Launching APIGateway - ApiGatewayApplication] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources
+2025-10-29 16:10:25,959 [Worker-19: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 16:10:25,970 [Worker-19: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:10:25,973 [Worker-19: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\src\test\resources
+2025-10-29 16:10:43,223 [Worker-21: Launching AuthService - AuthServiceApplication] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 16:10:43,234 [Worker-21: Launching AuthService - AuthServiceApplication] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:10:43,238 [Worker-21: Launching AuthService - AuthServiceApplication] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\src\test\resources
+2025-10-29 16:20:47,385 [Worker-21: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 16:20:47,414 [Worker-21: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:20:47,417 [Worker-21: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources
+2025-10-29 16:22:32,004 [Worker-22: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 16:22:32,026 [Worker-22: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:22:32,028 [Worker-22: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\src\test\resources
+2025-10-29 16:24:17,361 [Worker-25: Building] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: com.cts:Auth-Service:0.0.1-SNAPSHOT @ C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\pom.xml.
+2025-10-29 16:24:24,627 [Worker-25: Building] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloading https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-security/3.5.7/spring-boot-starter-security-3.5.7.pom
+2025-10-29 16:24:24,664 [Worker-25: Building] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloaded https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-security/3.5.7/spring-boot-starter-security-3.5.7.pom
+2025-10-29 16:24:24,832 [Worker-25: Building] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloading https://repo.maven.apache.org/maven2/org/springframework/security/spring-security-config/6.5.6/spring-security-config-6.5.6.pom
+2025-10-29 16:24:24,878 [Worker-25: Building] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloaded https://repo.maven.apache.org/maven2/org/springframework/security/spring-security-config/6.5.6/spring-security-config-6.5.6.pom
+2025-10-29 16:24:25,005 [Worker-25: Building] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloading https://repo.maven.apache.org/maven2/org/springframework/security/spring-security-core/6.5.6/spring-security-core-6.5.6.pom
+2025-10-29 16:24:25,048 [Worker-25: Building] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloaded https://repo.maven.apache.org/maven2/org/springframework/security/spring-security-core/6.5.6/spring-security-core-6.5.6.pom
+2025-10-29 16:24:25,156 [Worker-25: Building] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloading https://repo.maven.apache.org/maven2/org/springframework/security/spring-security-web/6.5.6/spring-security-web-6.5.6.pom
+2025-10-29 16:24:25,188 [Worker-25: Building] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloaded https://repo.maven.apache.org/maven2/org/springframework/security/spring-security-web/6.5.6/spring-security-web-6.5.6.pom
+2025-10-29 16:24:29,270 [Worker-25: Building] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloading https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-security/3.5.7/spring-boot-starter-security-3.5.7.jar
+2025-10-29 16:24:29,325 [Worker-25: Building] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloaded https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-security/3.5.7/spring-boot-starter-security-3.5.7.jar
+2025-10-29 16:24:29,387 [BasicRepositoryConnector-repo.maven.apache.org-0-2] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloading https://repo.maven.apache.org/maven2/org/springframework/security/spring-security-web/6.5.6/spring-security-web-6.5.6.jar
+2025-10-29 16:24:29,520 [BasicRepositoryConnector-repo.maven.apache.org-0-1] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloading https://repo.maven.apache.org/maven2/org/springframework/security/spring-security-core/6.5.6/spring-security-core-6.5.6.jar
+2025-10-29 16:24:29,528 [BasicRepositoryConnector-repo.maven.apache.org-0-0] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloading https://repo.maven.apache.org/maven2/org/springframework/security/spring-security-config/6.5.6/spring-security-config-6.5.6.jar
+2025-10-29 16:24:29,605 [BasicRepositoryConnector-repo.maven.apache.org-0-2] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloaded https://repo.maven.apache.org/maven2/org/springframework/security/spring-security-web/6.5.6/spring-security-web-6.5.6.jar
+2025-10-29 16:24:29,766 [BasicRepositoryConnector-repo.maven.apache.org-0-1] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloaded https://repo.maven.apache.org/maven2/org/springframework/security/spring-security-core/6.5.6/spring-security-core-6.5.6.jar
+2025-10-29 16:24:29,878 [BasicRepositoryConnector-repo.maven.apache.org-0-0] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloaded https://repo.maven.apache.org/maven2/org/springframework/security/spring-security-config/6.5.6/spring-security-config-6.5.6.jar
+2025-10-29 16:24:32,980 [Worker-25: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:24:32,980 [Worker-25: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:24:32,986 [Worker-25: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\src\test\resources
+2025-10-29 16:24:33,197 [Worker-7: Download sources and javadoc] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloading https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-security/3.5.7/spring-boot-starter-security-3.5.7-sources.jar
+2025-10-29 16:24:33,248 [Worker-7: Download sources and javadoc] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloaded https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-security/3.5.7/spring-boot-starter-security-3.5.7-sources.jar
+2025-10-29 16:24:33,254 [Worker-7: Download sources and javadoc] INFO  o.e.m.j.internal.DownloadSourcesJob - Downloaded sources for org.springframework.boot:spring-boot-starter-security:3.5.7
+2025-10-29 16:24:33,549 [Worker-7: Download sources and javadoc] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloading https://repo.maven.apache.org/maven2/org/springframework/security/spring-security-config/6.5.6/spring-security-config-6.5.6-sources.jar
+2025-10-29 16:24:33,845 [Worker-7: Download sources and javadoc] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloaded https://repo.maven.apache.org/maven2/org/springframework/security/spring-security-config/6.5.6/spring-security-config-6.5.6-sources.jar
+2025-10-29 16:24:33,851 [Worker-7: Download sources and javadoc] INFO  o.e.m.j.internal.DownloadSourcesJob - Downloaded sources for org.springframework.security:spring-security-config:6.5.6
+2025-10-29 16:24:34,062 [Worker-7: Download sources and javadoc] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloading https://repo.maven.apache.org/maven2/org/springframework/security/spring-security-core/6.5.6/spring-security-core-6.5.6-sources.jar
+2025-10-29 16:24:34,070 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 16:24:34,087 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:24:34,090 [Worker-24: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\src\test\resources
+2025-10-29 16:24:34,320 [Worker-7: Download sources and javadoc] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloaded https://repo.maven.apache.org/maven2/org/springframework/security/spring-security-core/6.5.6/spring-security-core-6.5.6-sources.jar
+2025-10-29 16:24:34,324 [Worker-7: Download sources and javadoc] INFO  o.e.m.j.internal.DownloadSourcesJob - Downloaded sources for org.springframework.security:spring-security-core:6.5.6
+2025-10-29 16:24:34,489 [Worker-7: Download sources and javadoc] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloading https://repo.maven.apache.org/maven2/org/springframework/security/spring-security-web/6.5.6/spring-security-web-6.5.6-sources.jar
+2025-10-29 16:24:34,764 [Worker-7: Download sources and javadoc] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloaded https://repo.maven.apache.org/maven2/org/springframework/security/spring-security-web/6.5.6/spring-security-web-6.5.6-sources.jar
+2025-10-29 16:24:34,805 [Worker-7: Download sources and javadoc] INFO  o.e.m.j.internal.DownloadSourcesJob - Downloaded sources for org.springframework.security:spring-security-web:6.5.6
+2025-10-29 16:24:46,771 [Worker-19: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 16:24:46,788 [Worker-19: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:24:46,790 [Worker-19: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\src\test\resources
+2025-10-29 16:26:55,164 [Worker-19: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 16:26:55,188 [Worker-19: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:26:55,190 [Worker-19: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\src\test\resources
+2025-10-29 16:27:52,818 [Worker-7: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 16:27:52,836 [Worker-7: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:27:52,838 [Worker-7: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\src\test\resources
+2025-10-29 16:30:18,555 [Worker-22: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 16:30:18,579 [Worker-22: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:30:18,581 [Worker-22: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources
+2025-10-29 16:30:56,259 [Worker-20: Launching APIGateway - ApiGatewayApplication] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 16:30:56,274 [Worker-20: Launching APIGateway - ApiGatewayApplication] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:30:56,275 [Worker-20: Launching APIGateway - ApiGatewayApplication] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources
+2025-10-29 16:32:48,979 [Worker-29: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 16:32:48,997 [Worker-29: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:32:48,999 [Worker-29: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\AuthService\src\test\resources
+2025-10-29 16:36:24,934 [Worker-18: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 16:36:24,953 [Worker-18: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:36:24,957 [Worker-18: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources
+2025-10-29 16:37:33,457 [Worker-30: Launching APIGateway - ApiGatewayApplication] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 1 resource from src\main\resources to target\classes
+2025-10-29 16:37:33,477 [Worker-30: Launching APIGateway - ApiGatewayApplication] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 0 resource from src\main\resources to target\classes
+2025-10-29 16:37:33,479 [Worker-30: Launching APIGateway - ApiGatewayApplication] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory C:\Users\2440594\Documents\Microservices\VBS_Backend\APIGateway\src\test\resources

@@ -15,10 +15,6 @@ import lombok.Data;
 @Data
 public class VehicleRequestDTO {
 
-	@NotBlank(message = "Email is required")
-    @Email(message = "Email must be valid")
-    @Size(max = 50, message = "Email cannot exceed 50 characters")
-    private String email;
 
     @NotBlank(message = "Vehicle make is required")
     @Size(max = 50, message = "Make cannot exceed 50 characters")

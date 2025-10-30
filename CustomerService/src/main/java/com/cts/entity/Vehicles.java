@@ -15,7 +15,7 @@ public class Vehicles {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer vehicleId;
+    private int vehicleId;
 
    
     @ManyToOne(fetch = FetchType.EAGER)

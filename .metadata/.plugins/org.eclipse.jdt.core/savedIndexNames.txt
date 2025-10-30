@@ -1,5 +1,6 @@
 <<<<<<< HEAD
 INDEX VERSION 1.134+C:\Users\2440594\Documents\Microservices\VBS_Backend\.metadata\.plugins\org.eclipse.jdt.core
+<<<<<<< HEAD
 4093214566.index
 3148675425.index
 2218497754.index
@@ -52,10 +53,31 @@ INDEX VERSION 1.134+C:\Users\2440594\Documents\Microservices\VBS_Backend\.metada
 1728131262.index
 1794388412.index
 1927845615.index
+=======
+2765559555.index
+3148675425.index
+735257795.index
+29666580.index
+1642461009.index
+1014404940.index
+3773668374.index
+1356553604.index
+2452513492.index
+735346800.index
+1069742666.index
+496991824.index
+4200134178.index
+3149874179.index
+1477381366.index
+1672512774.index
+1728131262.index
+1794388412.index
+>>>>>>> 39a215d655ca906801269b4ecca79fd2aee76315
 4221383616.index
 691700960.index
 3975550486.index
 1588632148.index
+<<<<<<< HEAD
 3997819429.index
 3578182744.index
 4119464261.index
@@ -403,3 +425,52 @@ INDEX VERSION 1.134+C:\Users\2440805\OneDrive - Cognizant\Desktop\VBS_Backend\.m
 100680928.index
 1771885968.index
 >>>>>>> 694b53a (booking service update added feign clients of all required services)
+=======
+2513771034.index
+3674888991.index
+2142129887.index
+133407058.index
+2189347101.index
+1514054910.index
+3816925189.index
+1843324518.index
+1902161261.index
+2154457990.index
+2748299027.index
+3311694626.index
+684379691.index
+223048985.index
+3960099762.index
+1967954074.index
+168433881.index
+3618896138.index
+2081147461.index
+1809860900.index
+301371395.index
+2475067215.index
+3473549282.index
+1865797976.index
+2009734207.index
+3245343911.index
+2543357455.index
+2753500101.index
+1743567684.index
+1684865533.index
+617428713.index
+1124471084.index
+1827221533.index
+2566695793.index
+1153818263.index
+2872206551.index
+1622272513.index
+3432031904.index
+714777210.index
+567171294.index
+2798618540.index
+899730898.index
+622478354.index
+309473124.index
+2893200103.index
+3621490946.index
+171483361.index
+>>>>>>> 39a215d655ca906801269b4ecca79fd2aee76315

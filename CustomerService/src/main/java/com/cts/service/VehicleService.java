@@ -6,12 +6,8 @@ import com.cts.dto.VehicleResponseDTO;
 import java.util.List;
 
 public interface VehicleService {
-
-    VehicleResponseDTO registerVehicle(VehicleRequestDTO vehicleDto, int customerId);
-
-    VehicleResponseDTO updateVehicle(int customerId, Integer vehicleId, VehicleRequestDTO vehicleDto);
-
-    VehicleResponseDTO viewVehicle(int customerId, Integer vehicleId);
-
-    List<VehicleResponseDTO> getAllVehiclesById(int customerId);
+    VehicleResponseDTO registerVehicle(VehicleRequestDTO vehicleDto, int authId);
+    VehicleResponseDTO updateVehicle(int authId, int vehicleId, VehicleRequestDTO vehicleDto);
+    VehicleResponseDTO viewVehicle(int authId, int vehicleId);
+    List<VehicleResponseDTO> getAllVehiclesByAuthId(int authId);
 }

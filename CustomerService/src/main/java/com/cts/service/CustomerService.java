@@ -4,7 +4,7 @@ import com.cts.dto.CustomerRequestDTO;
 import com.cts.dto.CustomerResponseDTO;
 
 public interface CustomerService {
-    CustomerResponseDTO createProfile(CustomerRequestDTO userDto);
-    CustomerResponseDTO updateProfile(int id, CustomerRequestDTO updatedUserDto);
-    CustomerResponseDTO viewProfile(int id);
+    CustomerResponseDTO createProfile(CustomerRequestDTO userDto, int id);
+    CustomerResponseDTO updateProfileByAuthId(CustomerRequestDTO updatedUserDto,int id);
+    CustomerResponseDTO viewProfileByAuthId(int id);
 }

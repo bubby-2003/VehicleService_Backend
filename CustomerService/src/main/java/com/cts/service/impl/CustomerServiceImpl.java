@@ -15,7 +15,6 @@ import com.cts.repository.CustomerRepository;
 import com.cts.service.CustomerService;
 
 import lombok.AllArgsConstructor; 
-
 @Service
 @AllArgsConstructor
 public class CustomerServiceImpl implements CustomerService {
@@ -24,49 +23,37 @@ public class CustomerServiceImpl implements CustomerService {
     private final ModelMapper modelMapper;
 
     @Override
-    public CustomerResponseDTO createProfile(CustomerRequestDTO userDto) {
-        Auth existingAuth = authClient.getByUserEmail(userDto.getEmail());
-        if(existingAuth==null) {
-            throw new ResourceNotFoundException("User Id not found in auth table: " + userDto.getEmail());
-        }
-        if (customerRepository.findByAuthId(existingAuth.getId()).isPresent()) {
-            throw new ResourceAlreadyExist("User Profile Already Created");
+    public CustomerResponseDTO createProfile(CustomerRequestDTO userDto, int authId) {
+    	
+        if (customerRepository.findByAuthId(authId).isPresent()) {
+            throw new ResourceAlreadyExist("User profile already exists.");
         }
 
-        
         Customer user = modelMapper.map(userDto, Customer.class);
-        user.setAuthId(existingAuth.getId());
+        user.setAuthId(authId);
         user.setStatus(CustomerStatus.ACTIVE);
         Customer savedUser = customerRepository.save(user);
-        
-        CustomerResponseDTO response =  modelMapper.map(savedUser, CustomerResponseDTO.class);
-        response.setEmail(existingAuth.getEmail());
-        return response;
+
+        return modelMapper.map(savedUser, CustomerResponseDTO.class);
     }
 
     @Override
-    public CustomerResponseDTO updateProfile(int id, CustomerRequestDTO updatedUserDto) {
-    	Auth existingAuth = authClient.getByUserEmail(updatedUserDto.getEmail());
-        if(existingAuth==null) {
-            throw new ResourceNotFoundException("User Id not found in auth table: " + updatedUserDto.getEmail());
-        }
-        Customer existingUser = customerRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("User not found with Id: " + id));
+    public CustomerResponseDTO updateProfileByAuthId( CustomerRequestDTO updatedUserDto,int authId) {
+    	Customer existingUser = customerRepository.findByAuthId(authId)
+                .orElseThrow(() -> new ResourceNotFoundException("Customer not found with Auth ID: " + authId));
 
         modelMapper.map(updatedUserDto, existingUser);
         Customer updatedUser = customerRepository.save(existingUser);
-        CustomerResponseDTO response = modelMapper.map(updatedUser, CustomerResponseDTO.class);
-        response.setEmail(existingAuth.getEmail());
-        return response;
+
+        return modelMapper.map(updatedUser, CustomerResponseDTO.class);
     }
 
     @Override
-    public CustomerResponseDTO viewProfile(int id) {
-        Customer user = customerRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("User not found with Id: " + id));
+    public CustomerResponseDTO viewProfileByAuthId(int authId) {
+        Customer user = customerRepository.findByAuthId(authId)
+            .orElseThrow(() -> new ResourceNotFoundException("Customer not found with Auth ID: " + authId));
 
         return modelMapper.map(user, CustomerResponseDTO.class);
     }
-
 
 }

@@ -15,7 +15,6 @@ public class CustomerResponseDTO {
     private String lastName;
     private String address;
     private String phone;
-    private String email;
     private CustomerStatus status;
     
     

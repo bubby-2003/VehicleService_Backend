@@ -6,7 +6,6 @@ import lombok.Data;
 @Data
 public class VehicleResponseDTO {
     private Integer vehicleId;
-    private String email;
     private String make;
     private String model;
     private Integer year;

@@ -16,5 +16,5 @@ public class ServiceTypeResponseDTO {
     private Double price;
     private Status status;
 
-    private Integer centerId; 
+    private int centerId; 
 }

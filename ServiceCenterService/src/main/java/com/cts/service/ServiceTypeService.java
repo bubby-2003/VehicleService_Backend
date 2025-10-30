@@ -6,10 +6,16 @@ import com.cts.dto.ServiceTypeRequestDTO;
 import com.cts.dto.ServiceTypeResponseDTO;
 
 public interface ServiceTypeService {
-	ServiceTypeResponseDTO addServiceType(ServiceTypeRequestDTO serviceTypeDto, Integer serviceCenterId);
-    List<ServiceTypeResponseDTO> getAllServiceTypes(Integer serviceCenterId);
-    ServiceTypeResponseDTO getServiceTypeById(Integer serviceTypeId, Integer serviceCenterId);
-    boolean deleteServiceTypeById(Integer serviceTypeId, Integer serviceCenterId);
-    ServiceTypeResponseDTO updateServiceType(Integer serviceTypeId, Integer serviceCenterId, ServiceTypeRequestDTO updatedTypeDto);
 
+    ServiceTypeResponseDTO addServiceType(ServiceTypeRequestDTO serviceTypeDto, int centerId);
+
+    ServiceTypeResponseDTO updateServiceType(int typeId, int centerId, ServiceTypeRequestDTO updatedTypeDto);
+
+    ServiceTypeResponseDTO getServiceTypeById(int typeId, int centerId);
+
+    List<ServiceTypeResponseDTO> getAllServiceTypes(int centerId);
+
+    boolean deleteServiceTypeById(int typeId, int centerId);
 }
+
+

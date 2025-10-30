@@ -15,7 +15,7 @@ public class ServiceCenter {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer servicecenterId;
+    private int servicecenterId;
 
     private String name;
     private String location;

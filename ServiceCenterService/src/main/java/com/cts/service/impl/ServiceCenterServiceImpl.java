@@ -17,51 +17,50 @@ import lombok.AllArgsConstructor;
 @Service
 @AllArgsConstructor
 public class ServiceCenterServiceImpl implements ServiceCenterService {
+
     private final ServiceCenterRepository centerRepository;
     private final ModelMapper mapper;
-    
-    
+
     @Override
     public ServiceCenterResponseDTO createServiceCenter(ServiceCenterRequestDTO centerDto) {
-    	
         ServiceCenter center = mapper.map(centerDto, ServiceCenter.class);
-        
-        center=centerRepository.save(center);
-        ServiceCenterResponseDTO serviceResponse=mapper.map(center, ServiceCenterResponseDTO.class);
-        return serviceResponse;
-    }
-    @Override
-    public List<ServiceCenterResponseDTO> getAllServiceCenters() {
-        List<ServiceCenter> centers = centerRepository.findAll();
-        return centers.stream()
-                      .map(center -> mapper.map(center, ServiceCenterResponseDTO.class))
-                      .collect(Collectors.toList());
-    }
-
-    @Override
-    public ServiceCenterResponseDTO getServiceCenterById(Integer id) {
-        ServiceCenter center= centerRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Service Center not found with Id: " + id));
-        ServiceCenterResponseDTO centerResponse=mapper.map(center, ServiceCenterResponseDTO.class);
-        return centerResponse;
-    }
-    @Override
-    public void deleteServiceCenterById(Integer id) {
-        centerRepository.findById(id)
-        		.orElseThrow(() -> new ResourceNotFoundException("Service Center not found with Id: " + id));
-        centerRepository.deleteById(id);
-    }
-    @Override
-    public ServiceCenterResponseDTO updateServiceCenterById(ServiceCenterRequestDTO centerDto, Integer id) {
-        ServiceCenter center = centerRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("Service Center not found with Id: " + id));
-        center.setName(centerDto.getName());
-        center.setLocation(centerDto.getLocation());
-        center.setContact(centerDto.getContact());
-
-
         center = centerRepository.save(center);
         return mapper.map(center, ServiceCenterResponseDTO.class);
     }
 
+    @Override
+    public ServiceCenterResponseDTO updateServiceCenterById(ServiceCenterRequestDTO centerDto, int id) {
+        ServiceCenter existing = centerRepository.findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("Service Center not found with Id: " + id));
+
+        existing.setName(centerDto.getName());
+        existing.setLocation(centerDto.getLocation());
+        existing.setContact(centerDto.getContact());
+
+        ServiceCenter updated = centerRepository.save(existing);
+        return mapper.map(updated, ServiceCenterResponseDTO.class);
+    }
+
+    @Override
+    public ServiceCenterResponseDTO getServiceCenterById(int id) {
+        ServiceCenter center = centerRepository.findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("Service Center not found with Id: " + id));
+        return mapper.map(center, ServiceCenterResponseDTO.class);
+    }
+
+    @Override
+    public List<ServiceCenterResponseDTO> getAllServiceCenters() {
+        return centerRepository.findAll().stream()
+            .map(center -> mapper.map(center, ServiceCenterResponseDTO.class))
+            .collect(Collectors.toList());
+    }
+
+    @Override
+    public void deleteServiceCenterById(int id) {
+        ServiceCenter center = centerRepository.findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("Service Center not found with Id: " + id));
+        centerRepository.delete(center);
+    }
 }
+
+

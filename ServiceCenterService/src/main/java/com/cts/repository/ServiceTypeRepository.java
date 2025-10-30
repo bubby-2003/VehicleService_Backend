@@ -13,14 +13,14 @@ public interface ServiceTypeRepository extends JpaRepository<ServiceType, Intege
 
     // Fetch all service types for a given service center
 	@Query("SELECT s FROM ServiceType s WHERE s.serviceCenter.servicecenterId = :centerId")
-	List<ServiceType> findAllByServiceCenterId(@Param("centerId") Integer centerId);
+	List<ServiceType> findAllByServiceCenterId(@Param("centerId") int centerId);
 
 	 @Query("SELECT s FROM ServiceType s " +
 		       "WHERE s.serviceTypeId = :serviceTypeId " +
 		       "AND s.serviceCenter.servicecenterId = :centerId")
 		Optional<ServiceType> findByServiceTypeIdAndServiceCenterId(
-		        @Param("serviceTypeId") Integer serviceTypeId,
-		        @Param("centerId") Integer centerId
+		        @Param("serviceTypeId") int serviceTypeId,
+		        @Param("centerId") int centerId
 		);
 
 }

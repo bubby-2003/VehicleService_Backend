@@ -56,4 +56,18 @@ public class MechanicServiceImpl implements MechanicService {
         return modelMapper.map(mechanic, MechanicResponseDTO.class);
     }
 
+    @Override
+    public MechanicResponseDTO updateCenterIdByAuthId(int authId, int centerId) {
+        Mechanic mechanic = mechrepo.findByAuthId(authId)
+            .orElseThrow(() -> new ResourceNotFoundException("Mechanic not found for authId: " + authId));
+
+        mechanic.setCenterId(centerId);
+        Mechanic updated = mechrepo.save(mechanic);
+
+        return modelMapper.map(updated, MechanicResponseDTO.class);
+    }
+
+
+
+
 }

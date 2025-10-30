@@ -13,10 +13,10 @@ public class BookingResponseDTO {
     
     private int bookingId;
 
-    private String userEmail;
+    private int customerId;
     private int vehicleId;
     private int centerId;
-    private String mechanicEmail;
+    private int mechanicId;
     
     private LocalDateTime bookingDate;
     private String timeslot;

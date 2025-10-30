@@ -52,5 +52,19 @@ public class MechanicController {
             return ResponseEntity.status(403).body("Access denied.");
         }
     }
+    @PatchMapping("/center")
+    public ResponseEntity<?> updateCenterId(@RequestParam int centerId,
+                                            @RequestHeader("X-User-Id") int authId,
+                                            @RequestHeader("X-Role") String role) {
+        if ("ADMIN".equals(role)) {
+            return ResponseEntity.ok(mechanicService.updateCenterIdByAuthId(authId, centerId));
+        } else {
+            return ResponseEntity.status(403).body("Access denied.");
+        }
+    }
+
+
+
+
 }
 

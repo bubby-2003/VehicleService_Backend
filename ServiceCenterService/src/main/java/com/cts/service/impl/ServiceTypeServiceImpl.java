@@ -19,81 +19,62 @@ import lombok.AllArgsConstructor;
 @Service
 @AllArgsConstructor
 public class ServiceTypeServiceImpl implements ServiceTypeService {
-	private ServiceCenterRepository centerRepository;
-	private ServiceTypeRepository typeRepository;
-	private ModelMapper mapper;
 
-	@Override
-	public ServiceTypeResponseDTO addServiceType(ServiceTypeRequestDTO serviceTypeDto, Integer serviceCenterId) {
-	    ServiceCenter center = centerRepository.findById(serviceCenterId)
-	            .orElseThrow(() -> new ResourceNotFoundException(
-	                    "Service Center not found with Id: " + serviceCenterId));
-	    
-	    ServiceType serviceType = mapper.map(serviceTypeDto, ServiceType.class);
-	  
-	    serviceType.setServiceCenter(center);
-	    serviceType.setStatus(ServiceType.Status.active); 
-	    
+    private final ServiceCenterRepository centerRepository;
+    private final ServiceTypeRepository typeRepository;
+    private final ModelMapper mapper;
 
-	    serviceType=typeRepository.save(serviceType);
-	    return mapper.map(serviceType, ServiceTypeResponseDTO.class);
-	    
-	    
-	}
+    @Override
+    public ServiceTypeResponseDTO addServiceType(ServiceTypeRequestDTO dto, int centerId) {
+        ServiceCenter center = centerRepository.findById(centerId)
+            .orElseThrow(() -> new ResourceNotFoundException("Service Center not found with Id: " + centerId));
 
+        ServiceType type = mapper.map(dto, ServiceType.class);
+        type.setServiceCenter(center);
+        type.setStatus(ServiceType.Status.active);
 
-	@Override
-	public List<ServiceTypeResponseDTO> getAllServiceTypes(Integer serviceCenterId) {
-	    centerRepository.findById(serviceCenterId)
-	        .orElseThrow(() -> new ResourceNotFoundException("Service Center not found By Id: " + serviceCenterId));
+        type = typeRepository.save(type);
+        return mapper.map(type, ServiceTypeResponseDTO.class);
+    }
 
-	    List<ServiceType> serviceTypes = typeRepository.findAllByServiceCenterId(serviceCenterId); 
-	    return serviceTypes.stream()
-	        .map(type -> mapper.map(type, ServiceTypeResponseDTO.class))
-	        .collect(Collectors.toList());
-	}
+    @Override
+    public ServiceTypeResponseDTO updateServiceType(int typeId, int centerId, ServiceTypeRequestDTO dto) {
+        ServiceType type = typeRepository.findByServiceTypeIdAndServiceCenterId(typeId, centerId)
+            .orElseThrow(() -> new ResourceNotFoundException("Service Type not found with Id: " + typeId + " for Center Id: " + centerId));
 
-	@Override
-	public ServiceTypeResponseDTO getServiceTypeById(Integer serviceTypeId,Integer serviceCenterId) {
-		
-		ServiceType serviceType = typeRepository.findByServiceTypeIdAndServiceCenterId(serviceTypeId, serviceCenterId)
-				.orElseThrow(()->new ResourceNotFoundException("Service Type not found By Id: "+serviceTypeId+" With Service Center Id: "+serviceCenterId));
-		return mapper.map(serviceType, ServiceTypeResponseDTO.class);
-	}
+        type.setName(dto.getName());
+        type.setDescription(dto.getDescription());
+        type.setPrice(dto.getPrice());
 
-	@Override
-	public boolean deleteServiceTypeById(Integer serviceTypeId,Integer serviceCenterId) {
-	
-		ServiceType serviceType = typeRepository.findByServiceTypeIdAndServiceCenterId(serviceTypeId, serviceCenterId)
-				.orElseThrow(()->new ResourceNotFoundException("Service Type not found By Id: "+serviceTypeId+" With Service Center Id: "+serviceCenterId));
-		typeRepository.delete(serviceType);
-		return true;
-		
-	}
-	@Override
-	public ServiceTypeResponseDTO updateServiceType(Integer serviceTypeId, Integer serviceCenterId, ServiceTypeRequestDTO updatedTypeDto) {
-	    ServiceType serviceType = typeRepository.findByServiceTypeIdAndServiceCenterId(serviceTypeId, serviceCenterId)
-	        .orElseThrow(() -> new ResourceNotFoundException(
-	            "Service Type not found By Id: " + serviceTypeId + " With Service Center Id: " + serviceCenterId));
+        type = typeRepository.save(type);
+        return mapper.map(type, ServiceTypeResponseDTO.class);
+    }
 
-	    serviceType.setName(updatedTypeDto.getName());
-	    serviceType.setDescription(updatedTypeDto.getDescription());
-	    serviceType.setPrice(updatedTypeDto.getPrice());
+    @Override
+    public ServiceTypeResponseDTO getServiceTypeById(int typeId, int centerId) {
+        ServiceType type = typeRepository.findByServiceTypeIdAndServiceCenterId(typeId, centerId)
+            .orElseThrow(() -> new ResourceNotFoundException("Service Type not found with Id: " + typeId + " for Center Id: " + centerId));
+        return mapper.map(type, ServiceTypeResponseDTO.class);
+    }
 
-	    serviceType = typeRepository.save(serviceType);
-	    return mapper.map(serviceType, ServiceTypeResponseDTO.class);
-	}
+    @Override
+    public List<ServiceTypeResponseDTO> getAllServiceTypes(int centerId) {
+        centerRepository.findById(centerId)
+            .orElseThrow(() -> new ResourceNotFoundException("Service Center not found with Id: " + centerId));
 
+        return typeRepository.findAllByServiceCenterId(centerId).stream()
+            .map(type -> mapper.map(type, ServiceTypeResponseDTO.class))
+            .collect(Collectors.toList());
+    }
 
+    @Override
+    public boolean deleteServiceTypeById(int typeId, int centerId) {
+        ServiceType type = typeRepository.findByServiceTypeIdAndServiceCenterId(typeId, centerId)
+            .orElseThrow(() -> new ResourceNotFoundException("Service Type not found with Id: " + typeId + " for Center Id: " + centerId));
+        typeRepository.delete(type);
+        return true;
+    }
 }
-
-
-
-
-
-
-
-
 
 
 

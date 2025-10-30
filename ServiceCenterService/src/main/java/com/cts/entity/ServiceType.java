@@ -15,7 +15,7 @@ public class ServiceType {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer serviceTypeId;
+    private int serviceTypeId;
 
     private String description;
     private Double price;

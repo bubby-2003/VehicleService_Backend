@@ -16,6 +16,6 @@ public interface BookingRepository extends JpaRepository<Booking, Integer> {
     @Query("SELECT b.feedback FROM Booking b WHERE b.mechanicId = :mechanicId AND b.feedback IS NOT NULL")
     List<String> findFeedbackByMechanicId(Integer mechanicId);
 
-	List<Booking> findAllByUserId(int authId);
+	List<Booking> findAllByCustomerId(int authId);
 }
  

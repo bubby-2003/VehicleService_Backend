@@ -6,9 +6,11 @@ import com.cts.dto.ServiceCenterRequestDTO;
 import com.cts.dto.ServiceCenterResponseDTO;
 
 public interface ServiceCenterService {
-    public ServiceCenterResponseDTO createServiceCenter(ServiceCenterRequestDTO centerDto);
-    public List<ServiceCenterResponseDTO> getAllServiceCenters();
-    public ServiceCenterResponseDTO getServiceCenterById(Integer id);
-    public void deleteServiceCenterById(Integer id);
-    public ServiceCenterResponseDTO updateServiceCenterById(ServiceCenterRequestDTO centerDto, Integer id);
+    ServiceCenterResponseDTO createServiceCenter(ServiceCenterRequestDTO centerDto);
+    List<ServiceCenterResponseDTO> getAllServiceCenters();
+    ServiceCenterResponseDTO getServiceCenterById(int id);
+    void deleteServiceCenterById(int id);
+    ServiceCenterResponseDTO updateServiceCenterById(ServiceCenterRequestDTO centerDto, int id);
 }
+
+

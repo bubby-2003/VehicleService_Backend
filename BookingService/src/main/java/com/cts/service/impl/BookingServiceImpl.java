@@ -41,16 +41,15 @@ public class BookingServiceImpl implements BookingService {
         Vehicles vehicle = customerClient.getVehicleById(bookingDto.getVehicleId(),"USER",user.getAuthId())
             .orElseThrow(() -> new ResourceNotFoundException("Vehicle not found with ID: " + bookingDto.getVehicleId()));
 
-        ServiceCenter serviceCenter = centerClient.getCenterById(bookingDto.getCenterId())
+        ServiceCenter serviceCenter = centerClient.getCenterById(bookingDto.getCenterId(),"USER")
             .orElseThrow(() -> new ResourceNotFoundException("Service Center not found with ID: " + bookingDto.getCenterId()));
 
-        Mechanic mechanic = null; // Optional, can be set later
 
         Booking booking = modelMapper.map(bookingDto, Booking.class);
         booking.setCustomerId(user.getId());
         booking.setVehicleId(vehicle.getVehicleId());
         booking.setCenterId(serviceCenter.getId());
-        booking.setMechanicId(mechanic.getId());
+//        booking.setMechanicId(mechanic.getId());
         booking.setCreatedAt(LocalDateTime.now());
         booking.setStatus(Booking.Status.UPCOMING);
         booking.setIsVerified(Booking.VerificationStatus.NO);
@@ -87,7 +86,7 @@ public class BookingServiceImpl implements BookingService {
 	    Customer user = customerClient.viewProfile("USER", authId)
 	        .orElseThrow(() -> new ResourceNotFoundException("User not found with ID: " + authId));
 
-	    List<Booking> bookings = brepo.findAllByUserId(authId);
+	    List<Booking> bookings = brepo.findAllByCustomerId(user.getId());
 
 	    return bookings.stream()
 	        .map(b -> modelMapper.map(b, BookingResponseDTO.class))

@@ -7,4 +7,8 @@ public interface MechanicService {
     MechanicResponseDTO createMechanic(MechanicRequestDTO mechanicDto, int authId);
     MechanicResponseDTO updateMechanicByAuthId(int authId, MechanicRequestDTO mechanicDto);
     MechanicResponseDTO getMechanicByAuthId(int authId);
+    MechanicResponseDTO updateCenterIdByAuthId(int authId, int centerId);
+
+
+
 }

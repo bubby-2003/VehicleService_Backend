@@ -5,17 +5,18 @@ import java.time.LocalDateTime;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
+import com.cts.client.CustomerClient;
+import com.cts.client.MechanicClient;
+import com.cts.client.ServiceCenterClient;
 import com.cts.dto.BookingRequestDTO;
 import com.cts.dto.BookingResponseDTO;
+import com.cts.entity.Booking;
+import com.cts.exception.ResourceNotFoundException;
 import com.cts.pojos.Customer;
 import com.cts.pojos.Mechanic;
 import com.cts.pojos.ServiceCenter;
 import com.cts.pojos.Vehicles;
 import com.cts.repository.BookingRepository;
-import com.cts.repository.CustomerRepository;
-import com.cts.repository.MechanicRepository;
-import com.cts.repository.ServiceCenterRepository;
-import com.cts.repository.VehicleRepository;
 import com.cts.service.BookingService;
 
 import lombok.AllArgsConstructor;
@@ -25,33 +26,32 @@ import lombok.AllArgsConstructor;
 public class BookingServiceImpl implements BookingService {
 
     private final BookingRepository brepo;
-    private final CustomerRepository userRepo;
-    private final VehicleRepository vehicleRepo;
-    private final ServiceCenterRepository centerRepo;
-    private final MechanicRepository mechanicRepo;
+    private final CustomerClient customerClient;
+    private final ServiceCenterClient centerClient;
+    private final MechanicClient mechanicClient;
     private final ModelMapper modelMapper;
 
     @Override
     public BookingResponseDTO createBooking(BookingRequestDTO bookingDto) {
-        Customer user = userRepo.findById(bookingDto.getCustomerId())
+        Customer user = customerClient.getById(bookingDto.getCustomerId())
             .orElseThrow(() -> new ResourceNotFoundException("User not found with ID: " + bookingDto.getCustomerId()));
 
-        Vehicles vehicle = vehicleRepo.findById(bookingDto.getVehicleId())
+        Vehicles vehicle = customerClient.getVehicleById(bookingDto.getCustomerId(),bookingDto.getVehicleId())
             .orElseThrow(() -> new ResourceNotFoundException("Vehicle not found with ID: " + bookingDto.getVehicleId()));
 
-        ServiceCenter serviceCenter = centerRepo.findById(bookingDto.getCenterId())
+        ServiceCenter serviceCenter = centerClient.getCenterById(bookingDto.getCenterId())
             .orElseThrow(() -> new ResourceNotFoundException("Service Center not found with ID: " + bookingDto.getCenterId()));
 
         Mechanic mechanic = null; // Optional, can be set later
 
         Booking booking = modelMapper.map(bookingDto, Booking.class);
-        booking.setCustomer(user);
-        booking.setVehicle(vehicle);
-        booking.setServiceCenter(serviceCenter);
-        booking.setMechanic(mechanic);
+        booking.setCustomerId(user.getId());
+        booking.setVehicleId(vehicle.getVehicleId());
+        booking.setCenterId(serviceCenter.getId());
+        booking.setMechanicId(mechanic.getId());
         booking.setCreatedAt(LocalDateTime.now());
-        booking.setStatus(Booking.Status.Upcoming);
-        booking.setIsVerified(Booking.VerificationStatus.No);
+        booking.setStatus(Booking.Status.UPCOMING);
+        booking.setIsVerified(Booking.VerificationStatus.NO);
 
         Booking saved = brepo.save(booking);
         return modelMapper.map(saved, BookingResponseDTO.class);
@@ -68,7 +68,7 @@ public class BookingServiceImpl implements BookingService {
     public boolean cancelBooking(int id) {
         Booking book = brepo.findById(id)
             .orElseThrow(() -> new ResourceNotFoundException("Booking not found with ID: " + id));
-        book.setStatus(Booking.Status.Canceled);
+        book.setStatus(Booking.Status.CANCELLED);
         brepo.save(book);
         return true;
     }

@@ -55,8 +55,6 @@ public class ServiceCenterServiceImpl implements ServiceCenterService {
     public ServiceCenterResponseDTO updateServiceCenterById(ServiceCenterRequestDTO centerDto, Integer id) {
         ServiceCenter center = centerRepository.findById(id)
             .orElseThrow(() -> new ResourceNotFoundException("Service Center not found with Id: " + id));
-
-        // Update fields individually or use a safe mapper
         center.setName(centerDto.getName());
         center.setLocation(centerDto.getLocation());
         center.setContact(centerDto.getContact());

@@ -5,6 +5,7 @@ import java.util.Optional;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestHeader;
 
 import com.cts.pojos.Customer;
 import com.cts.pojos.Vehicles;
@@ -12,10 +13,15 @@ import com.cts.pojos.Vehicles;
 
 @FeignClient(name = "CustomerService")
 public interface CustomerClient {
-	
-	@GetMapping("/app2/api/users/{id}")
-    public Optional<Customer> getById(@PathVariable int id);
 
-	@GetMapping("/{customerId}/vehicle/{id}")
-    public Optional<Vehicles> getVehicleById(@PathVariable int customerId, @PathVariable int id);
+    @GetMapping("/api/users")
+    Optional<Customer> viewProfile(@RequestHeader("X-Role") String role,
+                                   @RequestHeader("X-User-Id") int id);
+
+    @GetMapping("/api/users/vehicle/{id}")
+    Optional<Vehicles> getVehicleById(@PathVariable("id") int id,
+                                      @RequestHeader("X-Role") String role,
+                                      @RequestHeader("X-User-Id") int authId);
 }
+
+

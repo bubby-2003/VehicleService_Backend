@@ -11,6 +11,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class CustomerResponseDTO {
     private Integer id;
+    private int authId;
     private String firstName;
     private String lastName;
     private String address;

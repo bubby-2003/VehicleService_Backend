@@ -4,7 +4,8 @@ import lombok.Data;
 
 @Data
 public class Customer {
-	private Integer id;
+	private int id;
+	private int authId;
     private String firstName;
     private String lastName;
     private String address;

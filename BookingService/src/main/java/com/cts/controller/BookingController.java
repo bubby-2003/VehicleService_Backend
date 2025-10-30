@@ -26,9 +26,16 @@ public class BookingController {
         description = "Creates a new booking record with the provided booking details"
     )
     @PostMapping
-    public ResponseEntity<BookingResponseDTO> createBook(@RequestBody @Valid BookingRequestDTO bookingDto) {
-        BookingResponseDTO responseDto = sbook.createBooking(bookingDto);
-        return new ResponseEntity<>(responseDto, HttpStatus.CREATED);
+    public ResponseEntity<BookingResponseDTO> createBook(@RequestBody @Valid BookingRequestDTO bookingDto, @RequestHeader("X-User-Id") int authId,
+            @RequestHeader("X-Role") String role) {
+    	
+    	if ("USER".equals(role)) {
+            
+            BookingResponseDTO responseDto = sbook.createBooking(authId,bookingDto);
+            return new ResponseEntity<>(responseDto, HttpStatus.CREATED);
+        } else {
+            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+        }
     }
 
     @Operation(
@@ -36,9 +43,15 @@ public class BookingController {
         description = "Fetches booking details by booking ID"
     )
     @GetMapping("/{id}")
-    public ResponseEntity<BookingResponseDTO> viewBook(@PathVariable Integer id) {
+    public ResponseEntity<BookingResponseDTO> viewBook(@PathVariable int id,@RequestHeader("X-User-Id") int authId,
+            @RequestHeader("X-Role") String role) {
+    	if ("USER".equals(role)) {
         BookingResponseDTO responseDto = sbook.getBookingDetailsById(id);
         return new ResponseEntity<>(responseDto, HttpStatus.OK);
+    	}
+    	else {
+    		return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+    	}
     }
 
     @Operation(
@@ -46,13 +59,20 @@ public class BookingController {
         description = "Cancels a booking by booking ID"
     )
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deletBook(@PathVariable Integer id) {
+    public ResponseEntity<String> deletBook(@PathVariable int id,@RequestHeader("X-User-Id") int authId,
+            @RequestHeader("X-Role") String role) {
         boolean isCanceled = sbook.cancelBooking(id);
 
-        if (isCanceled) {
-            return new ResponseEntity<>("Booking with ID " + id + " has been successfully canceled.", HttpStatus.OK);
-        } else {
-            return new ResponseEntity<>("Could not cancel booking with ID " + id, HttpStatus.INTERNAL_SERVER_ERROR);
+        if ("USER".equals(role)) {
+	        if (isCanceled) {
+	            return new ResponseEntity<>("Booking with ID " + id + " has been successfully canceled.", HttpStatus.OK);
+	        } else {
+	            return new ResponseEntity<>("Could not cancel booking with ID " + id, HttpStatus.INTERNAL_SERVER_ERROR);
+	        }
+        }
+        
+        else {
+        	return new ResponseEntity<>("UNAUTHORIZED",HttpStatus.UNAUTHORIZED);
         }
     }
 }

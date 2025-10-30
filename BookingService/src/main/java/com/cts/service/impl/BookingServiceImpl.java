@@ -32,11 +32,11 @@ public class BookingServiceImpl implements BookingService {
     private final ModelMapper modelMapper;
 
     @Override
-    public BookingResponseDTO createBooking(BookingRequestDTO bookingDto) {
-        Customer user = customerClient.getById(bookingDto.getCustomerId())
+    public BookingResponseDTO createBooking(int authId,BookingRequestDTO bookingDto) {
+        Customer user = customerClient.viewProfile("USER", authId)
             .orElseThrow(() -> new ResourceNotFoundException("User not found with ID: " + bookingDto.getCustomerId()));
 
-        Vehicles vehicle = customerClient.getVehicleById(bookingDto.getCustomerId(),bookingDto.getVehicleId())
+        Vehicles vehicle = customerClient.getVehicleById(bookingDto.getVehicleId(),"USER",user.getAuthId())
             .orElseThrow(() -> new ResourceNotFoundException("Vehicle not found with ID: " + bookingDto.getVehicleId()));
 
         ServiceCenter serviceCenter = centerClient.getCenterById(bookingDto.getCenterId())

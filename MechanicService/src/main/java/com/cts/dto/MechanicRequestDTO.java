@@ -3,8 +3,12 @@ package com.cts.dto;
 import com.cts.entity.Mechanic.Availability;
 import com.cts.entity.Mechanic.Rating;
 import com.cts.entity.Mechanic.VerificationStatus;
+
+import io.micrometer.common.lang.Nullable;
+
 import com.cts.entity.Mechanic.Status;
 
+import jakarta.persistence.Column;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -21,14 +25,10 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class MechanicRequestDTO {
 
-	@NotBlank(message = "Email is required")
-    @Email(message = "Email must be valid")
-    @Size(max = 50, message = "Email cannot exceed 50 characters")
-    private String email;
 
-    @NotNull(message = "Center ID is required")
-    @Min(value = 1, message = "Center ID must be a positive integer")
-    private Integer centerId;
+
+    @Column(nullable = true)
+    private int centerId;
 
     @NotBlank(message = "Name is required")
     @Size(min = 2, max = 50, message = "Name must be between 2 and 50 characters")

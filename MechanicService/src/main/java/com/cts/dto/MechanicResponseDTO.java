@@ -8,8 +8,7 @@ import lombok.Data;
 
 @Data
 public class MechanicResponseDTO {
-    private Integer id;
-    private String email;
+    private int id;
     private String name;
     private String expertise;
     private String skills;

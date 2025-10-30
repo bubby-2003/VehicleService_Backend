@@ -7,6 +7,7 @@ import com.cts.client.AuthClient;
 import com.cts.dto.MechanicRequestDTO;
 import com.cts.dto.MechanicResponseDTO;
 import com.cts.entity.Mechanic;
+import com.cts.exception.ResourceAlreadyExist;
 import com.cts.exception.ResourceNotFoundException;
 import com.cts.pojos.Auth;
 //import com.cts.repository.BookingRepository;
@@ -19,46 +20,40 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public class MechanicServiceImpl implements MechanicService {
 
-    private final AuthClient authClient;
     private final MechanicRepository mechrepo;
-//    private final BookingRepository bookrepo;
     private final ModelMapper modelMapper;
 
     @Override
-    public MechanicResponseDTO createMechanic(MechanicRequestDTO mechanicDto) {
-        Auth auth = authClient.getByUserEmail(mechanicDto.getEmail())
-                .orElseThrow(() -> new ResourceNotFoundException("Email not found"));
+    public MechanicResponseDTO createMechanic(MechanicRequestDTO mechanicDto, int authId) {
+        if (mechrepo.findByAuthId(authId).isPresent()) {
+            throw new ResourceAlreadyExist("Mechanic profile already exists.");
+        }
 
         Mechanic mechanic = modelMapper.map(mechanicDto, Mechanic.class);
-        mechanic.setAuthId(auth.getId());
-
-        if (mechanicDto.getCenterId() != null) {
-            mechanic.setCenterId(mechanicDto.getCenterId());
-        }
+        mechanic.setAuthId(authId);
+        mechanic.setCenterId(mechanicDto.getCenterId());
 
         Mechanic saved = mechrepo.save(mechanic);
         return modelMapper.map(saved, MechanicResponseDTO.class);
     }
 
     @Override
-    public MechanicResponseDTO updateMechanic(int id, MechanicRequestDTO mechanicDto) {
-        Mechanic existing = mechrepo.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Mechanic not found"));
+    public MechanicResponseDTO updateMechanicByAuthId(int authId, MechanicRequestDTO mechanicDto) {
+        Mechanic existing = mechrepo.findByAuthId(authId)
+                .orElseThrow(() -> new ResourceNotFoundException("Mechanic not found for authId: " + authId));
 
         modelMapper.map(mechanicDto, existing);
-
-        if (mechanicDto.getCenterId() != null) {
-            existing.setCenterId(mechanicDto.getCenterId());
-        }
+        existing.setCenterId(mechanicDto.getCenterId());
 
         Mechanic updated = mechrepo.save(existing);
         return modelMapper.map(updated, MechanicResponseDTO.class);
     }
 
     @Override
-    public MechanicResponseDTO getMechanicById(int id) {
-        Mechanic mechanic = mechrepo.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Mechanic not found"));
+    public MechanicResponseDTO getMechanicByAuthId(int authId) {
+        Mechanic mechanic = mechrepo.findByAuthId(authId)
+                .orElseThrow(() -> new ResourceNotFoundException("Mechanic not found for authId: " + authId));
         return modelMapper.map(mechanic, MechanicResponseDTO.class);
     }
+
 }

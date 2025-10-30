@@ -20,12 +20,12 @@ public class Mechanic {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id; 
+    private int id; 
 
     @Column(nullable = false, unique = true)
     private int authId; 
     
-    @Column(nullable = false)
+    @Column(nullable = true)
     private int centerId;
 
     private String name;

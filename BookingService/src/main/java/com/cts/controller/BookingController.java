@@ -1,5 +1,7 @@
 package com.cts.controller;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -37,6 +39,22 @@ public class BookingController {
             return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
         }
     }
+    
+    @Operation(
+            summary = "View All booking details",
+            description = "Fetches booking details By Auth id"
+        )
+        @GetMapping
+        public ResponseEntity<List<BookingResponseDTO>> viewAllBookings(@RequestHeader("X-User-Id") int authId,
+                @RequestHeader("X-Role") String role) {
+        	if ("USER".equals(role)) {
+            List<BookingResponseDTO> responseDto = sbook.getAllBookingByAuthId(authId);
+            return new ResponseEntity<>(responseDto, HttpStatus.OK);
+        	}
+        	else {
+        		return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+        	}
+        }
 
     @Operation(
         summary = "View booking details",
@@ -59,7 +77,7 @@ public class BookingController {
         description = "Cancels a booking by booking ID"
     )
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deletBook(@PathVariable int id,@RequestHeader("X-User-Id") int authId,
+    public ResponseEntity<String> deleteBook(@PathVariable int id,@RequestHeader("X-User-Id") int authId,
             @RequestHeader("X-Role") String role) {
         boolean isCanceled = sbook.cancelBooking(id);
 
@@ -74,5 +92,16 @@ public class BookingController {
         else {
         	return new ResponseEntity<>("UNAUTHORIZED",HttpStatus.UNAUTHORIZED);
         }
+    }
+    @PatchMapping("/{id}")
+    public ResponseEntity<BookingResponseDTO> verifyBooking(@PathVariable int id,@RequestHeader("X-User-Id") int authId,
+            @RequestHeader("X-Role") String role){
+    	if ("ADMIN".equals(role)) {
+            BookingResponseDTO responseDto = sbook.verifyBookingById(id);
+            return new ResponseEntity<>(responseDto, HttpStatus.OK);
+        	}
+        	else {
+        		return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+        	}
     }
 }

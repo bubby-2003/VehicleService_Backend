@@ -1,6 +1,8 @@
 package com.cts.service.impl;
 
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
@@ -34,7 +36,7 @@ public class BookingServiceImpl implements BookingService {
     @Override
     public BookingResponseDTO createBooking(int authId,BookingRequestDTO bookingDto) {
         Customer user = customerClient.viewProfile("USER", authId)
-            .orElseThrow(() -> new ResourceNotFoundException("User not found with ID: " + bookingDto.getCustomerId()));
+            .orElseThrow(() -> new ResourceNotFoundException("User not found with ID: " + authId));
 
         Vehicles vehicle = customerClient.getVehicleById(bookingDto.getVehicleId(),"USER",user.getAuthId())
             .orElseThrow(() -> new ResourceNotFoundException("Vehicle not found with ID: " + bookingDto.getVehicleId()));
@@ -72,4 +74,24 @@ public class BookingServiceImpl implements BookingService {
         brepo.save(book);
         return true;
     }
+
+	@Override
+	public BookingResponseDTO verifyBookingById(int id) {
+		// TODO Auto-generated method stub
+		
+		return null;
+	}
+
+	@Override
+	public List<BookingResponseDTO> getAllBookingByAuthId(int authId) {
+	    Customer user = customerClient.viewProfile("USER", authId)
+	        .orElseThrow(() -> new ResourceNotFoundException("User not found with ID: " + authId));
+
+	    List<Booking> bookings = brepo.findAllByUserId(authId);
+
+	    return bookings.stream()
+	        .map(b -> modelMapper.map(b, BookingResponseDTO.class))
+	        .collect(Collectors.toList());
+	}
+
 }

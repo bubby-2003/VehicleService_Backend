@@ -11,11 +11,11 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class BookingResponseDTO {
     
-    private Integer bookingId;
+    private int bookingId;
 
     private String userEmail;
-    private Integer vehicleId;
-    private Integer centerId;
+    private int vehicleId;
+    private int centerId;
     private String mechanicEmail;
     
     private LocalDateTime bookingDate;

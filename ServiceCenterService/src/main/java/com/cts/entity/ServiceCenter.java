@@ -24,7 +24,7 @@ public class ServiceCenter {
     @Enumerated(EnumType.STRING)
     private Rating rating=Rating.GOOD;
 
-    private String feedback;
+//    private String feedback;
 
 
     public enum Rating {

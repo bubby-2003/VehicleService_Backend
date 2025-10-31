@@ -13,9 +13,9 @@ import com.cts.client.ServiceCenterClient;
 import com.cts.dto.BookingRequestDTO;
 import com.cts.dto.BookingResponseDTO;
 import com.cts.entity.Booking;
+import com.cts.entity.Booking.VerificationStatus;
 import com.cts.exception.ResourceNotFoundException;
 import com.cts.pojos.Customer;
-import com.cts.pojos.Mechanic;
 import com.cts.pojos.ServiceCenter;
 import com.cts.pojos.Vehicles;
 import com.cts.repository.BookingRepository;
@@ -48,8 +48,8 @@ public class BookingServiceImpl implements BookingService {
         Booking booking = modelMapper.map(bookingDto, Booking.class);
         booking.setCustomerId(user.getId());
         booking.setVehicleId(vehicle.getVehicleId());
-        booking.setCenterId(serviceCenter.getId());
-//        booking.setMechanicId(mechanic.getId());
+        booking.setCenterId(serviceCenter.getServicecenterId());
+   //   booking.setMechanicId(mechanic.getId());
         booking.setCreatedAt(LocalDateTime.now());
         booking.setStatus(Booking.Status.UPCOMING);
         booking.setIsVerified(Booking.VerificationStatus.NO);
@@ -92,5 +92,16 @@ public class BookingServiceImpl implements BookingService {
 	        .map(b -> modelMapper.map(b, BookingResponseDTO.class))
 	        .collect(Collectors.toList());
 	}
+	@Override
+	public BookingResponseDTO updateVerificationStatus(int bookingId, VerificationStatus status) {
+	    Booking booking = brepo.findById(bookingId)
+	        .orElseThrow(() -> new ResourceNotFoundException("Booking not found with ID: " + bookingId));
+
+	    booking.setIsVerified(status);
+	    Booking updated = brepo.save(booking);
+
+	    return modelMapper.map(updated, BookingResponseDTO.class);
+	}
+
 
 }

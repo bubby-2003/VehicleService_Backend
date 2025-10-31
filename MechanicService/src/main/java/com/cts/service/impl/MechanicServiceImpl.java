@@ -3,13 +3,12 @@ package com.cts.service.impl;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
-import com.cts.client.AuthClient;
 import com.cts.dto.MechanicRequestDTO;
 import com.cts.dto.MechanicResponseDTO;
 import com.cts.entity.Mechanic;
+import com.cts.entity.Mechanic.VerificationStatus;
 import com.cts.exception.ResourceAlreadyExist;
 import com.cts.exception.ResourceNotFoundException;
-import com.cts.pojos.Auth;
 //import com.cts.repository.BookingRepository;
 import com.cts.repository.MechanicRepository;
 import com.cts.service.MechanicService;
@@ -66,8 +65,23 @@ public class MechanicServiceImpl implements MechanicService {
 
         return modelMapper.map(updated, MechanicResponseDTO.class);
     }
+    
+    @Override
+    public MechanicResponseDTO updateVerificationStatus(int mechanicAuthId, VerificationStatus status) {
+        Mechanic mechanic = mechrepo.findByAuthId(mechanicAuthId)
+            .orElseThrow(() -> new ResourceNotFoundException("Mechanic not found for authId: " + mechanicAuthId));
 
+        mechanic.setIsVerified(status);
+        Mechanic updated = mechrepo.save(mechanic);
+
+        return modelMapper.map(updated, MechanicResponseDTO.class);
+    }
 
 
 
 }
+
+
+
+
+

@@ -22,7 +22,7 @@ public class Booking {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer bookingId;
+    private int bookingId;
     
     @Column(nullable = false)
     private int customerId;
@@ -30,7 +30,7 @@ public class Booking {
     @Column(nullable = false)
     private int vehicleId;
     
-    private int mechanicId;
+//    private int mechanicId;
     
     @Column(nullable = false)
     private int centerId;

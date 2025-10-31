@@ -4,10 +4,19 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import com.cts.dto.BookingRequestDTO;
 import com.cts.dto.BookingResponseDTO;
+import com.cts.dto.BookingVerificationUpdateDTO;
 import com.cts.service.BookingService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -93,15 +102,18 @@ public class BookingController {
         	return new ResponseEntity<>("UNAUTHORIZED",HttpStatus.UNAUTHORIZED);
         }
     }
-    @PatchMapping("/{id}")
-    public ResponseEntity<BookingResponseDTO> verifyBooking(@PathVariable int id,@RequestHeader("X-User-Id") int authId,
-            @RequestHeader("X-Role") String role){
-    	if ("ADMIN".equals(role)) {
-            BookingResponseDTO responseDto = sbook.verifyBookingById(id);
-            return new ResponseEntity<>(responseDto, HttpStatus.OK);
-        	}
-        	else {
-        		return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
-        	}
+    
+    @PatchMapping("/{id}/verify")
+    public ResponseEntity<?> updateBookingVerification(@PathVariable int id,
+                                                       @RequestBody BookingVerificationUpdateDTO request,
+                                                       @RequestHeader("X-Role") String role) {
+        if ("ADMIN".equals(role)) {
+            BookingResponseDTO updated = sbook.updateVerificationStatus(id, request.getIsVerified());
+            return ResponseEntity.ok(updated);
+        } else {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Access denied.");
+        }
     }
+
+
 }

@@ -1,17 +1,23 @@
 package com.cts.controller;
  
-import java.util.List;
- 
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
- 
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.cts.dto.ServiceCenterRequestDTO;
-import com.cts.dto.ServiceCenterResponseDTO;
 import com.cts.dto.ServiceTypeRequestDTO;
-import com.cts.dto.ServiceTypeResponseDTO;
+import com.cts.dto.ServiceTypeStatusUpdateDTO;
 import com.cts.service.ServiceCenterService;
 import com.cts.service.ServiceTypeService;
- 
+
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
  
@@ -142,4 +148,17 @@ public class ServiceCenterController {
             return ResponseEntity.status(403).body("Access denied.");
         }
     }
+    
+    @PatchMapping("/{centerId}/service/{typeId}/status")
+    public ResponseEntity<?> updateServiceTypeStatus(@PathVariable int centerId,
+                                                     @PathVariable int typeId,
+                                                     @RequestBody ServiceTypeStatusUpdateDTO request,
+                                                     @RequestHeader("X-Role") String role) {
+        if ("ADMIN".equals(role)) {
+            return ResponseEntity.ok(typeService.updateServiceTypeStatus(centerId, typeId, request.getStatus()));
+        } else {
+            return ResponseEntity.status(403).body("Access denied.");
+        }
+    }
+
 }

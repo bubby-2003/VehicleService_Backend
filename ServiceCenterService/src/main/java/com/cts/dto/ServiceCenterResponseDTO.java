@@ -16,5 +16,5 @@ public class ServiceCenterResponseDTO {
     private Long contact;
 
     private Rating rating;
-    private String feedback;
+//    private String feedback;
 }

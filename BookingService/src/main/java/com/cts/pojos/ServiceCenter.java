@@ -4,7 +4,7 @@ import lombok.Data;
 
 @Data
 public class ServiceCenter {
-	private int id;
+	private int servicecenterId;
     private String name;
     private String location;
     private Long contact;

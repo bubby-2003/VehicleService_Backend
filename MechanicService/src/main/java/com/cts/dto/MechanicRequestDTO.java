@@ -26,7 +26,7 @@ import lombok.NoArgsConstructor;
 public class MechanicRequestDTO {
 
 
-
+//
     @Column(nullable = true)
     private int centerId;
 
@@ -48,7 +48,7 @@ public class MechanicRequestDTO {
     @NotNull(message = "Rating is required")
     private Rating rating;
 
-    @NotNull(message = "Verification Status is required")
+    @Column(nullable = true)
     private VerificationStatus isVerified;
 
     @NotNull(message = "Status is required")

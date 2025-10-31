@@ -31,6 +31,6 @@ public class ServiceType {
     private ServiceCenter serviceCenter;
 
     public enum Status {
-        active, inActive
+        ACTIVE, INACTIVE
     }
 }

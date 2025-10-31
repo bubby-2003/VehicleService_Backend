@@ -22,7 +22,7 @@ import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
  
 @RestController
-@RequestMapping("/api/center")
+@RequestMapping("/api/v1/center")
 @AllArgsConstructor
 public class ServiceCenterController {
  

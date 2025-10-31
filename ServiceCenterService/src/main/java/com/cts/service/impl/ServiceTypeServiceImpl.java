@@ -10,10 +10,12 @@ import com.cts.dto.ServiceTypeRequestDTO;
 import com.cts.dto.ServiceTypeResponseDTO;
 import com.cts.entity.ServiceCenter;
 import com.cts.entity.ServiceType;
+import com.cts.entity.ServiceType.Status;
 import com.cts.exception.ResourceNotFoundException;
 import com.cts.repository.ServiceCenterRepository;
 import com.cts.repository.ServiceTypeRepository;
 import com.cts.service.ServiceTypeService;
+
 import lombok.AllArgsConstructor;
 
 @Service
@@ -74,6 +76,18 @@ public class ServiceTypeServiceImpl implements ServiceTypeService {
         typeRepository.delete(type);
         return true;
     }
+    
+    @Override
+    public ServiceTypeResponseDTO updateServiceTypeStatus(int centerId, int typeId, Status status) {
+        ServiceType type = typeRepository.findByServiceTypeIdAndServiceCenterId(typeId, centerId)
+            .orElseThrow(() -> new ResourceNotFoundException("Service Type not found with Id: " + typeId + " for Center Id: " + centerId));
+
+        type.setStatus(status);
+        type = typeRepository.save(type);
+
+        return mapper.map(type, ServiceTypeResponseDTO.class);
+    }
+
 }
 
 

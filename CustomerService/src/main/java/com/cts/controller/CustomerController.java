@@ -22,7 +22,7 @@
 	import lombok.AllArgsConstructor;
 	
 	@RestController
-	@RequestMapping("/api/customer")
+	@RequestMapping("/api/v1/customer")
 	@Tag(name = "User Management", description = "APIs for managing user profiles and their vehicles")
 	@AllArgsConstructor
 	public class CustomerController {

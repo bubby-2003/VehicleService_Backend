@@ -20,7 +20,7 @@ import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 
 @RestController
-@RequestMapping("/api/mechanic")
+@RequestMapping("/api/v1/mechanic")
 @Tag(name = "Mechanic Management", description = "Create Web APIs for Mechanic Operations")
 @AllArgsConstructor
 public class MechanicController {

@@ -25,7 +25,7 @@ import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 
 @RestController
-@RequestMapping("/bookings")
+@RequestMapping("/v1/bookings")
 @Tag(name = "Booking Management", description = "Create Web APIs for Making Appointments")
 @AllArgsConstructor
 public class BookingController {

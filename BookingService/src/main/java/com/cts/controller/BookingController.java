@@ -54,7 +54,7 @@ public class BookingController {
             description = "Fetches booking details By Auth id"
         )
         @GetMapping
-        public ResponseEntity<List<BookingResponseDTO>> viewAllBookings(@RequestHeader("X-User-Id") int authId,
+        public ResponseEntity<List<BookingResponseDTO>> viewAllBookings(@Valid @RequestHeader("X-User-Id") int authId,
                 @RequestHeader("X-Role") String role) {
         	if ("USER".equals(role)) {
             List<BookingResponseDTO> responseDto = sbook.getAllBookingByAuthId(authId);
@@ -70,7 +70,7 @@ public class BookingController {
         description = "Fetches booking details by booking ID"
     )
     @GetMapping("/{id}")
-    public ResponseEntity<BookingResponseDTO> viewBook(@PathVariable int id,@RequestHeader("X-User-Id") int authId,
+    public ResponseEntity<BookingResponseDTO> viewBook(@Valid @PathVariable int id,@RequestHeader("X-User-Id") int authId,
             @RequestHeader("X-Role") String role) {
     	if ("USER".equals(role)) {
         BookingResponseDTO responseDto = sbook.getBookingDetailsById(id);
@@ -86,7 +86,7 @@ public class BookingController {
         description = "Cancels a booking by booking ID"
     )
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteBook(@PathVariable int id,@RequestHeader("X-User-Id") int authId,
+    public ResponseEntity<String> deleteBook(@Valid @PathVariable int id,@RequestHeader("X-User-Id") int authId,
             @RequestHeader("X-Role") String role) {
         boolean isCanceled = sbook.cancelBooking(id);
 
@@ -104,7 +104,7 @@ public class BookingController {
     }
     
     @PatchMapping("/{id}/verify")
-    public ResponseEntity<?> updateBookingVerification(@PathVariable int id,
+    public ResponseEntity<?> updateBookingVerification(@Valid @PathVariable int id,
                                                        @RequestBody BookingVerificationUpdateDTO request,
                                                        @RequestHeader("X-Role") String role) {
         if ("ADMIN".equals(role)) {
@@ -114,6 +114,4 @@ public class BookingController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Access denied.");
         }
     }
-
-
 }

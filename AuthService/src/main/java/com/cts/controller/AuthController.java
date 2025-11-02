@@ -31,14 +31,14 @@ public class AuthController {
  
     @Operation(summary = "Get user by Id", description = "Fetches a single Auth user by their Id")
     @GetMapping("/{id}")
-    public ResponseEntity<AuthResponseDTO> getByUserId(@PathVariable int  id) {
+    public ResponseEntity<AuthResponseDTO> getByUserId(@PathVariable @Valid int  id) {
         AuthResponseDTO authDto = authService.getById(id);
         return ResponseEntity.ok(authDto);
     }
     
     @Operation(summary = "Get user by Email", description = "Fetches a single Auth user by their email address")
     @GetMapping
-    public ResponseEntity<AuthResponseDTO> getByUserEmail(@RequestParam String email) {
+    public ResponseEntity<AuthResponseDTO> getByUserEmail(@RequestParam @Valid String email) {
         AuthResponseDTO authDto = authService.getByEmail(email);
         return ResponseEntity.ok(authDto);
     }
@@ -53,15 +53,14 @@ public class AuthController {
  
     @Operation(summary = "Update user", description = "Updates an existing Auth user by email")
     @PutMapping("/{id}")
-    public ResponseEntity<AuthResponseDTO> update(@PathVariable int id,
-                                                  @RequestBody @Valid AuthRequestDTO authDto) {
+    public ResponseEntity<AuthResponseDTO> update(@PathVariable int id, @RequestBody @Valid AuthRequestDTO authDto) {
         AuthResponseDTO updatedDto = authService.update(id, authDto);
         return ResponseEntity.ok(updatedDto);
     }
  
     @Operation(summary = "Delete user", description = "Deletes an Auth user by email")
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> delete(@PathVariable int id) {
+    public ResponseEntity<String> delete(@PathVariable @Valid int id) {
         authService.delete(id);
         return ResponseEntity.ok("Deleted successfully");
     }

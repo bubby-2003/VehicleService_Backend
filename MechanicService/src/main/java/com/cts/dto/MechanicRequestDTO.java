@@ -4,13 +4,9 @@ import com.cts.entity.Mechanic.Availability;
 import com.cts.entity.Mechanic.Rating;
 import com.cts.entity.Mechanic.VerificationStatus;
 
-import io.micrometer.common.lang.Nullable;
-
 import com.cts.entity.Mechanic.Status;
 
 import jakarta.persistence.Column;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
@@ -24,9 +20,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class MechanicRequestDTO {
-
-
-//
     @Column(nullable = true)
     private int centerId;
 

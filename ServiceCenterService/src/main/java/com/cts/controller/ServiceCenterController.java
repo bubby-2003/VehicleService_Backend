@@ -43,7 +43,7 @@ public class ServiceCenterController {
     }
  
     @PutMapping("/{centerId}")
-    public ResponseEntity<?> updateCenter(@PathVariable int centerId,
+    public ResponseEntity<?> updateCenter(@Valid @PathVariable int centerId,
                                           @RequestBody @Valid ServiceCenterRequestDTO centerDto,
                                           @RequestHeader("X-User-Id") int authId,
                                           @RequestHeader("X-Role") String role) {
@@ -55,7 +55,7 @@ public class ServiceCenterController {
     }
  
     @GetMapping
-    public ResponseEntity<?> getAllCenters(@RequestHeader("X-User-Id") int authId,
+    public ResponseEntity<?> getAllCenters(@Valid @RequestHeader("X-User-Id") int authId,
                                            @RequestHeader("X-Role") String role) {
         if ("ADMIN".equals(role) || "USER".equals(role)) {
             return ResponseEntity.ok(centerService.getAllServiceCenters());
@@ -65,7 +65,7 @@ public class ServiceCenterController {
     }
  
     @GetMapping("/{centerId}")
-    public ResponseEntity<?> getCenterById(@PathVariable int centerId,
+    public ResponseEntity<?> getCenterById(@Valid @PathVariable int centerId,
                                            @RequestHeader("X-Role") String role) {
         if ("ADMIN".equals(role) || "USER".equals(role)) {
             return ResponseEntity.ok(centerService.getServiceCenterById(centerId));
@@ -75,7 +75,7 @@ public class ServiceCenterController {
     }
  
     @DeleteMapping("/{centerId}")
-    public ResponseEntity<?> deleteCenter(@PathVariable int centerId,
+    public ResponseEntity<?> deleteCenter(@Valid @PathVariable int centerId,
                                           @RequestHeader("X-User-Id") int authId,
                                           @RequestHeader("X-Role") String role) {
         if ("ADMIN".equals(role)) {
@@ -89,7 +89,7 @@ public class ServiceCenterController {
     // ========== Service Type APIs ==========
  
     @PostMapping("/{centerId}/service")
-    public ResponseEntity<?> addServiceType(@PathVariable int centerId,
+    public ResponseEntity<?> addServiceType(@Valid @PathVariable int centerId,
                                             @RequestBody @Valid ServiceTypeRequestDTO serviceTypeDto,
                                             @RequestHeader("X-User-Id") int authId,
                                             @RequestHeader("X-Role") String role) {
@@ -101,7 +101,7 @@ public class ServiceCenterController {
     }
  
     @PutMapping("/{centerId}/service/{typeId}")
-    public ResponseEntity<?> updateServiceType(@PathVariable int centerId,
+    public ResponseEntity<?> updateServiceType(@Valid @PathVariable int centerId,
                                                @PathVariable int typeId,
                                                @RequestBody @Valid ServiceTypeRequestDTO serviceTypeDto,
                                                @RequestHeader("X-User-Id") int authId,
@@ -114,7 +114,7 @@ public class ServiceCenterController {
     }
  
     @GetMapping("/{centerId}/service")
-    public ResponseEntity<?> getAllServiceTypes(@PathVariable int centerId,
+    public ResponseEntity<?> getAllServiceTypes(@Valid @PathVariable int centerId,
                                                 @RequestHeader("X-User-Id") int authId,
                                                 @RequestHeader("X-Role") String role) {
         if ("ADMIN".equals(role) || "USER".equals(role)) {
@@ -125,7 +125,7 @@ public class ServiceCenterController {
     }
  
     @GetMapping("/{centerId}/service/{typeId}")
-    public ResponseEntity<?> getServiceTypeById(@PathVariable int centerId,
+    public ResponseEntity<?> getServiceTypeById(@Valid @PathVariable int centerId,
                                                 @PathVariable int typeId,
                                                 @RequestHeader("X-User-Id") int authId,
                                                 @RequestHeader("X-Role") String role) {
@@ -137,7 +137,7 @@ public class ServiceCenterController {
     }
  
     @DeleteMapping("/{centerId}/service/{typeId}")
-    public ResponseEntity<?> deleteServiceType(@PathVariable int centerId,
+    public ResponseEntity<?> deleteServiceType(@Valid @PathVariable int centerId,
                                                @PathVariable int typeId,
                                                @RequestHeader("X-User-Id") int authId,
                                                @RequestHeader("X-Role") String role) {
@@ -150,7 +150,7 @@ public class ServiceCenterController {
     }
     
     @PatchMapping("/{centerId}/service/{typeId}/status")
-    public ResponseEntity<?> updateServiceTypeStatus(@PathVariable int centerId,
+    public ResponseEntity<?> updateServiceTypeStatus(@Valid @PathVariable int centerId,
                                                      @PathVariable int typeId,
                                                      @RequestBody ServiceTypeStatusUpdateDTO request,
                                                      @RequestHeader("X-Role") String role) {

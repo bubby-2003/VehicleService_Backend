@@ -2,15 +2,12 @@ package com.cts.service.impl;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
-
-import com.cts.client.AuthClient;
 import com.cts.dto.CustomerRequestDTO;
 import com.cts.dto.CustomerResponseDTO;
 import com.cts.entity.Customer;
 import com.cts.enums.CustomerStatus;
 import com.cts.exception.ResourceNotFoundException;
 import com.cts.exception.ResourceAlreadyExist;
-import com.cts.pojos.Auth;
 import com.cts.repository.CustomerRepository;
 import com.cts.service.CustomerService;
 
@@ -19,7 +16,6 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public class CustomerServiceImpl implements CustomerService {
     private final CustomerRepository customerRepository;
-    private final AuthClient authClient;
     private final ModelMapper modelMapper;
 
     @Override

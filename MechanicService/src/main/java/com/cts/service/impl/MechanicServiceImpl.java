@@ -9,7 +9,6 @@ import com.cts.entity.Mechanic;
 import com.cts.entity.Mechanic.VerificationStatus;
 import com.cts.exception.ResourceAlreadyExist;
 import com.cts.exception.ResourceNotFoundException;
-//import com.cts.repository.BookingRepository;
 import com.cts.repository.MechanicRepository;
 import com.cts.service.MechanicService;
 

@@ -50,7 +50,7 @@ public class MechanicController {
     }
 
     @GetMapping
-    public ResponseEntity<?> getMechanic(@RequestHeader("X-User-Id") int authId,
+    public ResponseEntity<?> getMechanic(@Valid @RequestHeader("X-User-Id") int authId,
                                          @RequestHeader("X-Role") String role) {
         if ("MECHANIC".equals(role)) {
             return ResponseEntity.ok(mechanicService.getMechanicByAuthId(authId));
@@ -60,7 +60,7 @@ public class MechanicController {
     }
     
     @PatchMapping("/center")
-    public ResponseEntity<?> updateMechanicCenter(@RequestBody MechanicCenterUpdateDTO request,
+    public ResponseEntity<?> updateMechanicCenter(@Valid @RequestBody MechanicCenterUpdateDTO request,
                                                   @RequestHeader("X-Role") String role) {
         if ("ADMIN".equals(role)) {
             return ResponseEntity.ok(
@@ -72,7 +72,7 @@ public class MechanicController {
     }
     
     @PatchMapping("/verify")
-    public ResponseEntity<?> updateVerificationStatus(@RequestBody MechanicVerificationUpdateDTO request,
+    public ResponseEntity<?> updateVerificationStatus(@Valid @RequestBody MechanicVerificationUpdateDTO request,
                                                       @RequestHeader("X-Role") String role) {
         if ("ADMIN".equals(role)) {
             return ResponseEntity.ok(

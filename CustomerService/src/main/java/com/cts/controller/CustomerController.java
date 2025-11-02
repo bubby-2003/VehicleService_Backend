@@ -9,11 +9,8 @@
 	import org.springframework.web.bind.annotation.RequestHeader;
 	import org.springframework.web.bind.annotation.RequestMapping;
 	import org.springframework.web.bind.annotation.RestController;
-	
-	import com.cts.client.AuthClient;
 	import com.cts.dto.CustomerRequestDTO;
 	import com.cts.dto.VehicleRequestDTO;
-	import com.cts.pojos.Auth;
 	import com.cts.service.CustomerService;
 	import com.cts.service.VehicleService;
 	
@@ -57,7 +54,7 @@
 	    }
 	
 	    @GetMapping
-	    public ResponseEntity<?> viewProfile(
+	    public ResponseEntity<?> viewProfile(@Valid
 	                                         @RequestHeader("X-Role") String role,
 	                                         @RequestHeader("X-User-Id") int id){
 	         if ("USER".equals(role)) {
@@ -96,7 +93,7 @@
 	    }
 	
 	    @GetMapping("/vehicle/{vehicleId}")
-	    public ResponseEntity<?> viewVehicle(
+	    public ResponseEntity<?> viewVehicle(@Valid
 	                                         @PathVariable int vehicleId,
 	                                         @RequestHeader("X-User-Id") int id,
 	                                         @RequestHeader("X-Role") String role) {
@@ -109,7 +106,7 @@
 	    }
 	
 	    @GetMapping("/vehicle")
-	    public ResponseEntity<?> getAllVehicles(@RequestHeader("X-User-Id") int id,
+	    public ResponseEntity<?> getAllVehicles(@Valid @RequestHeader("X-User-Id") int id,
 	                                            @RequestHeader("X-Role") String role) {
 	        if ("USER".equals(role)) {
 	        	return ResponseEntity.ok(vehicleService.getAllVehiclesByAuthId(id));

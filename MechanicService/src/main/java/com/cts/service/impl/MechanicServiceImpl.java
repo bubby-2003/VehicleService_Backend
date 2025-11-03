@@ -3,12 +3,12 @@ package com.cts.service.impl;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
+import com.cts.circuitbreaker.CircuitBreakerConfig;
 import com.cts.dto.MechanicRequestDTO;
 import com.cts.dto.MechanicResponseDTO;
 import com.cts.entity.Mechanic;
 import com.cts.entity.Mechanic.VerificationStatus;
 import com.cts.exception.ResourceAlreadyExist;
-import com.cts.exception.ResourceNotFoundException;
 import com.cts.repository.MechanicRepository;
 import com.cts.service.MechanicService;
 
@@ -20,10 +20,11 @@ public class MechanicServiceImpl implements MechanicService {
 
     private final MechanicRepository mechrepo;
     private final ModelMapper modelMapper;
-
+    private final CircuitBreakerConfig circuitBreakerConfig;
+    
     @Override
     public MechanicResponseDTO createMechanic(MechanicRequestDTO mechanicDto, int authId) {
-        if (mechrepo.findByAuthId(authId).isPresent()) {
+        if (circuitBreakerConfig.mechanicExistsByAuthId(authId)) {
             throw new ResourceAlreadyExist("Mechanic profile already exists.");
         }
 
@@ -37,8 +38,7 @@ public class MechanicServiceImpl implements MechanicService {
 
     @Override
     public MechanicResponseDTO updateMechanicByAuthId(int authId, MechanicRequestDTO mechanicDto) {
-        Mechanic existing = mechrepo.findByAuthId(authId)
-                .orElseThrow(() -> new ResourceNotFoundException("Mechanic not found for authId: " + authId));
+        Mechanic existing = circuitBreakerConfig.getMechanicByAuthId(authId);
 
         modelMapper.map(mechanicDto, existing);
         existing.setCenterId(mechanicDto.getCenterId());
@@ -49,15 +49,13 @@ public class MechanicServiceImpl implements MechanicService {
 
     @Override
     public MechanicResponseDTO getMechanicByAuthId(int authId) {
-        Mechanic mechanic = mechrepo.findByAuthId(authId)
-                .orElseThrow(() -> new ResourceNotFoundException("Mechanic not found for authId: " + authId));
-        return modelMapper.map(mechanic, MechanicResponseDTO.class);
+    	Mechanic existing = circuitBreakerConfig.getMechanicByAuthId(authId);
+        return modelMapper.map(existing, MechanicResponseDTO.class);
     }
 
     @Override
     public MechanicResponseDTO updateCenterIdByAuthId(int authId, int centerId) {
-        Mechanic mechanic = mechrepo.findByAuthId(authId)
-            .orElseThrow(() -> new ResourceNotFoundException("Mechanic not found for authId: " + authId));
+    	Mechanic mechanic = circuitBreakerConfig.getMechanicByAuthId(authId);
 
         mechanic.setCenterId(centerId);
         Mechanic updated = mechrepo.save(mechanic);
@@ -67,8 +65,7 @@ public class MechanicServiceImpl implements MechanicService {
     
     @Override
     public MechanicResponseDTO updateVerificationStatus(int mechanicAuthId, VerificationStatus status) {
-        Mechanic mechanic = mechrepo.findByAuthId(mechanicAuthId)
-            .orElseThrow(() -> new ResourceNotFoundException("Mechanic not found for authId: " + mechanicAuthId));
+        Mechanic mechanic = circuitBreakerConfig.getMechanicByAuthId(mechanicAuthId);
 
         mechanic.setIsVerified(status);
         Mechanic updated = mechrepo.save(mechanic);

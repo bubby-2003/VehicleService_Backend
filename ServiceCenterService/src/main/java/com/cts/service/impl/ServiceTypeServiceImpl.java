@@ -6,13 +6,13 @@ import java.util.stream.Collectors;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
+import com.cts.circuitbreaker.CircuitBreakerConfig;
 import com.cts.dto.ServiceTypeRequestDTO;
 import com.cts.dto.ServiceTypeResponseDTO;
 import com.cts.entity.ServiceCenter;
 import com.cts.entity.ServiceType;
 import com.cts.entity.ServiceType.Status;
 import com.cts.exception.ResourceNotFoundException;
-import com.cts.repository.ServiceCenterRepository;
 import com.cts.repository.ServiceTypeRepository;
 import com.cts.service.ServiceTypeService;
 
@@ -22,14 +22,14 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public class ServiceTypeServiceImpl implements ServiceTypeService {
 
-    private final ServiceCenterRepository centerRepository;
+    private final CircuitBreakerConfig circuitBreakerConfig;
     private final ServiceTypeRepository typeRepository;
     private final ModelMapper mapper;
+    
 
     @Override
     public ServiceTypeResponseDTO addServiceType(ServiceTypeRequestDTO dto, int centerId) {
-        ServiceCenter center = centerRepository.findById(centerId)
-            .orElseThrow(() -> new ResourceNotFoundException("Service Center not found with Id: " + centerId));
+        ServiceCenter center = circuitBreakerConfig.getServiceCenterById(centerId);
 
         ServiceType type = mapper.map(dto, ServiceType.class);
         type.setServiceCenter(center);
@@ -61,8 +61,7 @@ public class ServiceTypeServiceImpl implements ServiceTypeService {
 
     @Override
     public List<ServiceTypeResponseDTO> getAllServiceTypes(int centerId) {
-        centerRepository.findById(centerId)
-            .orElseThrow(() -> new ResourceNotFoundException("Service Center not found with Id: " + centerId));
+        circuitBreakerConfig.getServiceCenterById(centerId);
 
         return typeRepository.findAllByServiceCenterId(centerId).stream()
             .map(type -> mapper.map(type, ServiceTypeResponseDTO.class))

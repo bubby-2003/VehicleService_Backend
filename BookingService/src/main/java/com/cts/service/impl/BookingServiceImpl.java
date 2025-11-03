@@ -7,9 +7,7 @@ import java.util.stream.Collectors;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
-import com.cts.client.CustomerClient;
-import com.cts.client.MechanicClient;
-import com.cts.client.ServiceCenterClient;
+import com.cts.circuitbreaker.CircuitBreakerConfig;
 import com.cts.dto.BookingRequestDTO;
 import com.cts.dto.BookingResponseDTO;
 import com.cts.entity.Booking;
@@ -28,28 +26,22 @@ import lombok.AllArgsConstructor;
 public class BookingServiceImpl implements BookingService {
 
     private final BookingRepository brepo;
-    private final CustomerClient customerClient;
-    private final ServiceCenterClient centerClient;
-    private final MechanicClient mechanicClient;
     private final ModelMapper modelMapper;
+    private final CircuitBreakerConfig circuitBreakerConfig;
 
     @Override
     public BookingResponseDTO createBooking(int authId,BookingRequestDTO bookingDto) {
-        Customer user = customerClient.viewProfile("USER", authId)
-            .orElseThrow(() -> new ResourceNotFoundException("User not found with ID: " + authId));
+        Customer user = circuitBreakerConfig.getCustomerProfile("USER", authId);
 
-        Vehicles vehicle = customerClient.getVehicleById(bookingDto.getVehicleId(),"USER",user.getAuthId())
-            .orElseThrow(() -> new ResourceNotFoundException("Vehicle not found with ID: " + bookingDto.getVehicleId()));
+        Vehicles vehicle = circuitBreakerConfig.getVehicleById(bookingDto.getVehicleId(),"USER",user.getAuthId());
 
-        ServiceCenter serviceCenter = centerClient.getCenterById(bookingDto.getCenterId(),"USER")
-            .orElseThrow(() -> new ResourceNotFoundException("Service Center not found with ID: " + bookingDto.getCenterId()));
+        ServiceCenter serviceCenter = circuitBreakerConfig.getServiceCenterById(bookingDto.getCenterId(), "USER");
 
 
         Booking booking = modelMapper.map(bookingDto, Booking.class);
         booking.setCustomerId(user.getId());
         booking.setVehicleId(vehicle.getVehicleId());
         booking.setCenterId(serviceCenter.getServicecenterId());
-   //   booking.setMechanicId(mechanic.getId());
         booking.setCreatedAt(LocalDateTime.now());
         booking.setStatus(Booking.Status.UPCOMING);
         booking.setIsVerified(Booking.VerificationStatus.NO);
@@ -76,15 +68,12 @@ public class BookingServiceImpl implements BookingService {
 
 	@Override
 	public BookingResponseDTO verifyBookingById(int id) {
-		// TODO Auto-generated method stub
-		
 		return null;
 	}
 
 	@Override
 	public List<BookingResponseDTO> getAllBookingByAuthId(int authId) {
-	    Customer user = customerClient.viewProfile("USER", authId)
-	        .orElseThrow(() -> new ResourceNotFoundException("User not found with ID: " + authId));
+		Customer user = circuitBreakerConfig.getCustomerProfile("USER", authId);
 
 	    List<Booking> bookings = brepo.findAllByCustomerId(user.getId());
 

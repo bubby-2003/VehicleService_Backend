@@ -2,11 +2,12 @@ package com.cts.service.impl;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
+
+import com.cts.circuitbreaker.CircuitBreakerConfig;
 import com.cts.dto.CustomerRequestDTO;
 import com.cts.dto.CustomerResponseDTO;
 import com.cts.entity.Customer;
 import com.cts.enums.CustomerStatus;
-import com.cts.exception.ResourceNotFoundException;
 import com.cts.exception.ResourceAlreadyExist;
 import com.cts.repository.CustomerRepository;
 import com.cts.service.CustomerService;
@@ -17,11 +18,12 @@ import lombok.AllArgsConstructor;
 public class CustomerServiceImpl implements CustomerService {
     private final CustomerRepository customerRepository;
     private final ModelMapper modelMapper;
+    private final CircuitBreakerConfig circuitBreakerConfig;
 
     @Override
     public CustomerResponseDTO createProfile(CustomerRequestDTO userDto, int authId) {
     	
-        if (customerRepository.findByAuthId(authId).isPresent()) {
+        if (circuitBreakerConfig.customerExistsByAuthId(authId)) {
             throw new ResourceAlreadyExist("User profile already exists.");
         }
 
@@ -35,8 +37,7 @@ public class CustomerServiceImpl implements CustomerService {
 
     @Override
     public CustomerResponseDTO updateProfileByAuthId( CustomerRequestDTO updatedUserDto,int authId) {
-    	Customer existingUser = customerRepository.findByAuthId(authId)
-                .orElseThrow(() -> new ResourceNotFoundException("Customer not found with Auth ID: " + authId));
+    	Customer existingUser = circuitBreakerConfig.getCustomerByAuthId(authId);
 
         modelMapper.map(updatedUserDto, existingUser);
         Customer updatedUser = customerRepository.save(existingUser);
@@ -46,8 +47,7 @@ public class CustomerServiceImpl implements CustomerService {
 
     @Override
     public CustomerResponseDTO viewProfileByAuthId(int authId) {
-        Customer user = customerRepository.findByAuthId(authId)
-            .orElseThrow(() -> new ResourceNotFoundException("Customer not found with Auth ID: " + authId));
+        Customer user = circuitBreakerConfig.getCustomerByAuthId(authId);
 
         return modelMapper.map(user, CustomerResponseDTO.class);
     }

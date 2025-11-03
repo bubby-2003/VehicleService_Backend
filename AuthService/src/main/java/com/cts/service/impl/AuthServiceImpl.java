@@ -1,5 +1,6 @@
 package com.cts.service.impl;
 
+import com.cts.circuitbreaker.CircuitBreakerConfig;
 import com.cts.config.JwtUtil;
 import com.cts.dto.*;
 import com.cts.entity.Auth;
@@ -24,6 +25,7 @@ public class AuthServiceImpl implements AuthService {
     private final ModelMapper modelMapper;
     private final JwtUtil jwtUtil;
     private final PasswordEncoder passwordEncoder;
+    private final CircuitBreakerConfig circuitBreakerConfig;
 
     @Override
     public List<AuthResponseDTO> getAll() {
@@ -34,15 +36,13 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public AuthResponseDTO getById(int id) {
-        Auth auth = authRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Auth not found with Id: " + id));
+        Auth auth = circuitBreakerConfig.getAuthById(id);
         return modelMapper.map(auth, AuthResponseDTO.class);
     }
 
     @Override
     public AuthResponseDTO getByEmail(String email) {
-        Auth auth = authRepository.findByEmail(email)
-                .orElseThrow(() -> new ResourceNotFoundException("Auth not found with Email: " + email));
+        Auth auth = circuitBreakerConfig.getAuthByEmail(email);
         return modelMapper.map(auth, AuthResponseDTO.class);
     }
 
@@ -65,8 +65,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public AuthResponseDTO update(int id, AuthRequestDTO authDto) {
-        Auth existing = authRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Auth not found with Id: " + id));
+        Auth existing = circuitBreakerConfig.getAuthById(id);
 
         if (authDto.getPassword() != null && !authDto.getPassword().trim().isEmpty()) {
             existing.setPassword(passwordEncoder.encode(authDto.getPassword()));
@@ -78,15 +77,13 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public void delete(int id) {
-        Auth existing = authRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Auth not found with Id: " + id));
+        Auth existing = circuitBreakerConfig.getAuthById(id);
         authRepository.delete(existing);
     }
 
     @Override
     public LoginResponseDTO login(LoginDTO loginDTO) {
-        Auth auth = authRepository.findByEmail(loginDTO.getEmail())
-                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+    	Auth auth = circuitBreakerConfig.getAuthByEmail(loginDTO.getEmail());
 
         if (!passwordEncoder.matches(loginDTO.getPassword(), auth.getPassword())) {
             throw new MissingFieldException("Invalid password");

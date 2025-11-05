@@ -48,9 +48,9 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public String create(AuthRequestDTO authDto) {
-        if (authDto.getRole() == AuthRole.ADMIN) {
-            throw new MissingFieldException("Admin role is not allowed to self-register");
-        }
+//        if (authDto.getRole() == AuthRole.ADMIN) {
+//            throw new MissingFieldException("Admin role is not allowed to self-register");
+//        }
         if (authRepository.findByEmail(authDto.getEmail()).isPresent()) {
             throw new ResourceNotFoundException("Email already exists");
         }

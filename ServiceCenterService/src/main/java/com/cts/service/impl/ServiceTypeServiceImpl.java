@@ -33,7 +33,7 @@ public class ServiceTypeServiceImpl implements ServiceTypeService {
 
         ServiceType type = mapper.map(dto, ServiceType.class);
         type.setServiceCenter(center);
-        type.setStatus(ServiceType.Status.ACTIVE);
+//        type.setStatus(ServiceType.Status.ACTIVE);
 
         type = typeRepository.save(type);
         return mapper.map(type, ServiceTypeResponseDTO.class);

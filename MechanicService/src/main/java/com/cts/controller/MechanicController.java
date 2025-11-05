@@ -82,7 +82,13 @@ public class MechanicController {
             return ResponseEntity.status(403).body("Access denied.");
         }
     }
-
-
+    @GetMapping("/all")
+    public ResponseEntity<?> getAllMechanics(@RequestHeader("X-Role") String role) {
+        if ("ADMIN".equals(role)) {
+            return ResponseEntity.ok(mechanicService.getAllMechanic());
+        } else {
+            return ResponseEntity.status(403).body("Access denied.");
+        }
+    }
 }
 

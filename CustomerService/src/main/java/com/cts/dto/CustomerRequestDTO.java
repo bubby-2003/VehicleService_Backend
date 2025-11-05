@@ -2,9 +2,8 @@ package com.cts.dto;
 
 import com.cts.enums.CustomerStatus;
 
-import jakarta.validation.constraints.Email;
+import jakarta.persistence.Column;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
@@ -34,7 +33,7 @@ public class CustomerRequestDTO {
     @NotBlank(message = "Phone number is required")
     @Pattern(regexp = "^\\d{10}$", message = "Phone number must be exactly 10 digits")
     private String phone;
-
-    @NotNull(message = "Status is required")
+    
+    @Column(nullable = true)
     private CustomerStatus status;
 }

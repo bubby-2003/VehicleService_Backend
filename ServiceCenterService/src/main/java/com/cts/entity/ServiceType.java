@@ -29,7 +29,8 @@ public class ServiceType {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "center_id",nullable = false)
     private ServiceCenter serviceCenter;
-
+    
+   
     public enum Status {
         ACTIVE, INACTIVE
     }

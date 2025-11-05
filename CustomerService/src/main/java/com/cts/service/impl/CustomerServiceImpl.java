@@ -1,5 +1,8 @@
 package com.cts.service.impl;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
@@ -51,5 +54,20 @@ public class CustomerServiceImpl implements CustomerService {
 
         return modelMapper.map(user, CustomerResponseDTO.class);
     }
+    @Override
+
+    public List<CustomerResponseDTO> getAllCustomers() {
+
+        List<Customer> customers = customerRepository.findAll();
+
+        return customers.stream()
+
+            .map(c -> modelMapper.map(c, CustomerResponseDTO.class))
+
+            .collect(Collectors.toList());
+
+    }
+
+     
 
 }

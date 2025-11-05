@@ -12,7 +12,7 @@ import com.cts.pojos.ServiceCenter;
 @FeignClient(name = "ServiceCenterService")
 public interface ServiceCenterClient {
 
-	@GetMapping("/api/center/{centerId}")
+	@GetMapping("/api/v1/center/{centerId}")
     public Optional<ServiceCenter> getCenterById(@PathVariable int centerId,@RequestHeader("X-Role") String role);
 
 }

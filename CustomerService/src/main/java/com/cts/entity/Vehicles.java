@@ -31,7 +31,7 @@ public class Vehicles {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "vehicle_type",nullable=false)
-    private VehicleType vehicleType = VehicleType.car;
+    private VehicleType vehicleType = VehicleType.CAR;
 
     private String engine;
     private String abs;
@@ -41,6 +41,6 @@ public class Vehicles {
     private String fuel;
 
     public enum VehicleType {
-        car, bike
+        CAR,BIKE
     }
 }

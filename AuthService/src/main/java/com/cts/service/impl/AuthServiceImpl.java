@@ -1,10 +1,7 @@
 package com.cts.service.impl;
-
-import com.cts.circuitbreaker.CircuitBreakerConfig;
 import com.cts.config.JwtUtil;
 import com.cts.dto.*;
 import com.cts.entity.Auth;
-import com.cts.enums.AuthRole;
 import com.cts.exception.MissingFieldException;
 import com.cts.exception.ResourceNotFoundException;
 import com.cts.repository.AuthRepository;
@@ -25,8 +22,7 @@ public class AuthServiceImpl implements AuthService {
     private final ModelMapper modelMapper;
     private final JwtUtil jwtUtil;
     private final PasswordEncoder passwordEncoder;
-    private final CircuitBreakerConfig circuitBreakerConfig;
-
+    
     @Override
     public List<AuthResponseDTO> getAll() {
         return authRepository.findAll().stream()
@@ -36,21 +32,20 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public AuthResponseDTO getById(int id) {
-        Auth auth = circuitBreakerConfig.getAuthById(id);
+    	Auth auth = authRepository.findById(id)
+        .orElseThrow(() -> new ResourceNotFoundException("Auth not found with Id: " + id));
         return modelMapper.map(auth, AuthResponseDTO.class);
     }
 
     @Override
     public AuthResponseDTO getByEmail(String email) {
-        Auth auth = circuitBreakerConfig.getAuthByEmail(email);
+        Auth auth = authRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("Auth not found with Email: " + email));
         return modelMapper.map(auth, AuthResponseDTO.class);
     }
 
     @Override
     public String create(AuthRequestDTO authDto) {
-//        if (authDto.getRole() == AuthRole.ADMIN) {
-//            throw new MissingFieldException("Admin role is not allowed to self-register");
-//        }
         if (authRepository.findByEmail(authDto.getEmail()).isPresent()) {
             throw new ResourceNotFoundException("Email already exists");
         }
@@ -65,7 +60,8 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public AuthResponseDTO update(int id, AuthRequestDTO authDto) {
-        Auth existing = circuitBreakerConfig.getAuthById(id);
+        Auth existing = authRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Auth not found with Id: " + id));
 
         if (authDto.getPassword() != null && !authDto.getPassword().trim().isEmpty()) {
             existing.setPassword(passwordEncoder.encode(authDto.getPassword()));
@@ -77,13 +73,15 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public void delete(int id) {
-        Auth existing = circuitBreakerConfig.getAuthById(id);
+        Auth existing = authRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Auth not found with Id: " + id));
         authRepository.delete(existing);
     }
 
     @Override
     public LoginResponseDTO login(LoginDTO loginDTO) {
-    	Auth auth = circuitBreakerConfig.getAuthByEmail(loginDTO.getEmail());
+    	Auth auth = authRepository.findByEmail(loginDTO.getEmail())
+                .orElseThrow(() -> new ResourceNotFoundException("Auth not found with Email: " + loginDTO.getEmail()));
 
         if (!passwordEncoder.matches(loginDTO.getPassword(), auth.getPassword())) {
             throw new MissingFieldException("Invalid password");

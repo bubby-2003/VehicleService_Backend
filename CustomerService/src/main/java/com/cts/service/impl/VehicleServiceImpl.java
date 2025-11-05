@@ -5,14 +5,13 @@ import java.util.stream.Collectors;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
-
-import com.cts.circuitbreaker.CircuitBreakerConfig;
 import com.cts.dto.VehicleRequestDTO;
 import com.cts.dto.VehicleResponseDTO;
 import com.cts.entity.Customer;
 import com.cts.entity.Vehicles;
 import com.cts.exception.AccessDeniedException;
 import com.cts.exception.ResourceNotFoundException;
+import com.cts.repository.CustomerRepository;
 import com.cts.repository.VehicleRepository;
 import com.cts.service.VehicleService;
 
@@ -24,11 +23,12 @@ public class VehicleServiceImpl implements VehicleService {
 
     private final VehicleRepository vehicleRepository;
     private final ModelMapper modelMapper;
-    private final CircuitBreakerConfig circuitBreakerConfig;
+    private final CustomerRepository customerRepository;
 
     @Override
     public VehicleResponseDTO registerVehicle(VehicleRequestDTO vehicleDto, int authId) {
-        Customer customer = circuitBreakerConfig.getCustomerByAuthId(authId);
+        Customer customer = customerRepository.findByAuthId(authId)
+                .orElseThrow(() -> new ResourceNotFoundException("Customer not found with Auth ID: " + authId));
 
         Vehicles vehicle = modelMapper.map(vehicleDto, Vehicles.class);
         vehicle.setCustomer(customer);
@@ -39,7 +39,8 @@ public class VehicleServiceImpl implements VehicleService {
 
     @Override
     public VehicleResponseDTO updateVehicle(int authId, int vehicleId, VehicleRequestDTO vehicleDto) {
-        Customer customer = circuitBreakerConfig.getCustomerByAuthId(authId);
+        Customer customer = customerRepository.findByAuthId(authId)
+                .orElseThrow(() -> new ResourceNotFoundException("Customer not found with Auth ID: " + authId));
 
         Vehicles existingVehicle = vehicleRepository.findById(vehicleId)  
             .orElseThrow(() -> new ResourceNotFoundException("Vehicle not found with ID: " + vehicleId));
@@ -57,7 +58,8 @@ public class VehicleServiceImpl implements VehicleService {
 
     @Override
     public VehicleResponseDTO viewVehicle(int authId, int vehicleId) {
-        Customer customer = circuitBreakerConfig.getCustomerByAuthId(authId);
+        Customer customer = customerRepository.findByAuthId(authId)
+                .orElseThrow(() -> new ResourceNotFoundException("Customer not found with Auth ID: " + authId));
 
         Vehicles vehicle = vehicleRepository.findById(vehicleId)
             .orElseThrow(() -> new ResourceNotFoundException("Vehicle not found with ID: " + vehicleId));
@@ -72,7 +74,8 @@ public class VehicleServiceImpl implements VehicleService {
 
     @Override
     public List<VehicleResponseDTO> getAllVehiclesByAuthId(int authId) {
-    	Customer customer = circuitBreakerConfig.getCustomerByAuthId(authId);
+    	Customer customer = customerRepository.findByAuthId(authId)
+                .orElseThrow(() -> new ResourceNotFoundException("Customer not found with Auth ID: " + authId));
 
         List<Vehicles> vehicles = vehicleRepository.findByCustomerId(customer.getId());
         if (vehicles.isEmpty()) {

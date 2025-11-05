@@ -26,4 +26,7 @@ public class BookingResponseDTO {
     private LocalDateTime createdAt;
     private String isVerified;
     private String status;
+    
+    private String serviceCenterName;
+    private String vehicleName;
 }

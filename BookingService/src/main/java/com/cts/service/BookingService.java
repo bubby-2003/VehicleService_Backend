@@ -13,5 +13,6 @@ public interface BookingService {
 	BookingResponseDTO verifyBookingById(int id);
 	List<BookingResponseDTO> getAllBookingByAuthId(int authId);
 	BookingResponseDTO updateVerificationStatus(int bookingId, VerificationStatus status);
+	List<BookingResponseDTO> getAllBookingsByAdmin();
 
 }

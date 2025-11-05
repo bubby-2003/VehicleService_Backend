@@ -11,6 +11,7 @@ import com.cts.pojos.Customer;
 import com.cts.pojos.Vehicles;
 
 
+
 @FeignClient(name = "CustomerService")
 public interface CustomerClient {
 
@@ -18,10 +19,14 @@ public interface CustomerClient {
     Optional<Customer> viewProfile(@RequestHeader("X-Role") String role,
                                    @RequestHeader("X-User-Id") int id);
 
-    @GetMapping("/api/v1/customer/vehicle/{id}")
-    Optional<Vehicles> getVehicleById(@PathVariable("id") int id,
-                                      @RequestHeader("X-Role") String role,
-                                      @RequestHeader("X-User-Id") int authId);
+    @GetMapping("/api/v1/customer/{customerId}")
+    Optional<Customer> getByCustomerId(@RequestHeader("X-Role") String role,
+                                         @PathVariable int customerId);
+    
+    @GetMapping("/api/v1/customer/vehicle/{vehicleId}")
+    Optional<Vehicles> getVehicleById(@PathVariable int vehicleId,
+							    		@RequestHeader("X-User-Id") int id,
+							            @RequestHeader("X-Role") String role);
 }
 
 

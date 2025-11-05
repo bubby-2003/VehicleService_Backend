@@ -8,6 +8,8 @@ import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
 import com.cts.circuitbreaker.CircuitBreakerConfig;
+import com.cts.client.CustomerClient;
+import com.cts.client.ServiceCenterClient;
 import com.cts.dto.BookingRequestDTO;
 import com.cts.dto.BookingResponseDTO;
 import com.cts.entity.Booking;
@@ -27,6 +29,8 @@ import lombok.AllArgsConstructor;
 public class BookingServiceImpl implements BookingService {
 
     private final BookingRepository brepo;
+    private final ServiceCenterClient centerClient;
+    private final CustomerClient customerClient;
     private final ModelMapper modelMapper;
     private final CircuitBreakerConfig circuitBreakerConfig;
 
@@ -50,6 +54,7 @@ public class BookingServiceImpl implements BookingService {
         booking.setCreatedAt(LocalDateTime.now());
         booking.setStatus(Booking.Status.UPCOMING);
         booking.setIsVerified(Booking.VerificationStatus.NO);
+
 
         booking.setServiceTypeName(serviceTypeInfo.getName());
         booking.setServiceTypePrice(serviceTypeInfo.getPrice());
@@ -99,6 +104,32 @@ public class BookingServiceImpl implements BookingService {
 
 	    return modelMapper.map(updated, BookingResponseDTO.class);
 	}
+
+	@Override
+	public List<BookingResponseDTO> getAllBookingsByAdmin() {
+	    List<Booking> bookings = brepo.findAll();
+
+	    return bookings.stream().map(b -> {
+	        BookingResponseDTO dto = modelMapper.map(b, BookingResponseDTO.class);
+
+	        // Fetch service center by ID
+	        ServiceCenter sc = centerClient.getCenterById(b.getCenterId(),"ADMIN").orElseThrow(
+	        		()-> new ResourceNotFoundException("Center not found with ID: " + b.getCenterId()));
+	        Customer customer=customerClient.getByCustomerId("USER",b.getCustomerId()).orElseThrow(
+	        		()-> new ResourceNotFoundException("Center not found with ID: " + b.getCenterId()));
+	        Vehicles vehicle = customerClient.getVehicleById(b.getVehicleId(),customer.getAuthId(),"USER").orElseThrow(
+	        		()-> new ResourceNotFoundException("Center not found with ID: " + b.getCenterId()));
+	        if (sc != null) {
+	            dto.setServiceCenterName(sc.getName());
+	        }
+	        if (vehicle != null) {
+	            dto.setVehicleName(vehicle.getModel());
+	        }
+
+	        return dto;
+	    }).collect(Collectors.toList());
+	}
+
 
 
 }

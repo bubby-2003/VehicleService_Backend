@@ -25,7 +25,7 @@ import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 
 @RestController
-@RequestMapping("/v1/bookings")
+@RequestMapping("/api/v1/bookings")
 @Tag(name = "Booking Management", description = "Create Web APIs for Making Appointments")
 @AllArgsConstructor
 public class BookingController {
@@ -58,6 +58,21 @@ public class BookingController {
                 @RequestHeader("X-Role") String role) {
         	if ("USER".equals(role)) {
             List<BookingResponseDTO> responseDto = sbook.getAllBookingByAuthId(authId);
+            return new ResponseEntity<>(responseDto, HttpStatus.OK);
+        	}
+        	else {
+        		return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+        	}
+        }
+
+    @Operation(
+            summary = "View All booking details By Admin",
+            description = "Fetches booking details By Admin"
+        )
+        @GetMapping("/all")
+        public ResponseEntity<List<BookingResponseDTO>> viewAllBookingsByAdmin(@RequestHeader("X-Role") String role) {
+        	if ("ADMIN".equals(role)) {
+            List<BookingResponseDTO> responseDto = sbook.getAllBookingsByAdmin();
             return new ResponseEntity<>(responseDto, HttpStatus.OK);
         	}
         	else {

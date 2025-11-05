@@ -34,7 +34,7 @@ public class SwaggerConfig {
 
 						.version("1.0")
 
-						.description("It manages user's vehicle service booking of their respective vehicles")
+						.description("It manages register and login for VSBS")
 
 						.contact(new Contact().name("Team D")))
 

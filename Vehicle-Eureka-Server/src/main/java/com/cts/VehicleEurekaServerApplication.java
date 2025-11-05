@@ -10,6 +10,7 @@ public class VehicleEurekaServerApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(VehicleEurekaServerApplication.class, args);
+		
 	}
 
 }

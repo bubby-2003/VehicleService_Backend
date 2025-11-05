@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class CustomerResponseDTO {
-    private Integer id;
+    private int id;
     private int authId;
     private String firstName;
     private String lastName;

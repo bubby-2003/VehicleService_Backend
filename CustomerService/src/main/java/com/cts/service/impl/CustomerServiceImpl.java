@@ -67,7 +67,16 @@ public class CustomerServiceImpl implements CustomerService {
             .collect(Collectors.toList());
 
     }
-
+    
+    @Override
+	public CustomerResponseDTO getByCustomerId(int customerId) {
+		// TODO Auto-generated method stub
+		Customer customer=customerRepository.findById(customerId).orElseThrow(
+				()->new ResourceNotFoundException("USer Not found")
+			);
+		return modelMapper.map(customer,CustomerResponseDTO.class);
+	}
+ 
      
 
 }

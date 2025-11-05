@@ -9,4 +9,5 @@ public interface CustomerService {
     CustomerResponseDTO updateProfileByAuthId(CustomerRequestDTO updatedUserDto,int id);
     CustomerResponseDTO viewProfileByAuthId(int id);
     List<CustomerResponseDTO> getAllCustomers();
+	CustomerResponseDTO getByCustomerId(int customerId);
 }

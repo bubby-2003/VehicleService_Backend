@@ -94,7 +94,7 @@ import lombok.AllArgsConstructor;
 	    }
 	
 	    @GetMapping("/vehicle/{vehicleId}")
-	    public ResponseEntity<?> viewVehicle(@Valid
+	    public ResponseEntity<?> getByVehicleId(@Valid
 	                                         @PathVariable int vehicleId,
 	                                         @RequestHeader("X-User-Id") int id,
 	                                         @RequestHeader("X-Role") String role) {
@@ -125,4 +125,16 @@ import lombok.AllArgsConstructor;
 	            return ResponseEntity.status(403).body("Access denied.");
 	        }
 	    }
+	    
+	    @GetMapping("/{customerId}")
+	    public ResponseEntity<?> getByCustomerId(@Valid
+	                                         @RequestHeader("X-Role") String role,
+	                                         @PathVariable int customerId){
+	         if ("USER".equals(role)) {
+	        	 return ResponseEntity.ok(customerService.getByCustomerId(customerId));
+ 
+	        } else  {
+	            return ResponseEntity.status(403).body("Access denied.");
+	        }
+	     }
 	}

@@ -160,5 +160,15 @@ public class ServiceCenterController {
             return ResponseEntity.status(403).body("Access denied.");
         }
     }
+    @GetMapping("/{centerId}/service/{typeId}/info")
+    public ResponseEntity<?> getServiceTypeInfo(@PathVariable int centerId,
+                                                @PathVariable int typeId,
+                                                @RequestHeader("X-Role") String role) {
+        if ("ADMIN".equals(role) || "USER".equals(role)) {
+            return ResponseEntity.ok(typeService.getServiceTypeInfo(centerId, typeId));
+        } else {
+            return ResponseEntity.status(403).body("Access denied.");
+        }
+    }
 
 }

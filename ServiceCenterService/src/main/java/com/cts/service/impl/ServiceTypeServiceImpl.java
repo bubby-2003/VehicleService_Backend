@@ -7,6 +7,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
 import com.cts.circuitbreaker.CircuitBreakerConfig;
+import com.cts.dto.ServiceTypeInfoDTO;
 import com.cts.dto.ServiceTypeRequestDTO;
 import com.cts.dto.ServiceTypeResponseDTO;
 import com.cts.entity.ServiceCenter;
@@ -85,6 +86,13 @@ public class ServiceTypeServiceImpl implements ServiceTypeService {
         type = typeRepository.save(type);
 
         return mapper.map(type, ServiceTypeResponseDTO.class);
+    }
+    @Override
+    public ServiceTypeInfoDTO getServiceTypeInfo(int centerId, int typeId) {
+        ServiceType type = typeRepository.findByServiceTypeIdAndServiceCenterId(typeId, centerId)
+            .orElseThrow(() -> new ResourceNotFoundException("Service Type not found with Id: " + typeId + " for Center Id: " + centerId));
+
+        return new ServiceTypeInfoDTO(type.getName(), type.getPrice());
     }
 
 }

@@ -2,6 +2,7 @@ package com.cts.service;
 
 import java.util.List;
 
+import com.cts.dto.ServiceTypeInfoDTO;
 import com.cts.dto.ServiceTypeRequestDTO;
 import com.cts.dto.ServiceTypeResponseDTO;
 import com.cts.entity.ServiceType.Status;
@@ -18,7 +19,7 @@ public interface ServiceTypeService {
 
     boolean deleteServiceTypeById(int typeId, int centerId);
     ServiceTypeResponseDTO updateServiceTypeStatus(int centerId, int typeId, Status status);
-
+    ServiceTypeInfoDTO getServiceTypeInfo(int centerId, int typeId);
 }
 
 

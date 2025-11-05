@@ -21,7 +21,8 @@ public class BookingResponseDTO {
     private LocalDateTime bookingDate;
     private String timeslot;
 //    private String feedback;
-
+    private String serviceTypeName;
+    private Double serviceTypePrice;
     private LocalDateTime createdAt;
     private String isVerified;
     private String status;

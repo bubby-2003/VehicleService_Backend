@@ -28,6 +28,10 @@ public class BookingRequestDTO {
     @NotNull(message = "Center ID must not be null")
     @Min(value = 1, message = "Center ID must be a positive integer")
     private int centerId;
+    
+    @NotNull(message = "Service Type ID must not be null")
+    @Min(value = 1, message = "Service Type ID must be a positive integer")
+    private int serviceTypeId;
 
     @NotNull(message = "Booking Date must not be null")
     @FutureOrPresent(message = "Booking Date must be today or a future date")

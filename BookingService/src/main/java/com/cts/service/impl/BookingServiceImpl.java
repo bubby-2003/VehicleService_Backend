@@ -15,6 +15,7 @@ import com.cts.entity.Booking.VerificationStatus;
 import com.cts.exception.ResourceNotFoundException;
 import com.cts.pojos.Customer;
 import com.cts.pojos.ServiceCenter;
+import com.cts.pojos.ServiceTypeInfoDTO;
 import com.cts.pojos.Vehicles;
 import com.cts.repository.BookingRepository;
 import com.cts.service.BookingService;
@@ -30,13 +31,17 @@ public class BookingServiceImpl implements BookingService {
     private final CircuitBreakerConfig circuitBreakerConfig;
 
     @Override
-    public BookingResponseDTO createBooking(int authId,BookingRequestDTO bookingDto) {
+    public BookingResponseDTO createBooking(int authId, BookingRequestDTO bookingDto) {
         Customer user = circuitBreakerConfig.getCustomerProfile("USER", authId);
-
-        Vehicles vehicle = circuitBreakerConfig.getVehicleById(bookingDto.getVehicleId(),"USER",user.getAuthId());
-
+        Vehicles vehicle = circuitBreakerConfig.getVehicleById(bookingDto.getVehicleId(), "USER", user.getAuthId());
         ServiceCenter serviceCenter = circuitBreakerConfig.getServiceCenterById(bookingDto.getCenterId(), "USER");
 
+        // Fetch service type info using Feign Client
+        ServiceTypeInfoDTO serviceTypeInfo = circuitBreakerConfig.getServiceTypeInfo(
+            bookingDto.getCenterId(),
+            bookingDto.getServiceTypeId(),
+            "USER"
+        );
 
         Booking booking = modelMapper.map(bookingDto, Booking.class);
         booking.setCustomerId(user.getId());
@@ -45,6 +50,9 @@ public class BookingServiceImpl implements BookingService {
         booking.setCreatedAt(LocalDateTime.now());
         booking.setStatus(Booking.Status.UPCOMING);
         booking.setIsVerified(Booking.VerificationStatus.NO);
+
+        booking.setServiceTypeName(serviceTypeInfo.getName());
+        booking.setServiceTypePrice(serviceTypeInfo.getPrice());
 
         Booking saved = brepo.save(booking);
         return modelMapper.map(saved, BookingResponseDTO.class);

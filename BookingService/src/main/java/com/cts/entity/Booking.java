@@ -51,6 +51,9 @@ public class Booking {
     
     @Enumerated(EnumType.STRING)
     private Status status = Status.UPCOMING;
+    
+    private String serviceTypeName;
+    private Double serviceTypePrice;
 
     public enum Status {
         UPCOMING, COMPLETED, CANCELLED

@@ -7,6 +7,7 @@ import com.cts.client.ServiceCenterClient;
 import com.cts.exception.ResourceNotFoundException;
 import com.cts.pojos.Customer;
 import com.cts.pojos.ServiceCenter;
+import com.cts.pojos.ServiceTypeInfoDTO;
 import com.cts.pojos.Vehicles;
 
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
@@ -48,6 +49,16 @@ public class CircuitBreakerConfig {
 
     public ServiceCenter fallbackServiceCenter(int centerId, String role, Throwable t) {
         throw new ResourceNotFoundException("Service center service unavailable for ID: " + centerId);
+    }
+    
+    @CircuitBreaker(name = "ServiceCenterService", fallbackMethod = "fallbackServiceTypeInfo")
+    public ServiceTypeInfoDTO getServiceTypeInfo(int centerId, int typeId, String role) {
+        return centerClient.getServiceTypeInfo(centerId, typeId, role)
+            .orElseThrow(() -> new ResourceNotFoundException("Service Type not found with ID: " + typeId + " for Center ID: " + centerId));
+    }
+
+    public ServiceTypeInfoDTO fallbackServiceTypeInfo(int centerId, int typeId, String role, Throwable t) {
+        throw new ResourceNotFoundException("Service Type service unavailable for Center ID: " + centerId + ", Type ID: " + typeId);
     }
 
 }

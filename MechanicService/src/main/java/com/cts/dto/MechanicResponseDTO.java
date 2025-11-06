@@ -18,5 +18,9 @@ public class MechanicResponseDTO {
     private Status status;
     private String address;
     private String phone;
-    private Integer centerId;
+    private int centerId;
+    private String centerName;
+    
+    private String responseStatus;
+    private String responseMessage;
 }

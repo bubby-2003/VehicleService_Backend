@@ -40,12 +40,12 @@ public class MechanicRequestDTO {
 
     @NotNull(message = "Rating is required")
     private Rating rating;
-
-    @Column(nullable = true)
-    private VerificationStatus isVerified;
-
-    @NotNull(message = "Status is required")
-    private Status status;
+//
+//    @Column(nullable = true)
+//    private VerificationStatus isVerified;
+//
+//    @NotNull(message = "Status is required")
+//    private Status status;
 
     @NotBlank(message = "Address is required")
     @Size(max = 255, message = "Address cannot exceed 255 characters")

@@ -64,7 +64,7 @@ public class MechanicController {
                                                   @RequestHeader("X-Role") String role) {
         if ("ADMIN".equals(role)) {
             return ResponseEntity.ok(
-                mechanicService.updateCenterIdByAuthId(request.getMechanicAuthId(), request.getCenterId())
+                mechanicService.updateCenterIdByAuthId(request.getMechanicAuthId(), request.getCenterId(),request.getStatus())
             );
         } else {
             return ResponseEntity.status(403).body("Access denied.");

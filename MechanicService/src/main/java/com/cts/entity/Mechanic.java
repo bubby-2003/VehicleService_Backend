@@ -39,10 +39,10 @@ public class Mechanic {
     private Rating rating;
 
     @Enumerated(EnumType.STRING)
-    private VerificationStatus isVerified = VerificationStatus.no;
+    private VerificationStatus isVerified = VerificationStatus.NO;
 
     @Enumerated(EnumType.STRING)
-    private Status status = Status.active;
+    private Status status = Status.ACTIVE;
 
     private String address;
 
@@ -50,10 +50,22 @@ public class Mechanic {
     private String phone;
 
   
-    public enum Availability { Available, Unavailable, On_Leave }
-    public enum Rating { Excellent, Good, Average, Poor }
-    public enum VerificationStatus { yes, no, rejected }
-    public enum Status { active, inActive }
+    public enum Availability {
+        AVAILABLE, UNAVAILABLE, ONLEAVE
+    }
+
+    public enum Rating {
+        EXCELLENT, GOOD, AVERAGE, POOR
+    }
+
+    public enum VerificationStatus {
+        YES, NO, REJECTED
+    }
+
+    public enum Status {
+        ACTIVE, INACTIVE
+    }
+
 
     
 }

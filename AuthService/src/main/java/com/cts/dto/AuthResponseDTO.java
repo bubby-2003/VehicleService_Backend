@@ -4,7 +4,7 @@ import com.cts.enums.AuthRole;
 import lombok.*;
  
 @Data
-@NoArgsConstructor
+@RequiredArgsConstructor
 @AllArgsConstructor
 public class AuthResponseDTO {
 	private int id;

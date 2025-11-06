@@ -1,19 +1,25 @@
 package com.cts.service.impl;
 
-import com.cts.config.JwtUtil;
-import com.cts.dto.*;
-import com.cts.entity.Auth;
-import com.cts.exception.MissingFieldException;
-import com.cts.exception.ResourceNotFoundException;
-import com.cts.repository.AuthRepository;
-import com.cts.service.AuthService;
-import lombok.AllArgsConstructor;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.modelmapper.ModelMapper;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.stream.Collectors;
+import com.cts.config.JwtUtil;
+import com.cts.dto.AuthRequestDTO;
+import com.cts.dto.AuthResponseDTO;
+import com.cts.dto.LoginDTO;
+import com.cts.dto.LoginResponseDTO;
+import com.cts.entity.Auth;
+import com.cts.exception.InvalidCredentialsException;
+import com.cts.exception.RegistrationFailedException;
+import com.cts.exception.ResourceNotFoundException;
+import com.cts.repository.AuthRepository;
+import com.cts.service.AuthService;
+
+import lombok.AllArgsConstructor;
 
 @Service
 @AllArgsConstructor
@@ -40,22 +46,21 @@ public class AuthServiceImpl implements AuthService {
 	@Override
 	public String create(AuthRequestDTO authDto) {
 
-		if (authDto.getRole().name().equalsIgnoreCase("ADMIN")) {
-			throw new ResourceNotFoundException("Admin registration is not allowed.");
-		}
+	    if (authDto.getRole().name().equalsIgnoreCase("ADMIN")) {
+	        throw new RegistrationFailedException("Admin registration is not allowed.");
+	    }
 
-		if (authRepository.findByEmail(authDto.getEmail()).isPresent()) {
-			throw new ResourceNotFoundException("Email already exists");
-		}
+	    if (authRepository.findByEmail(authDto.getEmail()).isPresent()) {
+	        throw new RegistrationFailedException("Email already exists.");
+	    }
 
-		Auth auth = modelMapper.map(authDto, Auth.class);
-		auth.setPassword(passwordEncoder.encode(authDto.getPassword()));
-		auth.setRole(authDto.getRole());
+	    Auth auth = modelMapper.map(authDto, Auth.class);
+	    auth.setPassword(passwordEncoder.encode(authDto.getPassword()));
+	    auth.setRole(authDto.getRole());
 
-		authRepository.save(auth);
-		return "Registered successfully";
+	    authRepository.save(auth);
+	    return "Registered successfully";
 	}
-
 	@Override
 	public AuthResponseDTO update(int id, AuthRequestDTO authDto) {
 		Auth existing = authRepository.findById(id)
@@ -78,14 +83,14 @@ public class AuthServiceImpl implements AuthService {
 
 	@Override
 	public LoginResponseDTO login(LoginDTO loginDTO) {
-		Auth auth = authRepository.findByEmail(loginDTO.getEmail())
-				.orElseThrow(() -> new ResourceNotFoundException("Auth not found with Email: " + loginDTO.getEmail()));
+	    Auth auth = authRepository.findByEmail(loginDTO.getEmail())
+	            .orElseThrow(() -> new ResourceNotFoundException("Auth not found with Email: " + loginDTO.getEmail()));
 
-		if (!passwordEncoder.matches(loginDTO.getPassword(), auth.getPassword())) {
-			throw new MissingFieldException("Invalid password");
-		}
+	    if (!passwordEncoder.matches(loginDTO.getPassword(), auth.getPassword())) {
+	        throw new InvalidCredentialsException("Invalid credentials");
+	    }
 
-		String token = jwtUtil.generateToken(auth);
-		return new LoginResponseDTO(token, auth.getRole().name());
+	    String token = jwtUtil.generateToken(auth);
+	    return new LoginResponseDTO(token, auth.getRole().name());
 	}
 }

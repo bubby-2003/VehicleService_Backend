@@ -36,12 +36,7 @@ public class AuthController {
         return ResponseEntity.ok(authDto);
     }
     
-    @Operation(summary = "Get user by Email", description = "Fetches a single Auth user by their email address")
-    @GetMapping
-    public ResponseEntity<AuthResponseDTO> getByUserEmail(@RequestParam @Valid String email) {
-        AuthResponseDTO authDto = authService.getByEmail(email);
-        return ResponseEntity.ok(authDto);
-    }
+ 
  
     @Operation(summary = "Register a new user", description = "Registers a new Auth user with email, password, and role")
     @PostMapping("/register")

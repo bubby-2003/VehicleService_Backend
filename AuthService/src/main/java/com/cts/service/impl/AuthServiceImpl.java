@@ -1,4 +1,5 @@
 package com.cts.service.impl;
+
 import com.cts.config.JwtUtil;
 import com.cts.dto.*;
 import com.cts.entity.Auth;
@@ -18,76 +19,73 @@ import java.util.stream.Collectors;
 @AllArgsConstructor
 public class AuthServiceImpl implements AuthService {
 
-    private final AuthRepository authRepository;
-    private final ModelMapper modelMapper;
-    private final JwtUtil jwtUtil;
-    private final PasswordEncoder passwordEncoder;
-    
-    @Override
-    public List<AuthResponseDTO> getAll() {
-        return authRepository.findAll().stream()
-                .map(auth -> modelMapper.map(auth, AuthResponseDTO.class))
-                .collect(Collectors.toList());
-    }
+	private final AuthRepository authRepository;
+	private final ModelMapper modelMapper;
+	private final JwtUtil jwtUtil;
+	private final PasswordEncoder passwordEncoder;
 
-    @Override
-    public AuthResponseDTO getById(int id) {
-    	Auth auth = authRepository.findById(id)
-        .orElseThrow(() -> new ResourceNotFoundException("Auth not found with Id: " + id));
-        return modelMapper.map(auth, AuthResponseDTO.class);
-    }
+	@Override
+	public List<AuthResponseDTO> getAll() {
+		return authRepository.findAll().stream().map(auth -> modelMapper.map(auth, AuthResponseDTO.class))
+				.collect(Collectors.toList());
+	}
 
-    @Override
-    public AuthResponseDTO getByEmail(String email) {
-        Auth auth = authRepository.findByEmail(email)
-                .orElseThrow(() -> new ResourceNotFoundException("Auth not found with Email: " + email));
-        return modelMapper.map(auth, AuthResponseDTO.class);
-    }
+	@Override
+	public AuthResponseDTO getById(int id) {
+		Auth auth = authRepository.findById(id)
+				.orElseThrow(() -> new ResourceNotFoundException("Auth not found with Id: " + id));
+		return modelMapper.map(auth, AuthResponseDTO.class);
+	}
 
-    @Override
-    public String create(AuthRequestDTO authDto) {
-        if (authRepository.findByEmail(authDto.getEmail()).isPresent()) {
-            throw new ResourceNotFoundException("Email already exists");
-        }
+	@Override
+	public String create(AuthRequestDTO authDto) {
 
-        Auth auth = modelMapper.map(authDto, Auth.class);
-        auth.setPassword(passwordEncoder.encode(authDto.getPassword()));
-        auth.setRole(authDto.getRole());
+		if (authDto.getRole().name().equalsIgnoreCase("ADMIN")) {
+			throw new ResourceNotFoundException("Admin registration is not allowed.");
+		}
 
-        authRepository.save(auth);
-        return "Registered successfully";
-    }
+		if (authRepository.findByEmail(authDto.getEmail()).isPresent()) {
+			throw new ResourceNotFoundException("Email already exists");
+		}
 
-    @Override
-    public AuthResponseDTO update(int id, AuthRequestDTO authDto) {
-        Auth existing = authRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Auth not found with Id: " + id));
+		Auth auth = modelMapper.map(authDto, Auth.class);
+		auth.setPassword(passwordEncoder.encode(authDto.getPassword()));
+		auth.setRole(authDto.getRole());
 
-        if (authDto.getPassword() != null && !authDto.getPassword().trim().isEmpty()) {
-            existing.setPassword(passwordEncoder.encode(authDto.getPassword()));
-        }
+		authRepository.save(auth);
+		return "Registered successfully";
+	}
 
-        Auth updated = authRepository.save(existing);
-        return modelMapper.map(updated, AuthResponseDTO.class);
-    }
+	@Override
+	public AuthResponseDTO update(int id, AuthRequestDTO authDto) {
+		Auth existing = authRepository.findById(id)
+				.orElseThrow(() -> new ResourceNotFoundException("Auth not found with Id: " + id));
 
-    @Override
-    public void delete(int id) {
-        Auth existing = authRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Auth not found with Id: " + id));
-        authRepository.delete(existing);
-    }
+		if (authDto.getPassword() != null && !authDto.getPassword().trim().isEmpty()) {
+			existing.setPassword(passwordEncoder.encode(authDto.getPassword()));
+		}
 
-    @Override
-    public LoginResponseDTO login(LoginDTO loginDTO) {
-    	Auth auth = authRepository.findByEmail(loginDTO.getEmail())
-                .orElseThrow(() -> new ResourceNotFoundException("Auth not found with Email: " + loginDTO.getEmail()));
+		Auth updated = authRepository.save(existing);
+		return modelMapper.map(updated, AuthResponseDTO.class);
+	}
 
-        if (!passwordEncoder.matches(loginDTO.getPassword(), auth.getPassword())) {
-            throw new MissingFieldException("Invalid password");
-        }
+	@Override
+	public void delete(int id) {
+		Auth existing = authRepository.findById(id)
+				.orElseThrow(() -> new ResourceNotFoundException("Auth not found with Id: " + id));
+		authRepository.delete(existing);
+	}
 
-        String token = jwtUtil.generateToken(auth);
-        return new LoginResponseDTO(token, auth.getRole().name());
-    }
+	@Override
+	public LoginResponseDTO login(LoginDTO loginDTO) {
+		Auth auth = authRepository.findByEmail(loginDTO.getEmail())
+				.orElseThrow(() -> new ResourceNotFoundException("Auth not found with Email: " + loginDTO.getEmail()));
+
+		if (!passwordEncoder.matches(loginDTO.getPassword(), auth.getPassword())) {
+			throw new MissingFieldException("Invalid password");
+		}
+
+		String token = jwtUtil.generateToken(auth);
+		return new LoginResponseDTO(token, auth.getRole().name());
+	}
 }

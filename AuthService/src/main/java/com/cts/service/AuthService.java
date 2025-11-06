@@ -16,7 +16,7 @@ public interface AuthService {
     void delete(int email);
     LoginResponseDTO login(LoginDTO loginDto);
 	AuthResponseDTO update(int id, @Valid AuthRequestDTO authDto);
-	AuthResponseDTO getByEmail(String email);
+	
 }
  
  

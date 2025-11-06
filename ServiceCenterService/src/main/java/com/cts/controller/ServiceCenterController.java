@@ -18,6 +18,7 @@ import com.cts.dto.ServiceTypeStatusUpdateDTO;
 import com.cts.service.ServiceCenterService;
 import com.cts.service.ServiceTypeService;
 
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
  
@@ -31,6 +32,7 @@ public class ServiceCenterController {
  
     // ========== Service Center APIs ==========
  
+    @Operation(summary = "Post the service center", description = "Admin create the service center")
     @PostMapping
     public ResponseEntity<?> createCenter(@RequestBody @Valid ServiceCenterRequestDTO centerDto,
                                           @RequestHeader("X-User-Id") int authId,
@@ -41,7 +43,8 @@ public class ServiceCenterController {
             return ResponseEntity.status(403).body("Access denied.");
         }
     }
- 
+
+    @Operation(summary = "Update the center details based on center id", description = "Admin updates the center details based on center id")
     @PutMapping("/{centerId}")
     public ResponseEntity<?> updateCenter(@Valid @PathVariable int centerId,
                                           @RequestBody @Valid ServiceCenterRequestDTO centerDto,
@@ -54,6 +57,7 @@ public class ServiceCenterController {
         }
     }
  
+    @Operation(summary = "GET all Servcie Center", description = "Admin get all servcie center")
     @GetMapping
     public ResponseEntity<?> getAllCenters(@Valid @RequestHeader("X-User-Id") int authId,
                                            @RequestHeader("X-Role") String role) {
@@ -63,7 +67,7 @@ public class ServiceCenterController {
             return ResponseEntity.status(403).body("Access denied.");
         }
     }
- 
+    @Operation(summary = "GET particular service center", description = "Admin and User get particular servcie center  details")
     @GetMapping("/{centerId}")
     public ResponseEntity<?> getCenterById(@Valid @PathVariable int centerId,
                                            @RequestHeader("X-Role") String role) {
@@ -74,6 +78,7 @@ public class ServiceCenterController {
         }
     }
  
+    @Operation(summary = "Delete a particular center based on center id", description = "Admin can delete a particular center based on the center id")
     @DeleteMapping("/{centerId}")
     public ResponseEntity<?> deleteCenter(@Valid @PathVariable int centerId,
                                           @RequestHeader("X-User-Id") int authId,
@@ -88,6 +93,7 @@ public class ServiceCenterController {
  
     // ========== Service Type APIs ==========
  
+    @Operation(summary = "Post the service type based on the center id", description = "Admin can enter the service type based on the center id")
     @PostMapping("/{centerId}/service")
     public ResponseEntity<?> addServiceType(@Valid @PathVariable int centerId,
                                             @RequestBody @Valid ServiceTypeRequestDTO serviceTypeDto,
@@ -99,7 +105,8 @@ public class ServiceCenterController {
             return ResponseEntity.status(403).body("Access denied.");
         }
     }
- 
+    
+    @Operation(summary = "Update the particular service type based on particular service center", description = "Admin can update the particular service type based on a particular service center")
     @PutMapping("/{centerId}/service/{typeId}")
     public ResponseEntity<?> updateServiceType(@Valid @PathVariable int centerId,
                                                @PathVariable int typeId,
@@ -112,7 +119,7 @@ public class ServiceCenterController {
             return ResponseEntity.status(403).body("Access denied.");
         }
     }
- 
+    @Operation(summary = "GET all service types of that servcie center", description = "Admin and User get all servicetypes details of that particular service center")
     @GetMapping("/{centerId}/service")
     public ResponseEntity<?> getAllServiceTypes(@Valid @PathVariable int centerId,
                                                 @RequestHeader("X-User-Id") int authId,
@@ -123,7 +130,7 @@ public class ServiceCenterController {
             return ResponseEntity.status(403).body("Access denied.");
         }
     }
- 
+    @Operation(summary = "GET particular service type of taht particular center", description = "Admin  and user get partcular servcie type of that particular servcie center ")
     @GetMapping("/{centerId}/service/{typeId}")
     public ResponseEntity<?> getServiceTypeById(@Valid @PathVariable int centerId,
                                                 @PathVariable int typeId,
@@ -135,7 +142,8 @@ public class ServiceCenterController {
             return ResponseEntity.status(403).body("Access denied.");
         }
     }
- 
+
+    @Operation(summary = "Delete the particular center type based on service center id", description = "Admin can update the particular center type based on the center id")
     @DeleteMapping("/{centerId}/service/{typeId}")
     public ResponseEntity<?> deleteServiceType(@Valid @PathVariable int centerId,
                                                @PathVariable int typeId,
@@ -149,6 +157,7 @@ public class ServiceCenterController {
         }
     }
     
+    @Operation(summary = "Change the status of a particular service type", description = "Admin can update the status of service type based on a particular service center")
     @PatchMapping("/{centerId}/service/{typeId}/status")
     public ResponseEntity<?> updateServiceTypeStatus(@Valid @PathVariable int centerId,
                                                      @PathVariable int typeId,
@@ -160,6 +169,8 @@ public class ServiceCenterController {
             return ResponseEntity.status(403).body("Access denied.");
         }
     }
+    
+    @Operation(summary = "GET a servcie type name and price", description = "Admin and User get servcie type name and its price ")
     @GetMapping("/{centerId}/service/{typeId}/info")
     public ResponseEntity<?> getServiceTypeInfo(@PathVariable int centerId,
                                                 @PathVariable int typeId,

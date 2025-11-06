@@ -14,6 +14,7 @@ import com.cts.dto.BookingRequestDTO;
 import com.cts.dto.BookingResponseDTO;
 import com.cts.dto.BookingVehicleResponseDTO;
 import com.cts.entity.Booking;
+import com.cts.entity.Booking.Status;
 import com.cts.entity.Booking.VerificationStatus;
 import com.cts.exception.ResourceNotFoundException;
 import com.cts.pojos.Customer;
@@ -186,6 +187,17 @@ public class BookingServiceImpl implements BookingService {
 
 	        return dto;
 	    }).collect(Collectors.toList());
+	}
+
+	@Override
+	public BookingResponseDTO updateBookingStatus(int id, Status status) {
+		 Booking booking = brepo.findById(id)
+			        .orElseThrow(() -> new ResourceNotFoundException("Booking not found with ID: " + id));
+
+			    booking.setStatus(status);
+			    Booking updated = brepo.save(booking);
+
+			    return modelMapper.map(updated, BookingResponseDTO.class);
 	}
 
 

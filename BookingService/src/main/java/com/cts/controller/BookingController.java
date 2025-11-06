@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.cts.dto.BookingRequestDTO;
 import com.cts.dto.BookingResponseDTO;
+import com.cts.dto.BookingStatusRequest;
 import com.cts.dto.BookingVehicleResponseDTO;
 import com.cts.dto.BookingVerificationUpdateDTO;
 import com.cts.service.BookingService;
@@ -142,6 +143,18 @@ public class BookingController {
                                                        @RequestHeader("X-Role") String role) {
         if ("ADMIN".equals(role)) {
             BookingResponseDTO updated = sbook.updateVerificationStatus(id, request.getIsVerified());
+            return ResponseEntity.ok(updated);
+        } else {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Access denied.");
+        }
+    }
+    
+    @PatchMapping("/{id}/status")
+    public ResponseEntity<?> updateBookingStatus(@Valid @PathVariable int id,
+                                                       @RequestBody BookingStatusRequest request,
+                                                       @RequestHeader("X-Role") String role) {
+        if ("MECHANIC".equals(role)) {
+            BookingResponseDTO updated = sbook.updateBookingStatus(id, request.getStatus());
             return ResponseEntity.ok(updated);
         } else {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Access denied.");

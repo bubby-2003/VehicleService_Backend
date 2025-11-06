@@ -83,6 +83,11 @@
 			<version>1.18.42</version>
 			<scope>provided</scope>
 		</dependency>
+		<dependency>
+		    <groupId>io.github.resilience4j</groupId>
+		    <artifactId>resilience4j-spring-boot2</artifactId>
+		    <version>1.7.1</version>
+		</dependency>
 	</dependencies>
 	<dependencyManagement>
 		<dependencies>

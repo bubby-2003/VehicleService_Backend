@@ -4,8 +4,10 @@ import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import com.cts.client.ServiceCenterClient;
+import com.cts.config.CircuitBreakerConfig;
 import com.cts.dto.MechanicRequestDTO;
 import com.cts.dto.MechanicResponseDTO;
 import com.cts.entity.Mechanic;
@@ -16,7 +18,6 @@ import com.cts.exception.ResourceNotFoundException;
 import com.cts.pojos.ServiceCenter;
 import com.cts.repository.MechanicRepository;
 import com.cts.service.MechanicService;
-import java.util.stream.Collectors;
 
 import lombok.AllArgsConstructor;
 
@@ -26,8 +27,8 @@ public class MechanicServiceImpl implements MechanicService {
 
     private final MechanicRepository mechrepo;
     private final ModelMapper modelMapper;
-    private final ServiceCenterClient serviceCenterClient;
-    
+    private final CircuitBreakerConfig circuitBreakerConfig;
+
     @Override
     public MechanicResponseDTO createMechanic(MechanicRequestDTO mechanicDto, int authId) {
         if (mechrepo.findByAuthId(authId).isPresent()) {
@@ -49,13 +50,11 @@ public class MechanicServiceImpl implements MechanicService {
         Mechanic existing = mechrepo.findByAuthId(authId)
                 .orElseThrow(() -> new ResourceNotFoundException("Mechanic not found for authId: " + authId));
 
-        // Map basic fields
         modelMapper.map(mechanicDto, existing);
-
-        // Explicitly set enum and centerId fields
         existing.setCenterId(mechanicDto.getCenterId());
         existing.setAvailability(mechanicDto.getAvailability());
         existing.setRating(mechanicDto.getRating());
+
         Mechanic updated = mechrepo.save(existing);
 
         MechanicResponseDTO response = modelMapper.map(updated, MechanicResponseDTO.class);
@@ -82,11 +81,9 @@ public class MechanicServiceImpl implements MechanicService {
         }
     }
 
-
-
     @Override
-    public MechanicResponseDTO updateCenterIdByAuthId(int mechanicId, int centerId,Status status) {
-    	Mechanic mechanic = mechrepo.findById(mechanicId)
+    public MechanicResponseDTO updateCenterIdByAuthId(int mechanicId, int centerId, Status status) {
+        Mechanic mechanic = mechrepo.findById(mechanicId)
                 .orElseThrow(() -> new ResourceNotFoundException("Mechanic not found for ID: " + mechanicId));
 
         mechanic.setCenterId(centerId);
@@ -95,7 +92,7 @@ public class MechanicServiceImpl implements MechanicService {
 
         return modelMapper.map(updated, MechanicResponseDTO.class);
     }
-    
+
     @Override
     public MechanicResponseDTO updateVerificationStatus(int mechanicAuthId, VerificationStatus verify) {
         Mechanic mechanic = mechrepo.findById(mechanicAuthId)
@@ -106,33 +103,22 @@ public class MechanicServiceImpl implements MechanicService {
 
         return modelMapper.map(updated, MechanicResponseDTO.class);
     }
-    
+
     @Override
     public List<MechanicResponseDTO> getAllMechanic() {
         List<Mechanic> mechanics = mechrepo.findAll();
- 
+
         return mechanics.stream().map(mechanic -> {
             MechanicResponseDTO dto = modelMapper.map(mechanic, MechanicResponseDTO.class);
- 
-            // Fetch center name using centerId
+
             if (mechanic.getCenterId() != 0) {
-                try {
-                    ServiceCenter center = serviceCenterClient.getCenterById(mechanic.getCenterId(),"ADMIN");
-                    dto.setCenterName(center.getName());
-                } catch (Exception e) {
-                    dto.setCenterName("Unknown");
-                }
+                ServiceCenter center = circuitBreakerConfig.getMechanicCenterById(mechanic.getCenterId(), "ADMIN");
+                dto.setCenterName(center.getName());
             } else {
                 dto.setCenterName("Unassigned");
             }
- 
+
             return dto;
         }).collect(Collectors.toList());
     }
-
 }
-
-
-
-
-

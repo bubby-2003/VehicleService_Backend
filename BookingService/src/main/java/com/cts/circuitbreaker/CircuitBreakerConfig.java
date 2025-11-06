@@ -28,7 +28,7 @@ public class CircuitBreakerConfig {
 
     @CircuitBreaker(name = "CustomerService", fallbackMethod = "fallbackVehicle")
     public Vehicles getVehicleById(int vehicleId, String role, int authId) {
-        return customerClient.getVehicleById(vehicleId, role, authId)
+        return customerClient.getVehicleById(vehicleId, authId, role)
                 .orElseThrow(() -> new ResourceNotFoundException("Vehicle not found with ID: " + vehicleId));
     }
 

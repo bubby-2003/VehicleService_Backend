@@ -126,6 +126,7 @@ import lombok.AllArgsConstructor;
 	        }
 	    }
 	    
+		//for booking for getting user auth id
 	    @GetMapping("/{customerId}")
 	    public ResponseEntity<?> getByCustomerId(@Valid
 	                                         @RequestHeader("X-Role") String role,

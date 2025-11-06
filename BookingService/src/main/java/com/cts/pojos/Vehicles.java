@@ -1,5 +1,7 @@
 package com.cts.pojos;
 
+import com.cts.dto.BookingVehicleResponseDTO.VehicleType;
+
 import lombok.Data;
 
 @Data
@@ -10,7 +12,7 @@ public class Vehicles {
     private String model;
     private Integer year;
     private String registrationNumber;
-    private String vehicleType;
+    private VehicleType vehicleType;
     private String engine;
     private String abs;
     private String doors;

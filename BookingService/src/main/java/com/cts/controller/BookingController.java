@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.cts.dto.BookingRequestDTO;
 import com.cts.dto.BookingResponseDTO;
+import com.cts.dto.BookingVehicleResponseDTO;
 import com.cts.dto.BookingVerificationUpdateDTO;
 import com.cts.service.BookingService;
 
@@ -54,10 +55,10 @@ public class BookingController {
             description = "Fetches booking details By Auth id"
         )
         @GetMapping
-        public ResponseEntity<List<BookingResponseDTO>> viewAllBookings(@Valid @RequestHeader("X-User-Id") int authId,
+        public ResponseEntity<List<BookingVehicleResponseDTO>> viewAllBookings(@Valid @RequestHeader("X-User-Id") int authId,
                 @RequestHeader("X-Role") String role) {
         	if ("USER".equals(role)) {
-            List<BookingResponseDTO> responseDto = sbook.getAllBookingByAuthId(authId);
+            List<BookingVehicleResponseDTO> responseDto = sbook.getAllBookingByAuthId(authId);
             return new ResponseEntity<>(responseDto, HttpStatus.OK);
         	}
         	else {
@@ -70,9 +71,9 @@ public class BookingController {
             description = "Fetches booking details By Admin"
         )
         @GetMapping("/all")
-        public ResponseEntity<List<BookingResponseDTO>> viewAllBookingsByAdmin(@RequestHeader("X-Role") String role) {
+        public ResponseEntity<List<BookingVehicleResponseDTO>> viewAllBookingsByAdmin(@RequestHeader("X-Role") String role) {
         	if ("ADMIN".equals(role)) {
-            List<BookingResponseDTO> responseDto = sbook.getAllBookingsByAdmin();
+            List<BookingVehicleResponseDTO> responseDto = sbook.getAllBookingsByAdmin();
             return new ResponseEntity<>(responseDto, HttpStatus.OK);
         	}
         	else {
@@ -95,6 +96,23 @@ public class BookingController {
     		return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
     	}
     }
+    
+    @Operation(
+            summary = "View booking details",
+            description = "Fetches booking details by booking ID"
+        )
+        @GetMapping("/center/{centerId}")
+        public ResponseEntity<List<BookingVehicleResponseDTO>> getBookingByCenterId(@Valid @PathVariable int centerId,@RequestHeader("X-User-Id") int authId,
+                @RequestHeader("X-Role") String role) {
+        	if ("MECHANIC".equals(role)) {
+            List<BookingVehicleResponseDTO> responseDto = sbook.findAllBookingByCenterId(centerId);
+            return new ResponseEntity<>(responseDto, HttpStatus.OK);
+        	}
+        	else {
+        		return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+        	}
+        }
+    
 
     @Operation(
         summary = "Cancel a booking",

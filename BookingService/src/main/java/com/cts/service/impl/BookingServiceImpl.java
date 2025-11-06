@@ -12,6 +12,7 @@ import com.cts.client.CustomerClient;
 import com.cts.client.ServiceCenterClient;
 import com.cts.dto.BookingRequestDTO;
 import com.cts.dto.BookingResponseDTO;
+import com.cts.dto.BookingVehicleResponseDTO;
 import com.cts.entity.Booking;
 import com.cts.entity.Booking.VerificationStatus;
 import com.cts.exception.ResourceNotFoundException;
@@ -85,14 +86,42 @@ public class BookingServiceImpl implements BookingService {
 	}
 
 	@Override
-	public List<BookingResponseDTO> getAllBookingByAuthId(int authId) {
+	public List<BookingVehicleResponseDTO> getAllBookingByAuthId(int authId) {
 		Customer user = circuitBreakerConfig.getCustomerProfile("USER", authId);
+		List<Booking> bookings = brepo.findAllByCustomerId(user.getId());
+//		ServiceCenter sc = centerClient.getCenterById(b.getCenterId(),"ADMIN").orElseThrow(
+//        		()-> new ResourceNotFoundException("Center not found with ID: " + b.getCenterId()));
+//        Vehicles vehicle = customerClient.getVehicleById(b.getVehicleId(),user.getAuthId(),"USER").orElseThrow(
+//        		()-> new ResourceNotFoundException("Center not found with ID: " + b.getCenterId()));
+//
+//
+//	    return bookings.stream()
+//	        .map(b -> modelMapper.map(b, BookingResponseDTO.class))
+//	        .collect(Collectors.toList());
+		
+//		List<Booking> bookings = brepo.findAllBookingByCenterId(centerId);
 
-	    List<Booking> bookings = brepo.findAllByCustomerId(user.getId());
+	    return bookings.stream().map(b -> {
+	        BookingVehicleResponseDTO dto = modelMapper.map(b, BookingVehicleResponseDTO.class);
 
-	    return bookings.stream()
-	        .map(b -> modelMapper.map(b, BookingResponseDTO.class))
-	        .collect(Collectors.toList());
+	        // Fetch service center by ID
+	        ServiceCenter sc = centerClient.getCenterById(b.getCenterId(),"ADMIN").orElseThrow(
+	        		()-> new ResourceNotFoundException("Center not found with ID: " + b.getCenterId()));
+	        Customer customer=customerClient.getByCustomerId("USER",b.getCustomerId()).orElseThrow(
+	        		()-> new ResourceNotFoundException("Center not found with ID: " + b.getCenterId()));
+	        Vehicles vehicle = customerClient.getVehicleById(b.getVehicleId(),customer.getAuthId(),"USER").orElseThrow(
+	        		()-> new ResourceNotFoundException("Center not found with ID: " + b.getCenterId()));
+	        if (sc != null) {
+	            dto.setCenterName(sc.getName());
+	        }
+	        if (vehicle != null) {
+	            dto.setVehicleName(vehicle.getModel());
+	            dto.setRegistrationNumber(vehicle.getRegistrationNumber());
+	            dto.setVehicleType(vehicle.getVehicleType());
+	        }
+
+	        return dto;
+	    }).collect(Collectors.toList());
 	}
 	@Override
 	public BookingResponseDTO updateVerificationStatus(int bookingId, VerificationStatus status) {
@@ -106,11 +135,11 @@ public class BookingServiceImpl implements BookingService {
 	}
 
 	@Override
-	public List<BookingResponseDTO> getAllBookingsByAdmin() {
+	public List<BookingVehicleResponseDTO> getAllBookingsByAdmin() {
 	    List<Booking> bookings = brepo.findAll();
 
 	    return bookings.stream().map(b -> {
-	        BookingResponseDTO dto = modelMapper.map(b, BookingResponseDTO.class);
+	    	BookingVehicleResponseDTO dto = modelMapper.map(b, BookingVehicleResponseDTO.class);
 
 	        // Fetch service center by ID
 	        ServiceCenter sc = centerClient.getCenterById(b.getCenterId(),"ADMIN").orElseThrow(
@@ -120,10 +149,39 @@ public class BookingServiceImpl implements BookingService {
 	        Vehicles vehicle = customerClient.getVehicleById(b.getVehicleId(),customer.getAuthId(),"USER").orElseThrow(
 	        		()-> new ResourceNotFoundException("Center not found with ID: " + b.getCenterId()));
 	        if (sc != null) {
-	            dto.setServiceCenterName(sc.getName());
+	            dto.setCenterName(sc.getName());
 	        }
 	        if (vehicle != null) {
 	            dto.setVehicleName(vehicle.getModel());
+	            dto.setRegistrationNumber(vehicle.getRegistrationNumber());
+	            dto.setVehicleType(vehicle.getVehicleType());
+	        }
+
+	        return dto;
+	    }).collect(Collectors.toList());
+	}
+
+	@Override
+	public List<BookingVehicleResponseDTO> findAllBookingByCenterId(int centerId) {
+		List<Booking> bookings = brepo.findAllBookingByCenterId(centerId);
+
+	    return bookings.stream().map(b -> {
+	        BookingVehicleResponseDTO dto = modelMapper.map(b, BookingVehicleResponseDTO.class);
+
+	        // Fetch service center by ID
+	        ServiceCenter sc = centerClient.getCenterById(b.getCenterId(),"ADMIN").orElseThrow(
+	        		()-> new ResourceNotFoundException("Center not found with ID: " + b.getCenterId()));
+	        Customer customer=customerClient.getByCustomerId("USER",b.getCustomerId()).orElseThrow(
+	        		()-> new ResourceNotFoundException("Center not found with ID: " + b.getCenterId()));
+	        Vehicles vehicle = customerClient.getVehicleById(b.getVehicleId(),customer.getAuthId(),"USER").orElseThrow(
+	        		()-> new ResourceNotFoundException("Center not found with ID: " + b.getCenterId()));
+	        if (sc != null) {
+	            dto.setCenterName(sc.getName());
+	        }
+	        if (vehicle != null) {
+	            dto.setVehicleName(vehicle.getModel());
+	            dto.setRegistrationNumber(vehicle.getRegistrationNumber());
+	            dto.setVehicleType(vehicle.getVehicleType());
 	        }
 
 	        return dto;

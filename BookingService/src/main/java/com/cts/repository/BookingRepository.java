@@ -12,4 +12,6 @@ public interface BookingRepository extends JpaRepository<Booking, Integer> {
 //    List<String> findFeedbackByMechanicId(Integer mechanicId); // You may want to rename this if it's not mechanic-related
 
     List<Booking> findAllByCustomerId(int authId);
+
+	List<Booking> findAllBookingByCenterId(int centerId);
 }

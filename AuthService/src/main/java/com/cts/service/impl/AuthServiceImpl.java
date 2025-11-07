@@ -13,6 +13,7 @@ import com.cts.dto.AuthResponseDTO;
 import com.cts.dto.LoginDTO;
 import com.cts.dto.LoginResponseDTO;
 import com.cts.entity.Auth;
+import com.cts.enums.Status;
 import com.cts.exception.InvalidCredentialsException;
 import com.cts.exception.RegistrationFailedException;
 import com.cts.exception.ResourceNotFoundException;
@@ -57,6 +58,7 @@ public class AuthServiceImpl implements AuthService {
 	    Auth auth = modelMapper.map(authDto, Auth.class);
 	    auth.setPassword(passwordEncoder.encode(authDto.getPassword()));
 	    auth.setRole(authDto.getRole());
+	    auth.setStatus(Status.ACTIVE);
 
 	    authRepository.save(auth);
 	    return "Registered successfully";
@@ -89,8 +91,20 @@ public class AuthServiceImpl implements AuthService {
 	    if (!passwordEncoder.matches(loginDTO.getPassword(), auth.getPassword())) {
 	        throw new InvalidCredentialsException("Invalid credentials");
 	    }
-
+	    if(auth.getStatus().equals(Status.INACTIVE)) {
+	    	throw new ResourceNotFoundException("Member is in InActive Mode Cannot able to Login");
+	    }
 	    String token = jwtUtil.generateToken(auth);
 	    return new LoginResponseDTO(token, auth.getRole().name());
+	}
+
+	@Override
+	public AuthResponseDTO updateUserStatus(int id, Status status) {
+		Auth existing = authRepository.findById(id)
+				.orElseThrow(() -> new ResourceNotFoundException("Auth not found with Id: " + id));
+
+		existing.setStatus(status);
+		Auth updated = authRepository.save(existing);
+		return modelMapper.map(updated, AuthResponseDTO.class);
 	}
 }

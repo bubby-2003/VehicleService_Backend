@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -18,6 +19,7 @@ import com.cts.dto.AuthRequestDTO;
 import com.cts.dto.AuthResponseDTO;
 import com.cts.dto.LoginDTO;
 import com.cts.dto.LoginResponseDTO;
+import com.cts.enums.Status;
 import com.cts.service.AuthService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -77,6 +79,13 @@ public class AuthController {
         LoginResponseDTO response = authService.login(loginDto);
         return ResponseEntity.ok(response);
     }
+    @Operation(summary = "Update User Status", description = "Updates an existing Auth user status by email")
+    @PatchMapping("/{id}")
+    public ResponseEntity<AuthResponseDTO> updateUserStatus(@PathVariable int id, @RequestBody Status status) {
+        AuthResponseDTO updatedDto = authService.updateUserStatus(id, status);
+        return ResponseEntity.ok(updatedDto);
+    }
+    
 }
  
  

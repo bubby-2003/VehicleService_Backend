@@ -4,6 +4,7 @@ import com.cts.config.JwtUtil;
 import com.cts.dto.*;
 import com.cts.entity.Auth;
 import com.cts.enums.AuthRole;
+import com.cts.enums.Status;
 import com.cts.exception.*;
 import com.cts.repository.AuthRepository;
 
@@ -157,6 +158,7 @@ class AuthServiceImplTest {
         Auth auth = new Auth();
         auth.setPassword("encodedPass");
         auth.setRole(AuthRole.USER);
+        auth.setStatus(Status.ACTIVE);
 
         when(authRepository.findByEmail(dto.getEmail())).thenReturn(Optional.of(auth));
         when(passwordEncoder.matches(dto.getPassword(), auth.getPassword())).thenReturn(true);

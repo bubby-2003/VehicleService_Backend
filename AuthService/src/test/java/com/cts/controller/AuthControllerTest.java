@@ -25,6 +25,7 @@ import com.cts.dto.AuthResponseDTO;
 import com.cts.dto.LoginDTO;
 import com.cts.dto.LoginResponseDTO;
 import com.cts.enums.AuthRole;
+import com.cts.enums.Status;
 import com.cts.exception.GlobalExceptionHandler;
 import com.cts.exception.InvalidCredentialsException;
 import com.cts.exception.RegistrationFailedException;
@@ -47,7 +48,7 @@ public class AuthControllerTest {
 
     @Test
     void testGetAllUsers() throws Exception {
-        List<AuthResponseDTO> mockList = List.of(new AuthResponseDTO(1, "user@example.com", AuthRole.USER));
+        List<AuthResponseDTO> mockList = List.of(new AuthResponseDTO(1, "user@example.com", AuthRole.USER,Status.ACTIVE));
         Mockito.when(authService.getAll()).thenReturn(mockList);
 
         mockMvc.perform(get("/api/v1/auth/all"))
@@ -57,7 +58,7 @@ public class AuthControllerTest {
 
     @Test
     void testGetUserById() throws Exception {
-        AuthResponseDTO mockUser = new AuthResponseDTO(1, "user@example.com", AuthRole.USER);
+        AuthResponseDTO mockUser = new AuthResponseDTO(1, "user@example.com", AuthRole.USER,Status.ACTIVE);
         Mockito.when(authService.getById(1)).thenReturn(mockUser);
 
         mockMvc.perform(get("/api/v1/auth/1"))
@@ -110,7 +111,7 @@ public class AuthControllerTest {
     @Test
     void testUpdateUser() throws Exception {
         AuthRequestDTO request = new AuthRequestDTO("updated@example.com", "newpass", AuthRole.ADMIN);
-        AuthResponseDTO response = new AuthResponseDTO(1, "updated@example.com", AuthRole.ADMIN);
+        AuthResponseDTO response = new AuthResponseDTO(1, "updated@example.com", AuthRole.ADMIN,Status.ACTIVE);
 
         Mockito.when(authService.update(Mockito.eq(1), Mockito.any())).thenReturn(response);
 

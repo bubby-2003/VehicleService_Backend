@@ -2,6 +2,7 @@ package com.cts.dto;
 
 import java.time.LocalDateTime;
 
+import com.cts.entity.Booking.Status;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -26,7 +27,7 @@ public class BookingVehicleResponseDTO {
     private Double serviceTypePrice;
     private LocalDateTime createdAt;
     private String isVerified;
-    private String status;
+    private Status status;
     
     private String centerName;
     private String vehicleName;

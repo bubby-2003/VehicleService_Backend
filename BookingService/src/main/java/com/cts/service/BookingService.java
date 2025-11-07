@@ -13,7 +13,7 @@ public interface BookingService {
     BookingResponseDTO createBooking(int authId,BookingRequestDTO bookingDto);
     BookingResponseDTO getBookingDetailsById(int id);
     boolean cancelBooking(int id);
-	BookingResponseDTO verifyBookingById(int id);
+//	BookingResponseDTO verifyBookingById(int id);
 	List<BookingVehicleResponseDTO> getAllBookingByAuthId(int authId);
 	BookingResponseDTO updateVerificationStatus(int bookingId, VerificationStatus status);
 	List<BookingVehicleResponseDTO> getAllBookingsByAdmin();

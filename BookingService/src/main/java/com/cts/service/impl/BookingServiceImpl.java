@@ -81,10 +81,7 @@ public class BookingServiceImpl implements BookingService {
         return true;
     }
 
-	@Override
-	public BookingResponseDTO verifyBookingById(int id) {
-		return null;
-	}
+
 
 	@Override
 	public List<BookingVehicleResponseDTO> getAllBookingByAuthId(int authId) {

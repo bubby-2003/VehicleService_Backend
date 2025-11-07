@@ -1,6 +1,7 @@
 package com.cts.entity;
 
 import com.cts.enums.AuthRole;
+import com.cts.enums.Status;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -23,7 +24,7 @@ public class Auth {
 
 	 @Id
 	 @GeneratedValue(strategy = GenerationType.IDENTITY)
-	 private Integer id; 
+	 private int id; 
 	 
     @Column(unique = true)
     private String email;
@@ -32,7 +33,9 @@ public class Auth {
     
     @Enumerated(EnumType.STRING)
     private AuthRole role;
-
+    
+    @Enumerated(EnumType.STRING)
+    private Status status;
   
 
 }

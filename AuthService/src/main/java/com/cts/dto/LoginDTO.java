@@ -18,7 +18,7 @@ public class LoginDTO {
     private String email;
  
     @NotBlank(message = "Password is required")
-    @Size(min = 3, max = 10, message = "Password must be between 3 and 10 characters")
+    @Size(min = 3, max = 50, message = "Password must be between 3 and 50 characters")
     private String password;
 }
  

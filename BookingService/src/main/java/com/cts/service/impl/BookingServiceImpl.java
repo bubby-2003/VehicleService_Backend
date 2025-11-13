@@ -126,7 +126,14 @@ public class BookingServiceImpl implements BookingService {
 	    Booking booking = brepo.findById(bookingId)
 	        .orElseThrow(() -> new ResourceNotFoundException("Booking not found with ID: " + bookingId));
 
-	    booking.setIsVerified(status);
+	    if(status.equals(VerificationStatus.REJECTED)) {
+	    	booking.setStatus(Status.CANCELLED);
+	    }
+	    else if(status.equals(VerificationStatus.YES)) {
+	    	booking.setStatus(Status.UPCOMING);
+	    }
+	    	booking.setIsVerified(status);
+	    
 	    Booking updated = brepo.save(booking);
 
 	    return modelMapper.map(updated, BookingResponseDTO.class);

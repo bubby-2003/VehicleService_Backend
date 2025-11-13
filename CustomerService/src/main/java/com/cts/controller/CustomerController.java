@@ -127,7 +127,7 @@ import lombok.AllArgsConstructor;
 	    @Operation(summary = "GET all customer", description = "Admin get all customer details")
 	    @GetMapping("/all")
 	    public ResponseEntity<?> getAllCustomers(@RequestHeader("X-Role") String role) {
-	        if ("ADMIN".equals(role)) {
+	        if ("ADMIN".equals(role) || "MECHANIC".equals(role)) {
 	            return ResponseEntity.ok(customerService.getAllCustomers());
 	        } else {
 	            return ResponseEntity.status(403).body("Access denied.");

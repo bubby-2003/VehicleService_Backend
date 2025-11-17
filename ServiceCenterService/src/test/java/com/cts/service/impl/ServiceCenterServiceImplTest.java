@@ -41,7 +41,7 @@ public class ServiceCenterServiceImplTest {
  
     @BeforeEach
     void setUp() {
-        requestDto = new ServiceCenterRequestDTO("Hyundai", "Pune", "1234567890");
+        requestDto = new ServiceCenterRequestDTO("Hyundai", "Pune", "1234567890",Rating.GOOD);
         centerEntity = new ServiceCenter(CENTER_ID, "Hyundai", "Pune", "1234567890", Rating.GOOD);
         responseDto = new ServiceCenterResponseDTO(CENTER_ID, "Hyundai", "Pune", 1234567890L, Rating.GOOD);
     }
@@ -63,7 +63,7 @@ public class ServiceCenterServiceImplTest {
     @Test
     void updateServiceCenterById_ShouldReturnUpdatedDTO() {
         // ARRANGE
-        ServiceCenterRequestDTO updateRequestDto = new ServiceCenterRequestDTO("Updated Name", "Updated Loc", "9999999999");
+        ServiceCenterRequestDTO updateRequestDto = new ServiceCenterRequestDTO("Updated Name", "Updated Loc", "9999999999",Rating.GOOD);
         // Use the existing centerEntity for both findById and save return
         when(centerRepository.findById(CENTER_ID)).thenReturn(Optional.of(centerEntity));
         when(centerRepository.save(centerEntity)).thenReturn(centerEntity); 

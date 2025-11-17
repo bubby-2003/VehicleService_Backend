@@ -1,5 +1,9 @@
 package com.cts.dto;
 
+import com.cts.entity.ServiceCenter.Rating;
+
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -23,4 +27,9 @@ public class ServiceCenterRequestDTO {
     @NotBlank(message = "Contact number is required")
     @Pattern(regexp = "^[1-9]\\d{9}$", message = "Mobile number must be a 10-digit number and cannot start with 0")
     private String contact;
+    
+    @Enumerated(EnumType.STRING)
+    private Rating rating=Rating.GOOD;
+    
+   
 }

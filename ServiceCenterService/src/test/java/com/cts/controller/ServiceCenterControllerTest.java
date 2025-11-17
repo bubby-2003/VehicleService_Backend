@@ -70,7 +70,7 @@ public class ServiceCenterControllerTest {
  
 	private final int TYPE_ID = 2;
  
-	private final ServiceCenterRequestDTO centerRequestDto = new ServiceCenterRequestDTO("Center1", "Location1", "2345678901");
+	private final ServiceCenterRequestDTO centerRequestDto = new ServiceCenterRequestDTO("Center1", "Location1", "2345678901",Rating.GOOD);
  
 	private final ServiceCenterResponseDTO centerResponseDto = new ServiceCenterResponseDTO(CENTER_ID, "Center1", "Location1", 2345678901L, Rating.GOOD);
  

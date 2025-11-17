@@ -34,6 +34,7 @@ public class ServiceCenterServiceImpl implements ServiceCenterService {
         existing.setName(centerDto.getName());
         existing.setLocation(centerDto.getLocation());
         existing.setContact(centerDto.getContact());
+        existing.setRating(centerDto.getRating());
 
         ServiceCenter updated = centerRepository.save(existing);
         return mapper.map(updated, ServiceCenterResponseDTO.class);

@@ -59,10 +59,11 @@ class AuthServiceImplTest {
         auth.setRole(AuthRole.USER);
         auth.setStatus(Status.ACTIVE);
  
-        authResponseDTO = new AuthResponseDTO(1, "user@example.com", AuthRole.USER, Status.ACTIVE);
+        authResponseDTO = new AuthResponseDTO
+        		(1, "user@example.com", AuthRole.USER, Status.ACTIVE);
     }
  
-    // ✅ getAll()
+  
     @Test
     void testGetAll() {
         when(authRepository.findAll()).thenReturn(List.of(auth));
@@ -73,7 +74,7 @@ class AuthServiceImplTest {
         assertEquals("user@example.com", result.get(0).getEmail());
     }
  
-    // ✅ getById() success
+
     @Test
     void testGetById_Success() {
         when(authRepository.findById(1)).thenReturn(Optional.of(auth));
@@ -83,14 +84,14 @@ class AuthServiceImplTest {
         assertEquals("user@example.com", result.getEmail());
     }
  
-    // ✅ getById() not found
+    
     @Test
     void testGetById_NotFound() {
         when(authRepository.findById(1)).thenReturn(Optional.empty());
         assertThrows(ResourceNotFoundException.class, () -> authService.getById(1));
     }
  
-    // ✅ create() success
+
     @Test
     void testCreate_Success() {
         AuthRequestDTO request = new AuthRequestDTO("new@example.com", "pass123", AuthRole.USER);
@@ -103,14 +104,14 @@ class AuthServiceImplTest {
         verify(authRepository).save(auth);
     }
  
-    // ✅ create() fails for ADMIN role
+
     @Test
     void testCreate_AdminRole() {
         AuthRequestDTO request = new AuthRequestDTO("admin@example.com", "pass123", AuthRole.ADMIN);
         assertThrows(RegistrationFailedException.class, () -> authService.create(request));
     }
  
-    // ✅ create() fails for duplicate email
+  
     @Test
     void testCreate_DuplicateEmail() {
         AuthRequestDTO request = new AuthRequestDTO("user@example.com", "pass123", AuthRole.USER);
@@ -118,7 +119,7 @@ class AuthServiceImplTest {
         assertThrows(RegistrationFailedException.class, () -> authService.create(request));
     }
  
-    // ✅ update() success with password
+    
     @Test
     void testUpdate_WithPassword() {
         AuthRequestDTO request = new AuthRequestDTO("updated@example.com", "newpass", AuthRole.USER);
@@ -132,7 +133,7 @@ class AuthServiceImplTest {
         verify(authRepository).save(auth);
     }
  
-    // ✅ update() success without password
+  
     @Test
     void testUpdate_WithoutPassword() {
         AuthRequestDTO request = new AuthRequestDTO("updated@example.com", "", AuthRole.USER);
@@ -144,7 +145,7 @@ class AuthServiceImplTest {
         assertEquals("user@example.com", result.getEmail());
     }
  
-    // ✅ update() not found
+  
     @Test
     void testUpdate_NotFound() {
         when(authRepository.findById(1)).thenReturn(Optional.empty());
@@ -152,7 +153,7 @@ class AuthServiceImplTest {
         assertThrows(ResourceNotFoundException.class, () -> authService.update(1, request));
     }
  
-    // ✅ delete() success
+    
     @Test
     void testDelete_Success() {
         when(authRepository.findById(1)).thenReturn(Optional.of(auth));
@@ -162,14 +163,14 @@ class AuthServiceImplTest {
         verify(authRepository).delete(auth);
     }
  
-    // ✅ delete() not found
+
     @Test
     void testDelete_NotFound() {
         when(authRepository.findById(1)).thenReturn(Optional.empty());
         assertThrows(ResourceNotFoundException.class, () -> authService.delete(1));
     }
  
-    // ✅ login() success
+
     @Test
     void testLogin_Success() {
         LoginDTO loginDTO = new LoginDTO("user@example.com", "pass123");
@@ -181,7 +182,7 @@ class AuthServiceImplTest {
         assertEquals("token123", result.getAccessToken());
     }
  
-    // ✅ login() email not found
+
     @Test
     void testLogin_EmailNotFound() {
         LoginDTO loginDTO = new LoginDTO("wrong@example.com", "pass123");
@@ -189,7 +190,7 @@ class AuthServiceImplTest {
         assertThrows(ResourceNotFoundException.class, () -> authService.login(loginDTO));
     }
  
-    // ✅ login() wrong password
+    
     @Test
     void testLogin_WrongPassword() {
         LoginDTO loginDTO = new LoginDTO("user@example.com", "wrongpass");
@@ -198,7 +199,7 @@ class AuthServiceImplTest {
         assertThrows(InvalidCredentialsException.class, () -> authService.login(loginDTO));
     }
  
-    // ✅ login() inactive user
+
     @Test
     void testLogin_InactiveUser() {
         LoginDTO loginDTO = new LoginDTO("user@example.com", "pass123");
@@ -208,7 +209,7 @@ class AuthServiceImplTest {
         assertThrows(ResourceNotFoundException.class, () -> authService.login(loginDTO));
     }
  
-    // ✅ updateUserStatus() success
+  
     @Test
     void testUpdateUserStatus_Success() {
         when(authRepository.findById(1)).thenReturn(Optional.of(auth));
@@ -216,11 +217,11 @@ class AuthServiceImplTest {
         when(modelMapper.map(auth, AuthResponseDTO.class)).thenReturn(authResponseDTO);
  
         AuthResponseDTO result = authService.updateUserStatus(1, Status.INACTIVE);
-        assertEquals(Status.ACTIVE, result.getStatus()); // mapped DTO still ACTIVE
+        assertEquals(Status.ACTIVE, result.getStatus()); 
         verify(authRepository).save(auth);
     }
  
-    // ✅ updateUserStatus() not found
+   
     @Test
     void testUpdateUserStatus_NotFound() {
         when(authRepository.findById(1)).thenReturn(Optional.empty());

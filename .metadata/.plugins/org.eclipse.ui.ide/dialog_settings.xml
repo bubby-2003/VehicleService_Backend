@@ -38,6 +38,7 @@
 		<item key="SmartImportRootWizardPage.STORE_NESTED_PROJECTS" value="true"/>
 		<item key="SmartImportRootWizardPage.STORE_CONFIGURE_NATURES" value="true"/>
 		<list key="org.eclipse.ui.internal.wizards.datatransfer.SmartImportRootWizardPage.knownSources">
+			<item value="C:\Users\2440594\Documents\Microservices\VBS_Backend"/>
 			<item value="C:\Users\2441289\eclipse-workspace\StudentService"/>
 			<item value="C:\Users\2441289\eclipse-workspace\UniversityMonolithApplication"/>
 			<item value="C:\Users\2441289\OneDrive - Cognizant\Desktop\VBS_Backend"/>

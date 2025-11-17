@@ -57,9 +57,7 @@ import com.cts.service.AuthService;
 import com.fasterxml.jackson.databind.ObjectMapper;
  
 @Import(GlobalExceptionHandler.class)
-
 @AutoConfigureMockMvc(addFilters = false)
-
 @WebMvcTest(AuthController.class)
 
 public class AuthControllerTest {

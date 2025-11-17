@@ -87,22 +87,10 @@ public class BookingServiceImpl implements BookingService {
 	public List<BookingVehicleResponseDTO> getAllBookingByAuthId(int authId) {
 		Customer user = circuitBreakerConfig.getCustomerProfile("USER", authId);
 		List<Booking> bookings = brepo.findAllByCustomerId(user.getId());
-//		ServiceCenter sc = centerClient.getCenterById(b.getCenterId(),"ADMIN").orElseThrow(
-//        		()-> new ResourceNotFoundException("Center not found with ID: " + b.getCenterId()));
-//        Vehicles vehicle = customerClient.getVehicleById(b.getVehicleId(),user.getAuthId(),"USER").orElseThrow(
-//        		()-> new ResourceNotFoundException("Center not found with ID: " + b.getCenterId()));
-//
-//
-//	    return bookings.stream()
-//	        .map(b -> modelMapper.map(b, BookingResponseDTO.class))
-//	        .collect(Collectors.toList());
-		
-//		List<Booking> bookings = brepo.findAllBookingByCenterId(centerId);
-
 	    return bookings.stream().map(b -> {
 	        BookingVehicleResponseDTO dto = modelMapper.map(b, BookingVehicleResponseDTO.class);
 
-	        // Fetch service center by ID
+	     
 	        ServiceCenter sc = centerClient.getCenterById(b.getCenterId(),"ADMIN").orElseThrow(
 	        		()-> new ResourceNotFoundException("Center not found with ID: " + b.getCenterId()));
 	        Customer customer=customerClient.getByCustomerId("USER",b.getCustomerId()).orElseThrow(

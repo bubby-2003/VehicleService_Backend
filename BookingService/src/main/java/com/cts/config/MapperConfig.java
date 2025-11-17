@@ -22,7 +22,7 @@ public class MapperConfig {
                 map().setCustomerId(source.getCustomerId());
                 map().setVehicleId(source.getVehicleId());
                 map().setCenterId(source.getCenterId());
-//                map().setMechanicId(0);
+
                
             }
         });
@@ -33,8 +33,6 @@ public class MapperConfig {
                 skip(destination.getBookingId());
                 skip(destination.getCustomerId());
                 skip(destination.getVehicleId());
-//                skip(destination.getCenterId());
-//                skip(destination.getMechanicId());
                 skip(destination.getCreatedAt());
                 skip(destination.getStatus());
                 skip(destination.getIsVerified());
